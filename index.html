@@ -133,6 +133,7 @@
       display: flex;
       align-items: baseline;
       gap: 8px;
+      flex-shrink: 0;
       text-decoration: none;
       color: var(--ink);
     }
@@ -140,6 +141,7 @@
     .brand-mark strong {
       font-size: 16px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .brand-mark span {
@@ -148,6 +150,31 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .mob-br {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .mob-br {
+        display: inline;
+      }
+
+      .brand-mark {
+        align-items: center;
+        gap: 6px;
+      }
+
+      .brand-mark strong {
+        font-size: 15px;
+        line-height: 1.2;
+      }
+
+      .brand-mark span {
+        font-size: 11px;
+      }
     }
 
     .nav-links {
@@ -915,7 +942,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand-mark">
-        <strong class="serif">더데이트래블</strong>
+        <strong class="serif">더데이<br class="mob-br" />트래블</strong>
         <span class="en-serif">The Day</span>
       </a>
       <nav class="nav-links" aria-label="섹션 이동">
