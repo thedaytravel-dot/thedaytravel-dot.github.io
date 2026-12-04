@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thedaytravel-dot.github.io/sitemap.xml
