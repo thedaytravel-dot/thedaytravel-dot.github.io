@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>더데이트래블 AI 길드</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
+  <style>
+    :root {
+      --dq-bg: rgba(16, 30, 68, 0.86);
+      --dq-bg-solid: #101e44;
+      --dq-bg-active: rgba(28, 52, 114, 0.92);
+      --dq-border: #ffffff;
+      --dq-shadow: #0b152c;
+      --text: #ffffff;
+      --muted: #dbeafe;
+      --dim: #bfdbfe;
+      --gold: #fde047;
+
+      --user: #fde047;
+      --boss: #fde047;
+      --pickle: #4ade80;
+      --muse: #e879f9;
+      --muse-promo: #f472b6;
+      --claude: #fb923c;
+      --gpt: #22d3ee;
+      --gemini: #93c5fd;
+
+      --needs-approval: #fde047;
+      --blocked: #fca5a5;
+      --in-progress: #7dd3fc;
+      --assigned: #e2e8f0;
+      --done: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      image-rendering: pixelated;
+    }
+
+    /* 16-bit DQ Town Pixel Art Background */
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #6ab04c;
+      background-image: url('bg_dq_town.png');
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Galmuri11', 'Press Start 2P', monospace;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 14px calc(38px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    /* Authentic Dragon Quest Semi-transparent Black Window */
+    .dq-win {
+      background: var(--dq-bg);
+      border: 3px solid var(--dq-border);
+      box-shadow:
+        inset 0 0 0 2px #000,
+        0 4px 0 0 rgba(0, 0, 0, 0.75);
+      border-radius: 3px;
+    }
+
+    /* Header */
+    .header {
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: normal;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .date-line {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    .refresh-btn {
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text);
+      border: 2px solid var(--dq-border);
+      box-shadow: 0 3px 0 0 #000;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .refresh-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .refresh-btn.loading {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    /* Alert strip */
+    .alert-strip {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .alert-strip.visible {
+      display: flex;
+    }
+
+    .alert-pill {
+      font-size: 12.5px;
+      padding: 5px 10px;
+      border: 2px solid;
+      background: var(--dq-bg);
+      box-shadow: 2px 2px 0 #000;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .alert-pill.approval { border-color: var(--needs-approval); color: var(--needs-approval); }
+    .alert-pill.blocked { border-color: var(--blocked); color: var(--blocked); }
+
+    /* Main 3 Tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--dq-bg);
+      color: var(--muted);
+      border: 3px solid #94a3b8;
+      box-shadow: inset 0 0 0 2px #000, 0 3px 0 0 rgba(0, 0, 0, 0.75);
+      padding: 9px 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    .tab-btn.active {
+      background: var(--dq-bg-active);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* External AI Paste Box */
+    .paste-box {
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .paste-box summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--gold);
+      text-shadow: 1px 1px 0 #000;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .paste-box summary::-webkit-details-marker { display: none; }
+    .paste-body {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .paste-textarea {
+      width: 100%;
+      min-height: 92px;
+      background: rgba(8, 12, 16, 0.92);
+      color: var(--text);
+      border: 2px solid var(--dq-border);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .paste-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12.5px;
+      color: var(--gold);
+      background: rgba(8, 12, 16, 0.85);
+      border: 2px solid var(--dq-border);
+      padding: 3px 9px;
+      margin: 0 0 8px;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    /* Pixel Portrait Avatar */
+    .px-avatar {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--agent-color, #fff);
+      background: #0f172a;
+      box-shadow: 2px 2px 0 #000;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .px-avatar.sm {
+      width: 30px;
+      height: 30px;
+    }
+
+    .px-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .px-avatar img.face-user { transform: scale(1.7); transform-origin: 50% 36%; }
+    .px-avatar img.face-boss { transform: scale(1.7); transform-origin: 50% 36%; }
+    .px-avatar img.face-pickle { transform: scale(2.7); transform-origin: 50% 40%; }
+    .px-avatar img.face-muse { transform: scale(1.9); transform-origin: 50% 36%; }
+    .px-avatar img.face-muse_promo { transform: scale(1.9); transform-origin: 50% 44%; }
+    .px-avatar img.face-claude { transform: scale(1.95); transform-origin: 50% 46%; }
+    .px-avatar img.face-gpt { transform: scale(2.4); transform-origin: 50% 40%; }
+    .px-avatar img.face-gemini { transform: scale(1.95); transform-origin: 50% 38%; }
+
+    /* Party Strip: 6 characters fit in one screen without horizontal scroll (3x2 on mobile, 6x1 on wide) */
+    .party-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .party-strip {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    .party-chip {
+      background: var(--dq-bg);
+      border: 2px solid var(--agent-color, #fff);
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7);
+      padding: 6px 6px;
+      font-size: 11.5px;
+      color: var(--agent-color, var(--text));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .party-chip-text {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Command / Chat Input */
+    .command-box {
+      padding: 12px 13px;
+      margin-bottom: 14px;
+    }
+
+    .target-row, .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .target-row::-webkit-scrollbar,
+    .quick-row::-webkit-scrollbar { display: none; }
+
+    .target-chip, .quick-chip {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      border: 2px solid #64748b;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .target-chip.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: #231d07;
+    }
+
+    .quick-chip {
+      color: var(--muted);
+      border-style: dashed;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .cmd-input {
+      flex: 1;
+      min-width: 0;
+      background: #05080d;
+      color: var(--text);
+      border: 2px solid #94a3b8;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .cmd-input:focus { border-color: var(--gold); }
+
+    .send-btn {
+      background: #231d07;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      box-shadow: 2px 2px 0 #000;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .send-btn:disabled { opacity: 0.5; pointer-events: none; }
+
+    /* Chat Bubbles */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .chat-row.is-user {
+      flex-direction: row-reverse;
+    }
+
+    .chat-bubble {
+      flex: 1;
+      max-width: 86%;
+      background: var(--dq-bg);
+      border: 3px solid var(--agent-color, var(--dq-border));
+      box-shadow: inset 0 0 0 2px #000, 3px 3px 0 rgba(0, 0, 0, 0.8);
+      padding: 10px 12px;
+    }
+
+    .chat-row.is-user .chat-bubble {
+      background: rgba(24, 20, 6, 0.92);
+      border-color: var(--gold);
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .chat-sender { color: var(--agent-color, var(--gold)); }
+    .chat-time { color: var(--dim); font-size: 11px; }
+
+    .chat-body {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-mentions {
+      margin-top: 6px;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mention-tag {
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid #475569;
+      padding: 1px 6px;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    /* Tasks Board */
+    .task-add-box {
+      padding: 12px 13px;
+      margin-bottom: 14px;
+    }
+
+    .task-card {
+      background: var(--dq-bg);
+      border: 3px solid var(--dq-border);
+      box-shadow: inset 0 0 0 2px #000, 0 4px 0 0 rgba(0, 0, 0, 0.75);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .task-card.status-needs_approval { border-color: var(--needs-approval); background: rgba(26, 22, 6, 0.92); }
+    .task-card.status-blocked { border-color: var(--blocked); background: rgba(30, 10, 14, 0.92); }
+    .task-card.status-done { border-color: #64748b; opacity: 0.88; }
+
+    .task-result {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.45);
+      border-left: 3px solid var(--done);
+      font-size: 12.5px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+
+    /* Party Status Grid */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .agents-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .agent-card {
+      background: var(--dq-bg);
+      border: 3px solid #cbd5e1;
+      box-shadow: inset 0 0 0 2px #000, 0 4px 0 0 rgba(0, 0, 0, 0.75);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 98px;
+      min-width: 0;
+    }
+
+    .agent-card.active {
+      background: var(--dq-bg-active);
+      border-color: var(--agent-color, var(--gold));
+    }
+
+    .agent-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.18);
+    }
+
+    .agent-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .agent-badge {
+      font-size: 13px;
+      color: var(--agent-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .agent-role {
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .agent-latest-title {
+      font-size: 12.5px;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .agent-latest-title.empty { color: var(--dim); }
+    .agent-latest-time { font-size: 11px; color: var(--muted); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 2px 2px 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      background: var(--dq-bg);
+      color: var(--text);
+      border: 2px solid #94a3b8;
+      box-shadow: 2px 2px 0 #000;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filter-btn.active {
+      background: var(--dq-bg-active);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Report Feed */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .report-card {
+      background: var(--dq-bg);
+      border: 3px solid var(--dq-border);
+      box-shadow: inset 0 0 0 2px #000, 0 4px 0 0 rgba(0, 0, 0, 0.75);
+      padding: 13px 14px;
+    }
+
+    .report-card.status-needs_approval { border-color: var(--needs-approval); background: rgba(26, 22, 6, 0.92); }
+    .report-card.status-blocked { border-color: var(--blocked); background: rgba(30, 10, 14, 0.92); }
+
+    .report-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill-agent {
+      font-size: 12px;
+      padding: 2px 7px;
+      border: 2px solid var(--agent-color);
+      color: var(--agent-color);
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .pill-status {
+      font-size: 12px;
+      padding: 2px 7px;
+      border: 2px solid;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .pill-status.done { border-color: var(--done); color: var(--done); }
+    .pill-status.in_progress { border-color: var(--in-progress); color: var(--in-progress); }
+    .pill-status.assigned { border-color: var(--assigned); color: var(--assigned); }
+    .pill-status.needs_approval { border-color: var(--needs-approval); color: var(--needs-approval); }
+    .pill-status.blocked { border-color: var(--blocked); color: var(--blocked); }
+
+    .pill-cat {
+      font-size: 11.5px;
+      color: var(--muted);
+      border: 2px solid #475569;
+      padding: 2px 7px;
+    }
+
+    .report-time { font-size: 11.5px; color: var(--muted); }
+
+    .report-title {
+      margin: 0 0 5px;
+      font-size: 15.5px;
+      font-weight: normal;
+      color: var(--text);
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    .report-summary {
+      margin: 0;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .report-actions {
+      margin-top: 9px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: #93c5fd;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid #60a5fa;
+      box-shadow: 2px 2px 0 #000;
+      padding: 4px 9px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .action-link.prompt-action {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: #231d07;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--muted);
+      background: var(--dq-bg);
+      border: 3px dashed #94a3b8;
+      font-size: 13.5px;
+    }
+
+    .error-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 9px 12px;
+      background: rgba(38, 13, 20, 0.95);
+      border: 3px solid var(--blocked);
+      color: #fca5a5;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header dq-win">
+      <div class="title-wrap">
+        <h1>⚔️ 더데이트래블 AI 길드</h1>
+        <div class="date-line" id="todayDate">-</div>
+      </div>
+      <button class="refresh-btn" id="refreshBtn" type="button">▶ 새로고침</button>
+    </header>
+
+    <div class="error-banner" id="errorBanner"></div>
+    <div class="alert-strip" id="alertStrip"></div>
+
+    <nav class="main-tabs">
+      <button type="button" class="tab-btn active" data-tab="chat">💬 단톡방</button>
+      <button type="button" class="tab-btn" data-tab="tasks">📋 퀘스트</button>
+      <button type="button" class="tab-btn" data-tab="reports">📡 보고피드</button>
+    </nav>
+
+    <!-- TAB 1: 단톡방 -->
+    <section class="tab-panel active" id="panel-chat">
+      <div class="party-strip" id="partyStrip"></div>
+
+      <div class="command-box dq-win">
+        <div class="target-row" id="mentionRow"></div>
+        <div class="quick-row">
+          <button type="button" class="quick-chip" data-text="이번 주말 투어 준비 점검해줘">주말 투어 점검</button>
+          <button type="button" class="quick-chip" data-text="오늘 진행 상황 각자 보고해줘">상황 보고</button>
+          <button type="button" class="quick-chip" data-text="수고했어! ⚔️">수고했어 ⚔️</button>
+        </div>
+        <form class="input-row" id="chatForm">
+          <input class="cmd-input" id="chatInput" type="text" placeholder="길드 단톡방에 지시나 말을 남겨..." autocomplete="off" />
+          <button class="send-btn" id="chatSendBtn" type="submit">▶ 전송</button>
+        </form>
+
+      </div>
+
+      <details class="paste-box dq-win" id="pasteBox">
+        <summary>
+          <span>📋 외부 AI 답장 · 딥리서치 직접 붙여넣기</span>
+          <span style="font-size:11.5px;color:var(--muted);">▼ 열기/닫기</span>
+        </summary>
+        <form class="paste-body" id="pasteForm">
+          <div class="target-row" id="pasteAgentRow"></div>
+          <div class="target-row" id="pasteModeRow"></div>
+          <input class="cmd-input" id="pasteTitleInput" type="text" placeholder="제목 (비워두면 본문 첫 줄로 자동 생성)" autocomplete="off" />
+          <textarea class="paste-textarea" id="pasteBodyInput" placeholder="ChatGPT 딥리서치 결과나 클로드/제미나이 답장을 여기에 그대로 붙여넣어..."></textarea>
+          <div class="paste-row">
+            <span style="font-size:11.5px;color:var(--dim);">※ 고른 AI 이름으로 길드에 바로 올라가!</span>
+            <button class="send-btn" id="pasteSendBtn" type="submit">▶ 길드에 올리기</button>
+          </div>
+        </form>
+      </details>
+
+      <p class="section-label">▼ 길드 단톡방 (최신순)</p>
+      <div class="chat-list" id="chatList"></div>
+    </section>
+
+    <!-- TAB 2: 작업 보드 -->
+    <section class="tab-panel" id="panel-tasks">
+      <div class="task-add-box dq-win">
+        <p class="section-label" style="margin-bottom:8px;">▼ 새 퀘스트 배정</p>
+        <form id="taskForm">
+          <div class="target-row" id="assigneeRow" style="margin-bottom:6px;"></div>
+          <div class="input-row">
+            <input class="cmd-input" id="taskTitleInput" type="text" placeholder="퀘스트 제목 (예: 주말 로마 파업 확인)" autocomplete="off" />
+            <button class="send-btn" id="taskSendBtn" type="submit">▶ 배정</button>
+          </div>
+        </form>
+      </div>
+
+      <p class="section-label">▼ 퀘스트 보드</p>
+      <div id="tasksList"></div>
+    </section>
+
+    <!-- TAB 3: 보고 피드 -->
+    <section class="tab-panel" id="panel-reports">
+      <p class="section-label">▼ 파티원 상태 (누르면 필터)</p>
+      <section class="agents-grid" id="agentsGrid"></section>
+      <nav class="filter-bar" id="filterBar"></nav>
+      <p class="section-label">▼ 보고 기록</p>
+      <section class="feed" id="feed"></section>
+    </section>
+  </div>
+
+  <script>
+    const CHAR_IMAGES = {
+      user: "char_user.png",
+      boss: "char_user.png",
+      pickle: "char_pickle.png",
+      muse: "char_muse.png",
+      muse_promo: "char_muse_promo.png",
+      claude: "char_claude.png",
+      gpt: "char_gpt.png",
+      gemini: "char_gemini.png",
+    };
+
+    const AGENTS = [
+      { id: "user", name: "길드마스터", role: "마스터", color: "var(--gold)" },
+      { id: "boss", name: "길드마스터", role: "마스터", color: "var(--gold)" },
+      { id: "pickle", name: "코비스", role: "전체총괄", color: "var(--pickle)" },
+      { id: "muse", name: "코라이데이", role: "보좌·메일", color: "var(--muse)" },
+      { id: "muse_promo", name: "포츠", role: "릴스·홍보", color: "var(--muse-promo)" },
+      { id: "claude", name: "셜록콘즈", role: "DB·회계", color: "var(--claude)" },
+      { id: "gpt", name: "코박사", role: "심층분석", color: "var(--gpt)" },
+      { id: "gemini", name: "코빈치", role: "서치·이미지", color: "var(--gemini)" },
+    ];
+
+    const DISPLAY_AGENTS = AGENTS.filter(a => a.id !== "boss");
+    const AI_ONLY = DISPLAY_AGENTS.filter(a => a.id !== "user");
+    const AGENT_MAP = Object.fromEntries(AGENTS.map(a => [a.id, a]));
+
+    const STATUS_LABELS = {
+      assigned: "대기",
+      in_progress: ".. 진행",
+      blocked: "XX 막힘",
+      needs_approval: "!! 승인대기",
+      done: "OK 완료",
+    };
+
+    const STATUS_ORDER = {
+      needs_approval: 0,
+      blocked: 1,
+      in_progress: 2,
+      assigned: 3,
+      done: 4,
+    };
+
+    
+    const SUPABASE_URL = "https://ugcaozbtpircgnraqlhq.supabase.co";
+    const SB_KEY = "sb_publishable_znSsxddjlMWtYFqxw8WH6g_0y8xtCTE";
+    function sbHeaders(prefer) {
+      const h = {
+        "apikey": SB_KEY,
+        "Authorization": `Bearer ${SB_KEY}`,
+        "Content-Type": "application/json",
+      };
+      if (prefer) h["Prefer"] = prefer;
+      return h;
+    }
+    async function sbGet(table, query) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${query}`, { headers: sbHeaders() });
+      if (!r.ok) throw new Error(`${table}: HTTP ${r.status}`);
+      return r.json();
+    }
+    async function sbPost(table, payload) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+        method: "POST",
+        headers: sbHeaders("return=representation"),
+        body: JSON.stringify(payload),
+      });
+      if (!r.ok) throw new Error(await r.text());
+      return r.json();
+    }
+    async function sbPatch(table, id, payload) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${id}`, {
+        method: "PATCH",
+        headers: sbHeaders("return=representation"),
+        body: JSON.stringify(payload),
+      });
+      if (!r.ok) throw new Error(await r.text());
+      return r.json();
+    }
+
+    const init = window.initialData || {};
+    let allReports = Array.isArray(init.reports) ? init.reports : [];
+    let allMessages = Array.isArray(init.messages) ? init.messages : [];
+    let allTasks = Array.isArray(init.tasks) ? init.tasks : [];
+
+    let activeTab = "chat";
+    let activeFilter = "all";
+    let selectedMention = "all";
+    let selectedAssignee = "muse";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function avatarHtml(id, small = false) {
+      const agent = AGENT_MAP[id] || { name: id, color: "#94a3b8" };
+      const src = CHAR_IMAGES[id] || CHAR_IMAGES.pickle;
+      const cls = `face-${id in CHAR_IMAGES ? id : "pickle"}`;
+      return `<span class="px-avatar ${small ? "sm" : ""}" style="--agent-color:${agent.color}"><img class="${cls}" src="${src}" alt="${escapeHtml(agent.name)}" /></span>`;
+    }
+
+    function formatToday() {
+      const now = new Date();
+      const days = ["일", "월", "화", "수", "목", "금", "토"];
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      document.getElementById("todayDate").textContent = `DAY ${yyyy}.${mm}.${dd} (${days[now.getDay()]})`;
+    }
+
+    function formatTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      const diffMin = Math.floor((new Date() - d) / 60000);
+      if (diffMin < 1) return "방금";
+      if (diffMin < 60) return `${diffMin}분전`;
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${mm}/${dd} ${hh}:${mi}`;
+    }
+
+    function renderAlerts() {
+      const appCount = allReports.filter(r => r.status === "needs_approval").length
+        + allTasks.filter(t => t.status === "needs_approval").length;
+      const blkCount = allReports.filter(r => r.status === "blocked").length
+        + allTasks.filter(t => t.status === "blocked").length;
+
+      const strip = document.getElementById("alertStrip");
+      const parts = [];
+      if (appCount > 0) parts.push(`<span class="alert-pill approval">[!] 승인대기 ${appCount}건</span>`);
+      if (blkCount > 0) parts.push(`<span class="alert-pill blocked">[X] 막힘 ${blkCount}건</span>`);
+      strip.innerHTML = parts.join("");
+      strip.classList.toggle("visible", parts.length > 0);
+    }
+
+    function renderPartyStrip() {
+      const el = document.getElementById("partyStrip");
+      el.innerHTML = AI_ONLY.map(a => `
+        <div class="party-chip" style="--agent-color:${a.color}">
+          ${avatarHtml(a.id)}
+          <span class="party-chip-text">${a.role} ${a.name}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderMentionRow() {
+      const row = document.getElementById("mentionRow");
+      const items = [{ id: "all", label: "전체(@all)" }, ...AI_ONLY.map(a => ({ id: a.id, label: `${a.role} ${a.name}` }))];
+      row.innerHTML = items.map(t => `
+        <button type="button" class="target-chip ${selectedMention === t.id ? "active" : ""}" data-m="${t.id}">
+          ${selectedMention === t.id ? "▶ " : ""}${t.label}
+        </button>
+      `).join("");
+      row.querySelectorAll(".target-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedMention = btn.getAttribute("data-m");
+          renderMentionRow();
+        });
+      });
+    }
+
+    function renderAssigneeRow() {
+      const row = document.getElementById("assigneeRow");
+      row.innerHTML = AI_ONLY.map(a => `
+        <button type="button" class="target-chip ${selectedAssignee === a.id ? "active" : ""}" data-a="${a.id}">
+          ${selectedAssignee === a.id ? "▶ " : ""}${a.role} ${a.name}
+        </button>
+      `).join("");
+      row.querySelectorAll(".target-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAssignee = btn.getAttribute("data-a");
+          renderAssigneeRow();
+        });
+      });
+    }
+
+    function renderChat() {
+      const list = document.getElementById("chatList");
+      if (allMessages.length === 0) {
+        list.innerHTML = `<div class="empty-state">아직 단톡방이 조용하다... 첫 명령을 내려 봐!</div>`;
+        return;
+      }
+      list.innerHTML = allMessages.map(m => {
+        const agent = AGENT_MAP[m.sender] || { name: m.sender, role: "", color: "#94a3b8" };
+        const isUser = m.sender === "user" || m.sender === "boss";
+        const mentions = Array.isArray(m.mentions) ? m.mentions : [];
+
+        return `
+          <div class="chat-row ${isUser ? "is-user" : ""}">
+            ${avatarHtml(m.sender)}
+            <div class="chat-bubble" style="--agent-color:${agent.color}">
+              <div class="chat-head">
+                <span class="chat-sender">${agent.role ? escapeHtml(agent.role) + " " : ""}${escapeHtml(agent.name)}</span>
+                <span class="chat-time">${formatTime(m.created_at)}</span>
+              </div>
+              <p class="chat-body">${escapeHtml(m.body)}</p>
+              ${mentions.length > 0 ? `
+                <div class="chat-mentions">
+                  ${mentions.map(x => `<span class="mention-tag">@${escapeHtml(x)}</span>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("tasksList");
+      if (allTasks.length === 0) {
+        list.innerHTML = `<div class="empty-state">진행 중인 퀘스트가 없다...</div>`;
+        return;
+      }
+      const sorted = [...allTasks].sort((a, b) => {
+        const oa = STATUS_ORDER[a.status] ?? 9;
+        const ob = STATUS_ORDER[b.status] ?? 9;
+        if (oa !== ob) return oa - ob;
+        return new Date(b.created_at) - new Date(a.created_at);
+      });
+
+      list.innerHTML = sorted.map(t => {
+        const agent = AGENT_MAP[t.assignee] || { name: t.assignee, role: "", color: "#94a3b8" };
+        const statusLabel = STATUS_LABELS[t.status] || t.status;
+        const needsAction = t.status === "needs_approval" || t.status === "blocked";
+        const promptText = `봇톡 퀘스트 [${t.title}] 확인하고 같이 처리해 줘`;
+        return `
+          <article class="task-card status-${escapeHtml(t.status)}" style="--agent-color:${agent.color}">
+            <div class="report-meta">
+              <div class="meta-left">
+                ${avatarHtml(t.assignee, true)}
+                <span class="pill-agent">${escapeHtml(agent.role)} ${escapeHtml(agent.name)}</span>
+                <span class="pill-status ${escapeHtml(t.status)}">[${escapeHtml(statusLabel)}]</span>
+              </div>
+              <span class="report-time">${formatTime(t.updated_at || t.created_at)}</span>
+            </div>
+            <h2 class="report-title">${escapeHtml(t.title)}</h2>
+            ${t.detail ? `<p class="report-summary">${escapeHtml(t.detail)}</p>` : ""}
+            ${t.result ? `<div class="task-result">결과: ${escapeHtml(t.result)}</div>` : ""}
+            <div class="report-actions">
+              ${needsAction ? `<a class="action-link prompt-action" href="prompt:${escapeHtml(promptText)}">▶ 코비스에게 처리 요청</a>` : ""}
+              ${t.status !== "done" ? `<button type="button" class="action-link" onclick="markTaskDone('${escapeHtml(t.id)}')">✓ 완료 처리</button>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderReports() {
+      const grid = document.getElementById("agentsGrid");
+      grid.innerHTML = AI_ONLY.map(agent => {
+        const latest = allReports.find(r => r.agent === agent.id || (agent.id === "user" && r.agent === "boss"));
+        const isActive = activeFilter === agent.id;
+        return `
+          <div class="agent-card ${isActive ? "active" : ""}" style="--agent-color:${agent.color}" data-agent="${agent.id}">
+            <div>
+              <div class="agent-card-top">
+                ${avatarHtml(agent.id, true)}
+                <div class="agent-info">
+                  <div class="agent-badge">${isActive ? "▶ " : ""}${agent.name}</div>
+                  <div class="agent-role">${agent.role}</div>
+                </div>
+              </div>
+              <div class="agent-latest-title ${latest ? "" : "empty"}">
+                ${latest ? escapeHtml(latest.title) : "대기중..."}
+              </div>
+            </div>
+            <div class="agent-latest-time">${latest ? formatTime(latest.created_at) : "--:--"}</div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".agent-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const id = card.getAttribute("data-agent");
+          activeFilter = (activeFilter === id) ? "all" : id;
+          renderReports();
+        });
+      });
+
+      const bar = document.getElementById("filterBar");
+      const items = [
+        { id: "all", label: `전체(${allReports.length})` },
+        ...AI_ONLY.map(a => ({
+          id: a.id,
+          label: `${a.name}(${allReports.filter(r => r.agent === a.id || (a.id === "user" && r.agent === "boss")).length})`
+        }))
+      ];
+      bar.innerHTML = items.map(item => `
+        <button type="button" class="filter-btn ${activeFilter === item.id ? "active" : ""}" data-filter="${item.id}">
+          ${activeFilter === item.id ? "▶ " : ""}${item.label}
+        </button>
+      `).join("");
+
+      bar.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter");
+          renderReports();
+        });
+      });
+
+      const feed = document.getElementById("feed");
+      const list = activeFilter === "all"
+        ? allReports
+        : allReports.filter(r => r.agent === activeFilter || (activeFilter === "user" && r.agent === "boss"));
+
+      if (list.length === 0) {
+        feed.innerHTML = `<div class="empty-state">표시할 보고가 없다...</div>`;
+        return;
+      }
+
+      feed.innerHTML = list.map(r => {
+        const agent = AGENT_MAP[r.agent] || { name: r.agent, role: "", color: "#94a3b8" };
+        const statusLabel = STATUS_LABELS[r.status] || r.status;
+        const needsAction = r.status === "needs_approval" || r.status === "blocked";
+        const promptText = `AI 길드 보고 [${r.title}] 확인하고 같이 처리해 줘`;
+        const hasLink = r.link && /^https?:\/\//i.test(r.link);
+
+        return `
+          <article class="report-card status-${escapeHtml(r.status)}" style="--agent-color:${agent.color}">
+            <div class="report-meta">
+              <div class="meta-left">
+                ${avatarHtml(r.agent, true)}
+                <span class="pill-agent">${agent.role ? escapeHtml(agent.role) + " " : ""}${escapeHtml(agent.name)}</span>
+                <span class="pill-status ${escapeHtml(r.status)}">[${escapeHtml(statusLabel)}]</span>
+                ${r.category ? `<span class="pill-cat">#${escapeHtml(r.category)}</span>` : ""}
+              </div>
+              <span class="report-time">${formatTime(r.created_at)}</span>
+            </div>
+            <h2 class="report-title">${escapeHtml(r.title)}</h2>
+            <p class="report-summary">${escapeHtml(r.summary)}</p>
+            ${(hasLink || needsAction) ? `
+              <div class="report-actions">
+                ${hasLink ? `<a class="action-link" href="${escapeHtml(r.link)}" target="_blank" rel="noopener">▶ 열기</a>` : ""}
+                ${needsAction ? `<a class="action-link prompt-action" href="prompt:${escapeHtml(promptText)}">▶ 코비스에게 처리 요청</a>` : ""}
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderAlerts();
+      renderPartyStrip();
+      renderMentionRow();
+      renderAssigneeRow();
+      renderPasteSelectors();
+      renderChat();
+      renderTasks();
+      renderReports();
+    }
+
+    let selectedPasteAgent = "gpt";
+    let selectedPasteMode = "both";
+
+    function renderPasteSelectors() {
+      const agentRow = document.getElementById("pasteAgentRow");
+      const modeRow = document.getElementById("pasteModeRow");
+      if (!agentRow || !modeRow) return;
+
+      agentRow.innerHTML = AI_ONLY.map(a => `
+        <button type="button" class="target-chip ${selectedPasteAgent === a.id ? "active" : ""}" style="--agent-color:${a.color}" data-paste-agent="${a.id}">
+          ${escapeHtml(a.name)}
+        </button>
+      `).join("");
+      agentRow.querySelectorAll("[data-paste-agent]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedPasteAgent = btn.getAttribute("data-paste-agent");
+          renderPasteSelectors();
+        });
+      });
+
+      const modes = [
+        { id: "both", label: "💬 단톡방 + 📡 보고피드" },
+        { id: "chat", label: "💬 단톡방만" },
+        { id: "report", label: "📡 보고피드만" },
+      ];
+      modeRow.innerHTML = modes.map(m => `
+        <button type="button" class="target-chip ${selectedPasteMode === m.id ? "active" : ""}" style="--agent-color:var(--gold)" data-paste-mode="${m.id}">
+          ${m.label}
+        </button>
+      `).join("");
+      modeRow.querySelectorAll("[data-paste-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedPasteMode = btn.getAttribute("data-paste-mode");
+          renderPasteSelectors();
+        });
+      });
+    }
+
+    async function submitPaste(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById("pasteTitleInput");
+      const bodyInput = document.getElementById("pasteBodyInput");
+      const sendBtn = document.getElementById("pasteSendBtn");
+      const errEl = document.getElementById("errorBanner");
+
+      const title = titleInput.value.trim();
+      const rawBody = bodyInput.value.trim();
+      if (!rawBody) return;
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = "올리는중...";
+      try {
+        if (selectedPasteMode === "both" || selectedPasteMode === "chat") {
+          const chatBody = title ? `[${title}]\n${rawBody}` : rawBody;
+          await sbPost("messages", { sender: selectedPasteAgent, body: chatBody, mentions: [] });
+        }
+        if (selectedPasteMode === "both" || selectedPasteMode === "report") {
+          const firstLine = rawBody.split(/\r?\n/).find(l => l.trim()) || rawBody;
+          const reportTitle = title || (firstLine.slice(0, 42) + (firstLine.length > 42 ? "..." : ""));
+          await sbPost("reports", {
+            agent: selectedPasteAgent,
+            title: reportTitle,
+            summary: rawBody,
+            status: "done",
+            category: "딥리서치·붙여넣기",
+          });
+        }
+        errEl.style.display = "none";
+        titleInput.value = "";
+        bodyInput.value = "";
+        document.getElementById("pasteBox").open = false;
+        await refreshAll();
+      } catch (err) {
+        errEl.textContent = `올리기 실패: ${err.message || err}`;
+        errEl.style.display = "block";
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "▶ 길드에 올리기";
+      }
+    }
+
+    async function refreshAll() {
+      const btn = document.getElementById("refreshBtn");
+      const errEl = document.getElementById("errorBanner");
+      btn.classList.add("loading");
+      btn.textContent = "읽는중...";
+      try {
+        const [reports, messages, tasks] = await Promise.all([
+          sbGet("reports", "select=*&order=created_at.desc&limit=100"),
+          sbGet("messages", "select=*&order=created_at.desc&limit=60"),
+          sbGet("tasks", "select=*&order=created_at.desc&limit=100"),
+        ]);
+        errEl.style.display = "none";
+        allReports = Array.isArray(reports) ? reports : [];
+        allMessages = Array.isArray(messages) ? messages : [];
+        allTasks = Array.isArray(tasks) ? tasks : [];
+        renderAll();
+    refreshAll();
+    setInterval(refreshAll, 15000);
+      } catch (e) {
+        errEl.textContent = "통신 에러가 발생했다!";
+        errEl.style.display = "block";
+      } finally {
+        btn.classList.remove("loading");
+        btn.textContent = "▶ 새로고침";
+      }
+    }
+
+    async function submitChat(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const sendBtn = document.getElementById("chatSendBtn");
+      const errEl = document.getElementById("errorBanner");
+      const body = input.value.trim();
+      if (!body) return;
+
+      const mentions = selectedMention === "all" ? ["all"] : [selectedMention];
+      sendBtn.disabled = true;
+      sendBtn.textContent = "전송중...";
+      try {
+        await sbPost("messages", { sender: "user", body, mentions });
+        errEl.style.display = "none";
+        input.value = "";
+        await refreshAll();
+      } catch (err) {
+        errEl.textContent = "전송 중 통신 에러가 났어!";
+        errEl.style.display = "block";
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "▶ 전송";
+      }
+    }
+
+    async function submitTask(e) {
+      e.preventDefault();
+      const input = document.getElementById("taskTitleInput");
+      const sendBtn = document.getElementById("taskSendBtn");
+      const errEl = document.getElementById("errorBanner");
+      const title = input.value.trim();
+      if (!title) return;
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = "배정중...";
+      try {
+        await sbPost("tasks", { title, assignee: selectedAssignee, status: "assigned", created_by: "user" });
+        errEl.style.display = "none";
+        input.value = "";
+        await refreshAll();
+      } catch (err) {
+        errEl.textContent = "배정 중 통신 에러가 났어!";
+        errEl.style.display = "block";
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "▶ 배정";
+      }
+    }
+
+    async function markTaskDone(id) {
+      try {
+        await sbPatch("tasks", id, { status: "done" });
+        await refreshAll();
+      } catch (e) {}
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${activeTab}`));
+      });
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", refreshAll);
+    document.getElementById("chatForm").addEventListener("submit", submitChat);
+    document.getElementById("taskForm").addEventListener("submit", submitTask);
+    document.getElementById("pasteForm").addEventListener("submit", submitPaste);
+    document.querySelectorAll(".quick-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const input = document.getElementById("chatInput");
+        input.value = chip.getAttribute("data-text");
+        input.focus();
+      });
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        refreshAll();
+      }
+    });
+
+    formatToday();
+    if (init.error) {
+      const errEl = document.getElementById("errorBanner");
+      errEl.textContent = `오류: ${init.error}`;
+      errEl.style.display = "block";
+    }
+    renderAll();
+    refreshAll();
+    setInterval(refreshAll, 15000);
+  </script>
+</body>
+</html>
