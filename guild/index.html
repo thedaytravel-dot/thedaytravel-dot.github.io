@@ -749,6 +749,19 @@
       min-height: 18px;
     }
 
+  
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .shell { width: 100%; max-width: 780px; margin: 0 auto; overflow-x: hidden; }
+    .party-strip { width: 100%; gap: 6px; }
+    .party-card { min-width: 0; padding: 6px 4px; }
+    .party-name { font-size: 10px; line-height: 1.25; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+    .tabs { gap: 6px; }
+    .tab-btn { min-width: 0; padding: 8px 4px; font-size: 12px; }
+    .dq-win { max-width: 100%; overflow-x: hidden; }
+    .composer-row { flex-wrap: wrap; }
+    .cmd-input { min-width: 0; flex: 1 1 180px; }
+
   </style>
 </head>
 <body>
@@ -1331,10 +1344,14 @@
           sbGet("tasks", "select=*&order=created_at.desc&limit=100"),
         ]);
         errEl.style.display = "none";
-        allReports = Array.isArray(reports) ? reports : [];
-        allMessages = Array.isArray(messages) ? messages : [];
-        allTasks = Array.isArray(tasks) ? tasks : [];
-        renderAll();
+        const nextSig = JSON.stringify([reports, messages, tasks]);
+        if (window.__guildLastSig !== nextSig) {
+          window.__guildLastSig = nextSig;
+          allReports = Array.isArray(reports) ? reports : [];
+          allMessages = Array.isArray(messages) ? messages : [];
+          allTasks = Array.isArray(tasks) ? tasks : [];
+          renderAll();
+        }
     refreshAll();
     setInterval(refreshAll, 15000);
       } catch (e) {
