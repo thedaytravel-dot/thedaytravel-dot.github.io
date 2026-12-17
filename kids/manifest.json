@@ -1,14 +1,14 @@
 {
-  "name": "리안·제이의 AI 친구 코코",
-  "short_name": "AI 친구 코코",
-  "description": "리안과 제이만 쓰는 AI 친구 코코",
+  "name": "아이언맨 AI 친구",
+  "short_name": "아이언맨",
+  "description": "리안과 제이만 쓰는 히어로 AI 친구 아이언맨",
   "lang": "ko",
   "start_url": "/kids/",
   "scope": "/kids/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#d9f4ff",
-  "theme_color": "#8ed8f2",
+  "background_color": "#0b1120",
+  "theme_color": "#991b1b",
   "icons": [
     {
       "src": "/kids/icon-192.png",
