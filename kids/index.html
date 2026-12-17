@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>리안·제이의 AI 친구 코코</title>
+<meta name="description" content="리안과 제이만 쓰는 AI 친구 코코" />
+<meta name="theme-color" content="#8ed8f2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="AI 친구 코코" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<link rel="icon" type="image/png" href="icon-32.png" />
+<style>
+  :root{
+    --sky:#8ed8f2;
+    --sky-deep:#35b3d6;
+    --mint:#b8f0cf;
+    --sun:#ffd75e;
+    --ink:#153a4a;
+    --ink-soft:#4b7183;
+    --white:#ffffff;
+    --bubble-user-a:#3fc8e6;
+    --bubble-user-b:#1aa6cd;
+    --shadow:0 6px 18px rgba(21,58,74,.12);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#d9f4ff 0%,#e8fbf2 55%,#fff7dd 100%);
+    font-size:19px;
+    line-height:1.5;
+    overflow:hidden;
+    -webkit-text-size-adjust:100%;
+  }
+  button{font-family:inherit;font-size:inherit;color:inherit;border:none;background:none;cursor:pointer;}
+  .screen{display:none;}
+  .screen.on{display:flex;}
+  .hidden{display:none !important;}
+
+  /* ---------- 잠금 화면 ---------- */
+  #gate{
+    position:fixed;inset:0;z-index:50;
+    align-items:center;justify-content:center;
+    padding:24px;
+    background:linear-gradient(180deg,#cdefff 0%,#e6fbf0 60%,#fff3cf 100%);
+  }
+  .gate-card{
+    width:min(440px,100%);
+    background:rgba(255,255,255,.78);
+    border-radius:32px;
+    padding:28px 22px 24px;
+    box-shadow:0 14px 40px rgba(21,58,74,.16);
+    text-align:center;
+    backdrop-filter:blur(6px);
+  }
+  .gate-card img{width:104px;height:104px;border-radius:26px;box-shadow:var(--shadow);}
+  .gate-card h1{font-size:26px;line-height:1.3;margin:14px 0 6px;}
+  .gate-card h1 span{color:var(--sky-deep);}
+  .gate-card .sub{margin:0 0 18px;color:var(--ink-soft);font-size:17px;}
+  #gateInput{
+    width:100%;height:64px;border-radius:20px;border:3px solid #cfe9f4;
+    background:#fff;text-align:center;font-size:24px;letter-spacing:2px;
+    color:var(--ink);outline:none;
+  }
+  #gateInput:focus{border-color:var(--sky-deep);}
+  .btn-primary{
+    width:100%;height:64px;margin-top:12px;border-radius:20px;
+    background:linear-gradient(180deg,var(--bubble-user-a),var(--bubble-user-b));
+    color:#fff;font-size:22px;font-weight:700;box-shadow:0 8px 18px rgba(26,166,205,.35);
+  }
+  .btn-primary:active{transform:translateY(1px);}
+  .err{min-height:24px;margin:10px 0 0;color:#e25555;font-size:16px;font-weight:700;}
+  .keep{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;color:var(--ink-soft);font-size:16px;}
+  .keep input{width:22px;height:22px;}
+
+  /* ---------- 프로필 선택 ---------- */
+  #profile{
+    position:fixed;inset:0;z-index:40;
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:22px;padding:24px;
+    background:linear-gradient(180deg,#d9f4ff 0%,#e6fbf0 55%,#fff3cf 100%);
+  }
+  #profile .lead{font-size:24px;font-weight:800;text-align:center;margin:0;}
+  #profile .lead small{display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin-top:6px;}
+  .kid-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;width:100%;}
+  .kid-card{
+    width:230px;min-height:250px;border-radius:32px;background:#fff;
+    box-shadow:0 12px 28px rgba(21,58,74,.14);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    padding:20px;transition:transform .12s ease;
+  }
+  .kid-card:active{transform:scale(.97);}
+  .kid-card .face{font-size:76px;line-height:1;}
+  .kid-card .name{font-size:30px;font-weight:800;}
+  .kid-card .age{font-size:17px;color:var(--ink-soft);font-weight:700;}
+  .kid-card.rian{background:linear-gradient(180deg,#ffffff 40%,#e4f5ff 100%);}
+  .kid-card.jay{background:linear-gradient(180deg,#ffffff 40%,#e8fbec 100%);}
+
+  /* ---------- 대화 화면 ---------- */
+  #chat{
+    position:fixed;inset:0;flex-direction:column;
+    height:100dvh;
+  }
+  .topbar{
+    display:flex;align-items:center;gap:8px;
+    padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+    background:rgba(255,255,255,.72);
+    border-bottom:2px solid rgba(142,216,242,.5);
+    backdrop-filter:blur(8px);
+    flex:0 0 auto;
+  }
+  .who{
+    display:flex;align-items:center;gap:8px;
+    padding:8px 14px;border-radius:18px;background:#fff;box-shadow:var(--shadow);
+    font-weight:800;font-size:18px;min-height:52px;
+  }
+  .who .face{font-size:26px;}
+  .who .sw{font-size:13px;color:var(--ink-soft);font-weight:700;}
+  .top-actions{margin-left:auto;display:flex;gap:8px;}
+  .icon-btn{
+    width:52px;height:52px;border-radius:18px;background:#fff;box-shadow:var(--shadow);
+    font-size:24px;display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .icon-btn.off{opacity:.42;}
+  .icon-btn.small{font-size:14px;font-weight:800;letter-spacing:-.5px;}
+
+  .messages{
+    flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:14px 12px 6px;display:flex;flex-direction:column;gap:10px;
+    scroll-behavior:smooth;
+  }
+  .msg{max-width:86%;display:flex;gap:8px;align-items:flex-end;animation:pop .18s ease-out;}
+  @keyframes pop{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .msg.bot{align-self:flex-start;}
+  .msg.me{align-self:flex-end;flex-direction:row-reverse;}
+  .msg .av{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:var(--shadow);flex:0 0 auto;overflow:hidden;}
+  .msg .av img{width:100%;height:100%;object-fit:cover;display:block;}
+  .bubble{
+    padding:12px 16px;border-radius:20px;font-size:19px;line-height:1.45;
+    word-break:break-word;white-space:pre-wrap;
+  }
+  .msg.bot .bubble{background:#fff;box-shadow:var(--shadow);border-bottom-left-radius:8px;}
+  .msg.me .bubble{background:linear-gradient(180deg,var(--bubble-user-a),var(--bubble-user-b));color:#fff;border-bottom-right-radius:8px;box-shadow:0 6px 16px rgba(26,166,205,.28);}
+  .msg .time{font-size:12px;color:var(--ink-soft);align-self:flex-end;margin-bottom:4px;}
+  .typing{display:flex;gap:5px;padding:16px;}
+  .typing i{width:9px;height:9px;border-radius:50%;background:#9fd6e8;animation:blink 1s infinite;}
+  .typing i:nth-child(2){animation-delay:.15s;}
+  .typing i:nth-child(3){animation-delay:.3s;}
+  @keyframes blink{0%,80%,100%{opacity:.3;transform:translateY(0);}40%{opacity:1;transform:translateY(-3px);}}
+  .day-sep{align-self:center;background:rgba(255,255,255,.8);color:var(--ink-soft);
+    font-size:13px;font-weight:700;padding:4px 12px;border-radius:12px;margin:6px 0;}
+
+  .quick-row{
+    flex:0 0 auto;display:flex;gap:8px;overflow-x:auto;padding:8px 12px 4px;
+    scrollbar-width:none;
+  }
+  .quick-row::-webkit-scrollbar{display:none;}
+  .quick{
+    flex:0 0 auto;min-height:52px;padding:10px 16px;border-radius:18px;background:#fff;
+    box-shadow:var(--shadow);font-size:17px;font-weight:800;white-space:nowrap;
+    display:flex;align-items:center;gap:6px;
+  }
+  .quick:active{transform:scale(.97);}
+
+  .composer{
+    flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;
+    padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.78);border-top:2px solid rgba(142,216,242,.45);
+    backdrop-filter:blur(8px);
+  }
+  .mic{
+    width:60px;height:60px;flex:0 0 auto;border-radius:20px;background:linear-gradient(180deg,#ffe089,#ffc93c);
+    font-size:28px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px rgba(255,201,60,.45);
+  }
+  .mic.listening{background:linear-gradient(180deg,#ff9d9d,#ff5f5f);animation:pulse 1s infinite;color:#fff;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,95,95,.5);}50%{box-shadow:0 0 0 12px rgba(255,95,95,0);}}
+  #textInput{
+    flex:1 1 auto;min-height:60px;max-height:140px;resize:none;
+    border-radius:20px;border:3px solid #d5edf6;background:#fff;
+    padding:15px 16px;font-size:19px;line-height:1.4;color:var(--ink);
+    font-family:inherit;outline:none;
+  }
+  #textInput:focus{border-color:var(--sky-deep);}
+  .send{
+    flex:0 0 auto;min-width:92px;height:60px;border-radius:20px;
+    background:linear-gradient(180deg,var(--bubble-user-a),var(--bubble-user-b));
+    color:#fff;font-size:19px;font-weight:800;box-shadow:0 8px 18px rgba(26,166,205,.35);
+  }
+  .send:disabled{opacity:.5;}
+  .hint-lang{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));
+    background:rgba(21,58,74,.85);color:#fff;font-size:14px;padding:8px 14px;border-radius:14px;
+    z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;
+  }
+  .hint-lang.on{opacity:1;}
+
+  /* ---------- 아빠 보기 ---------- */
+  #dad{
+    position:fixed;inset:0;z-index:45;flex-direction:column;
+    background:linear-gradient(180deg,#eef8ff,#ffffff);
+    height:100dvh;
+  }
+  .dad-head{
+    display:flex;align-items:center;gap:10px;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+    border-bottom:2px solid #e2eef5;background:#fff;
+  }
+  .dad-head h2{font-size:21px;margin:0;font-weight:800;}
+  .dad-head .close{margin-left:auto;font-size:26px;width:44px;height:44px;border-radius:14px;background:#f1f6f9;}
+  .dad-tabs{display:flex;gap:8px;padding:12px 14px 6px;}
+  .dad-tab{flex:1 1 0;height:54px;border-radius:16px;background:#fff;box-shadow:var(--shadow);font-weight:800;font-size:18px;}
+  .dad-tab.on{background:linear-gradient(180deg,var(--bubble-user-a),var(--bubble-user-b));color:#fff;}
+  .dad-body{flex:1 1 auto;overflow-y:auto;padding:8px 14px 24px;display:flex;flex-direction:column;gap:8px;}
+  .dmsg{border-radius:16px;padding:10px 14px;background:#fff;box-shadow:0 2px 10px rgba(21,58,74,.07);font-size:16px;}
+  .dmsg .m{font-size:12px;color:var(--ink-soft);font-weight:700;margin-bottom:3px;}
+  .dmsg.u{background:#e7f8ff;}
+  .dmsg.a{background:#f3fff8;}
+  .dad-empty{color:var(--ink-soft);text-align:center;margin-top:40px;font-size:17px;}
+  /* 잠금 모달 */
+  #askPw{
+    position:fixed;inset:0;z-index:60;background:rgba(21,58,74,.45);
+    display:flex;align-items:center;justify-content:center;padding:24px;
+  }
+  #askPw .box{background:#fff;border-radius:26px;padding:24px 20px;width:min(400px,100%);text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.2);}
+  #askPw h3{margin:0 0 6px;font-size:21px;}
+  #askPw p{margin:0 0 14px;color:var(--ink-soft);font-size:15px;}
+  #askPw input{width:100%;height:58px;border-radius:18px;border:3px solid #d5edf6;text-align:center;font-size:22px;letter-spacing:2px;outline:none;}
+  #askPw .row{display:flex;gap:10px;margin-top:12px;}
+  #askPw .row button{flex:1 1 0;height:56px;border-radius:16px;font-weight:800;font-size:18px;}
+  #askPw .cancel{background:#eef4f8;}
+  #askPw .ok{background:linear-gradient(180deg,var(--bubble-user-a),var(--bubble-user-b));color:#fff;}
+
+  /* 가로 화면 / 작은 높이 */
+  @media (orientation:landscape) and (max-height:620px){
+    body{font-size:17px;}
+    .topbar{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px;}
+    .who{min-height:44px;padding:4px 12px;font-size:16px;}
+    .icon-btn{width:44px;height:44px;border-radius:14px;font-size:20px;}
+    .quick{min-height:44px;font-size:15px;padding:6px 12px;}
+    .mic,.send{height:52px;}
+    .mic{width:52px;font-size:24px;}
+    #textInput{min-height:52px;padding:11px 14px;font-size:17px;}
+    .gate-card img{width:80px;height:80px;}
+    .gate-card h1{font-size:22px;}
+    .kid-card{min-height:190px;width:200px;}
+    .kid-card .face{font-size:58px;}
+    .kid-card .name{font-size:25px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 잠금 화면 ===== -->
+<div id="gate" class="screen on">
+  <div class="gate-card">
+    <img src="icon-192.png" alt="코코" />
+    <h1>리안 · 제이의<br/>AI 친구 <span>코코</span></h1>
+    <p class="sub">가족 비밀번호를 입력해 줘!</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="gateInput" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="비밀번호" />
+      <button class="btn-primary" type="submit">들어가기 🚪</button>
+    </form>
+    <p id="gateErr" class="err"></p>
+    <label class="keep"><input type="checkbox" id="gateKeep" checked /> 이 태블릿에서는 기억하기</label>
+  </div>
+</div>
+
+<!-- ===== 누구야? ===== -->
+<div id="profile" class="screen">
+  <p class="lead">안녕! 누가 놀러 왔어?<small>코코가 기다리고 있었어 😊</small></p>
+  <div class="kid-row">
+    <button class="kid-card rian" data-child="rian">
+      <span class="face">👦</span>
+      <span class="name">리안</span>
+      <span class="age">8살</span>
+    </button>
+    <button class="kid-card jay" data-child="jay">
+      <span class="face">🧒</span>
+      <span class="name">제이</span>
+      <span class="age">7살</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===== 대화 ===== -->
+<div id="chat" class="screen">
+  <header class="topbar">
+    <button id="whoBtn" class="who">
+      <span class="face" id="whoFace">👦</span>
+      <span id="whoName">리안</span>
+      <span class="sw">바꾸기</span>
+    </button>
+    <div class="top-actions">
+      <button id="ttsBtn" class="icon-btn" title="읽어주기" aria-label="읽어주기">🔊</button>
+      <button id="langBtn" class="icon-btn small" title="말하는 언어" aria-label="언어 바꾸기">한국어</button>
+      <button id="dadBtn" class="icon-btn" title="아빠 보기" aria-label="아빠 보기">🔒</button>
+    </div>
+  </header>
+
+  <main id="messages" class="messages"></main>
+
+  <div class="quick-row" id="quickRow">
+    <button class="quick" data-q="이탈리아 숙제를 같이 해 줘! 내가 숙제를 말하면 도와줄래?">🇮🇹 이탈리아어 숙제</button>
+    <button class="quick" data-q="한국어 글쓰기 숙제를 도와줘! 무슨 주제로 쓸지 같이 정해 줘.">🇰🇷 한국어 글쓰기</button>
+    <button class="quick" data-q="수학 퀴즈 하나 내 줘! 내가 맞히면 칭찬해 줘.">🔢 수학 퀴즈</button>
+    <button class="quick" data-q="재미있는 이야기 하나 들려줘!">🦕 재미있는 이야기</button>
+  </div>
+
+  <footer class="composer">
+    <button id="micBtn" class="mic" title="말하기" aria-label="말하기">🎤</button>
+    <textarea id="textInput" rows="1" placeholder="코코에게 말해 봐!" enterkeyhint="send"></textarea>
+    <button id="sendBtn" class="send">보내기</button>
+  </footer>
+</div>
+
+<div id="hintLang" class="hint-lang"></div>
+
+<!-- ===== 아빠 보기 ===== -->
+<div id="dad" class="screen">
+  <div class="dad-head">
+    <h2>🔒 아빠 보기</h2>
+    <button class="close" id="dadClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="dad-tabs">
+    <button class="dad-tab on" data-tab="rian">👦 리안</button>
+    <button class="dad-tab" data-tab="jay">🧒 제이</button>
+  </div>
+  <div class="dad-body" id="dadBody"></div>
+</div>
+
+<!-- 아빠 비밀번호 다시 -->
+<div id="askPw" class="screen">
+  <div class="box">
+    <h3>아빠만 볼 수 있어요</h3>
+    <p>가족 비밀번호를 다시 입력해 주세요</p>
+    <input id="askPwInput" type="password" autocomplete="off" />
+    <p class="err" id="askPwErr" style="min-height:20px;"></p>
+    <div class="row">
+      <button class="cancel" id="askPwCancel">취소</button>
+      <button class="ok" id="askPwOk">열기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 설정 ===== */
+  var SUPABASE_URL = "https://ugcaozbtpircgnraqlhq.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_znSsxddjlMWtYFqxw8WH6g_0y8xtCTE";
+  var CHAT_URL = SUPABASE_URL + "/functions/v1/kids-chat";
+  var TABLE_URL = SUPABASE_URL + "/rest/v1/kids_chats";
+
+  var PW_HASH = "2150c02ca381c7ce2b0333a8c1e595f4d5dccc36579960822ec285ea706c3117"; // rianjay
+  var K_AUTH = "kids_auth_v1";
+  var K_CHILD = "kids_child_v1";
+  var K_TTS = "kids_tts_v1";
+  var K_LANG = "kids_lang_v1";
+
+  var KIDS = {
+    rian: { name: "리안", face: "👦", age: "8살" },
+    jay:  { name: "제이", face: "🧒", age: "7살" }
+  };
+
+  var GREETING = {
+    rian: "안녕 리안아! 나는 코코야 🌟 오늘 뭐 하고 놀까? 숙제도 같이 할 수 있어!",
+    jay:  "안녕 제이야! 나는 코코야 😊 같이 재미있는 거 해 볼까?"
+  };
+
+  var state = {
+    child: null,
+    history: [],      // [{role,content}]
+    busy: false,
+    tts: true,
+    lang: "ko",       // ko | it
+    recognition: null,
+    listening: false
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var messagesEl = $("messages");
+
+  function show(id){
+    ["gate","profile","chat","dad"].forEach(function(s){ $(s).classList.remove("on"); });
+    if (id) $(id).classList.add("on");
+  }
+
+  /* ===== 저장소 ===== */
+  function storeGet(k){
+    try { return localStorage.getItem(k) || sessionStorage.getItem(k); } catch(e){ return null; }
+  }
+  function storeSet(k,v,persist){
+    try {
+      if (persist) { localStorage.setItem(k,v); sessionStorage.removeItem(k); }
+      else { sessionStorage.setItem(k,v); localStorage.removeItem(k); }
+    } catch(e){}
+  }
+
+  async function sha256Hex(str){
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+  }
+
+  /* ===== 잠금 ===== */
+  var authed = storeGet(K_AUTH) === PW_HASH;
+
+  $("gateForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var val = $("gateInput").value.trim();
+    if (!val) return;
+    var h = await sha256Hex(val);
+    if (h === PW_HASH){
+      authed = true;
+      storeSet(K_AUTH, PW_HASH, $("gateKeep").checked);
+      $("gateErr").textContent = "";
+      $("gateInput").value = "";
+      startAfterAuth();
+    } else {
+      $("gateErr").textContent = "비밀번호가 달라! 다시 해 볼래?";
+      $("gateInput").value = "";
+      $("gateInput").focus();
+    }
+  });
+
+  function startAfterAuth(){
+    var last = storeGet(K_CHILD);
+    if (last && KIDS[last]) enterChat(last);
+    else { show("profile"); }
+  }
+
+  /* ===== 프로필 ===== */
+  Array.prototype.forEach.call(document.querySelectorAll(".kid-card"), function(btn){
+    btn.addEventListener("click", function(){ enterChat(btn.dataset.child); });
+  });
+  $("whoBtn").addEventListener("click", function(){ show("profile"); });
+
+  function enterChat(child){
+    state.child = child;
+    storeSet(K_CHILD, child, true);
+    $("whoFace").textContent = KIDS[child].face;
+    $("whoName").textContent = KIDS[child].name;
+    $("textInput").placeholder = KIDS[child].name + "아, 코코에게 말해 봐!";
+    show("chat");
+    loadHistory(child);
+  }
+
+  /* ===== 말풍선 ===== */
+  function nowLabel(){
+    var d = new Date();
+    return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  function dayLabel(iso){
+    var d = new Date(iso);
+    var t = new Date();
+    var same = d.toDateString() === t.toDateString();
+    if (same) return "오늘";
+    var y = new Date(t.getTime() - 86400000);
+    if (d.toDateString() === y.toDateString()) return "어제";
+    return (d.getMonth()+1) + "월 " + d.getDate() + "일";
+  }
+
+  function addBubble(role, text, opts){
+    opts = opts || {};
+    var wrap = document.createElement("div");
+    wrap.className = "msg " + (role === "assistant" ? "bot" : "me");
+    if (role === "assistant"){
+      var av = document.createElement("div");
+      av.className = "av";
+      av.innerHTML = '<img src="icon-192.png" alt="코코">';
+      wrap.appendChild(av);
+    }
+    var b = document.createElement("div");
+    b.className = "bubble";
+    b.textContent = text;
+    wrap.appendChild(b);
+    if (opts.time){
+      var t = document.createElement("div");
+      t.className = "time";
+      t.textContent = opts.time;
+      wrap.appendChild(t);
+    }
+    messagesEl.appendChild(wrap);
+    scrollBottom();
+    return wrap;
+  }
+  function addDaySep(text){
+    var d = document.createElement("div");
+    d.className = "day-sep";
+    d.textContent = text;
+    messagesEl.appendChild(d);
+  }
+  function scrollBottom(){
+    requestAnimationFrame(function(){ messagesEl.scrollTop = messagesEl.scrollHeight; });
+  }
+  function addTyping(){
+    var wrap = document.createElement("div");
+    wrap.className = "msg bot";
+    wrap.id = "typingMsg";
+    wrap.innerHTML = '<div class="av"><img src="icon-192.png" alt="코코"></div>' +
+      '<div class="bubble typing"><i></i><i></i><i></i></div>';
+    messagesEl.appendChild(wrap);
+    scrollBottom();
+    return wrap;
+  }
+  function removeTyping(){
+    var el = $("typingMsg");
+    if (el) el.remove();
+  }
+
+  /* ===== 기록 불러오기 ===== */
+  async function loadHistory(child){
+    messagesEl.innerHTML = "";
+    state.history = [];
+    var rows = [];
+    try {
+      var res = await fetch(TABLE_URL + "?child=eq." + child + "&select=role,content,created_at&order=created_at.desc&limit=30", {
+        headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
+      });
+      if (res.ok) rows = (await res.json()).reverse();
+    } catch(e){}
+
+    if (rows.length){
+      var lastDay = null;
+      rows.forEach(function(r){
+        var dl = dayLabel(r.created_at);
+        if (dl !== lastDay){ addDaySep(dl); lastDay = dl; }
+        addBubble(r.role, r.content, { time: nowLabelOf(r.created_at) });
+      });
+      state.history = rows.slice(-10).map(function(r){ return { role: r.role, content: r.content }; });
+    } else {
+      addBubble("assistant", GREETING[child]);
+    }
+    scrollBottom();
+  }
+  function nowLabelOf(iso){
+    var d = new Date(iso);
+    return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+
+  /* ===== 저장 ===== */
+  function saveMsg(child, role, content){
+    return fetch(TABLE_URL, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify({ child: child, role: role, content: content })
+    }).catch(function(){});
+  }
+
+  /* ===== 보내기 ===== */
+  async function send(text){
+    text = (text || "").trim();
+    if (!text || state.busy || !state.child) return;
+    state.busy = true;
+    $("sendBtn").disabled = true;
+    $("textInput").value = "";
+    autoGrow();
+
+    var child = state.child;
+    addBubble("user", text, { time: nowLabel() });
+    saveMsg(child, "user", text);
+
+    var hist = state.history.slice(-10);
+    addTyping();
+
+    try {
+      var res = await fetch(CHAT_URL, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ child: child, message: text, history: hist })
+      });
+      var data = null;
+      try { data = await res.json(); } catch(e){}
+      removeTyping();
+      if (!res.ok || !data || !data.reply){
+        addBubble("assistant", "앗, 코코가 지금 잠깐 졸았나 봐 😴 다시 한 번 말해 줄래?");
+        return;
+      }
+      var reply = data.reply;
+      addBubble("assistant", reply);
+      saveMsg(child, "assistant", reply);
+      state.history.push({ role: "user", content: text });
+      state.history.push({ role: "assistant", content: reply });
+      if (state.history.length > 12) state.history = state.history.slice(-12);
+      if (state.tts) speak(reply);
+    } catch(e){
+      removeTyping();
+      addBubble("assistant", "인터넷이 잠깐 끊긴 것 같아 📶 와이파이를 확인하고 다시 말해 줄래?");
+    } finally {
+      state.busy = false;
+      $("sendBtn").disabled = false;
+    }
+  }
+
+  $("sendBtn").addEventListener("click", function(){ send($("textInput").value); });
+  $("textInput").addEventListener("keydown", function(e){
+    if (e.key === "Enter" && !e.shiftKey){
+      e.preventDefault();
+      send($("textInput").value);
+    }
+  });
+  function autoGrow(){
+    var el = $("textInput");
+    el.style.height = "auto";
+    el.style.height = Math.min(el.scrollHeight, 140) + "px";
+  }
+  $("textInput").addEventListener("input", autoGrow);
+
+  Array.prototype.forEach.call(document.querySelectorAll(".quick"), function(btn){
+    btn.addEventListener("click", function(){ send(btn.dataset.q); });
+  });
+
+  /* ===== 읽어주기 ===== */
+  function pickVoice(lang){
+    if (!window.speechSynthesis) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    var want = lang === "it" ? "it" : "ko";
+    var match = voices.filter(function(v){ return (v.lang || "").toLowerCase().indexOf(want) === 0; });
+    return match.length ? match[0] : null;
+  }
+  function speak(text){
+    if (!window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = state.lang === "it" ? "it-IT" : "ko-KR";
+      var v = pickVoice(state.lang);
+      if (v) u.voice = v;
+      u.rate = state.lang === "it" ? 0.95 : 0.98;
+      u.pitch = 1.12;
+      window.speechSynthesis.speak(u);
+    } catch(e){}
+  }
+  if (window.speechSynthesis){
+    window.speechSynthesis.onvoiceschanged = function(){};
+  }
+
+  var ttsStored = storeGet(K_TTS);
+  state.tts = ttsStored === null ? true : ttsStored === "1";
+  function paintTts(){
+    $("ttsBtn").classList.toggle("off", !state.tts);
+    $("ttsBtn").textContent = state.tts ? "🔊" : "🔇";
+  }
+  paintTts();
+  $("ttsBtn").addEventListener("click", function(){
+    state.tts = !state.tts;
+    storeSet(K_TTS, state.tts ? "1" : "0", true);
+    paintTts();
+    if (!state.tts && window.speechSynthesis) window.speechSynthesis.cancel();
+    if (state.tts) showHint(state.lang === "it" ? "이탈리아어로 읽어 줄게! 🔊" : "한국어로 읽어 줄게! 🔊");
+  });
+
+  /* ===== 말하는 언어 ===== */
+  var langStored = storeGet(K_LANG);
+  state.lang = langStored === "it" ? "it" : "ko";
+  function paintLang(){
+    $("langBtn").textContent = state.lang === "it" ? "이탈리아" : "한국어";
+  }
+  paintLang();
+  $("langBtn").addEventListener("click", function(){
+    state.lang = state.lang === "it" ? "ko" : "it";
+    storeSet(K_LANG, state.lang, true);
+    paintLang();
+    showHint(state.lang === "it" ? "🎤 이탈리아어로 말할게 (Parli italiano!)" : "🎤 한국어로 말할게!");
+    if (state.listening) startListening(); // 언어 바꾸면 다시 시작
+  });
+  var hintTimer = null;
+  function showHint(text){
+    var el = $("hintLang");
+    el.textContent = text;
+    el.classList.add("on");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function(){ el.classList.remove("on"); }, 2200);
+  }
+
+  /* ===== 음성 인식 ===== */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function startListening(){
+    if (!SR){
+      showHint("이 브라우저에서는 말하기가 안 돼 😢");
+      return;
+    }
+    if (state.listening && state.recognition){
+      try { state.recognition.stop(); } catch(e){}
+      return;
+    }
+    var rec = new SR();
+    rec.lang = state.lang === "it" ? "it-IT" : "ko-KR";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    rec.onstart = function(){
+      state.listening = true;
+      $("micBtn").classList.add("listening");
+      $("micBtn").textContent = "⏹";
+      showHint(state.lang === "it" ? "듣고 있어… 이탈리아어로 말해!" : "듣고 있어… 말해 봐!");
+    };
+    rec.onresult = function(ev){
+      var txt = "";
+      for (var i = 0; i < ev.results.length; i++){ txt += ev.results[i][0].transcript; }
+      $("textInput").value = txt;
+      autoGrow();
+    };
+    rec.onerror = function(ev){
+      var code = ev.error || "";
+      if (code === "not-allowed" || code === "service-not-allowed"){
+        showHint("마이크를 쓸 수 없어. 브라우저 설정에서 허용해 줘!");
+      } else if (code === "no-speech"){
+        showHint("잘 안 들렸어. 한 번 더 말해 볼래?");
+      } else if (code !== "aborted"){
+        showHint("말하기가 잘 안 돼 😢 글로 써 줄래?");
+      }
+    };
+    rec.onend = function(){
+      state.listening = false;
+      $("micBtn").classList.remove("listening");
+      $("micBtn").textContent = "🎤";
+      var txt = $("textInput").value.trim();
+      if (txt) send(txt);
+    };
+    state.recognition = rec;
+    try { rec.start(); }
+    catch(e){ state.listening = false; $("micBtn").classList.remove("listening"); $("micBtn").textContent = "🎤"; }
+  }
+  $("micBtn").addEventListener("click", startListening);
+
+  /* ===== 아빠 보기 ===== */
+  $("dadBtn").addEventListener("click", function(){
+    $("askPwInput").value = "";
+    $("askPwErr").textContent = "";
+    $("askPw").classList.add("on");
+    setTimeout(function(){ $("askPwInput").focus(); }, 120);
+  });
+  $("askPwCancel").addEventListener("click", function(){ $("askPw").classList.remove("on"); });
+  $("askPwOk").addEventListener("click", checkDadPw);
+  $("askPwInput").addEventListener("keydown", function(e){ if (e.key === "Enter") checkDadPw(); });
+
+  async function checkDadPw(){
+    var val = $("askPwInput").value.trim();
+    if (!val) return;
+    var h = await sha256Hex(val);
+    if (h !== PW_HASH){
+      $("askPwErr").textContent = "비밀번호가 달라요";
+      $("askPwInput").value = "";
+      return;
+    }
+    $("askPw").classList.remove("on");
+    openDad(dadTab);
+  }
+
+  var dadCache = null;
+  var dadTab = "rian";
+  async function openDad(child){
+    dadTab = child;
+    var tabs = document.querySelectorAll(".dad-tab");
+    for (var i = 0; i < tabs.length; i++){
+      tabs[i].classList.toggle("on", tabs[i].dataset.tab === child);
+    }
+    $("dadBody").innerHTML = '<p class="dad-empty">불러오는 중…</p>';
+    show("dad");
+    if (!dadCache){
+      try {
+        var res = await fetch(TABLE_URL + "?select=child,role,content,created_at&order=created_at.desc&limit=300", {
+          headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
+        });
+        dadCache = res.ok ? await res.json() : [];
+      } catch(e){ dadCache = []; }
+    }
+    var rows = (dadCache || []).filter(function(r){ return r.child === child; });
+    var body = $("dadBody");
+    if (!rows.length){
+      body.innerHTML = '<p class="dad-empty">아직 대화가 없어요.</p>';
+      return;
+    }
+    body.innerHTML = "";
+    rows.reverse().forEach(function(r){
+      var d = new Date(r.created_at);
+      var stamp = (d.getMonth()+1) + "/" + d.getDate() + " " +
+        String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+      var div = document.createElement("div");
+      div.className = "dmsg " + (r.role === "user" ? "u" : "a");
+      var m = document.createElement("div");
+      m.className = "m";
+      m.textContent = (r.role === "user" ? KIDS[child].name : "코코") + " · " + stamp;
+      var c = document.createElement("div");
+      c.textContent = r.content;
+      div.appendChild(m); div.appendChild(c);
+      body.appendChild(div);
+    });
+  }
+  $("dadClose").addEventListener("click", function(){
+    show("chat");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".dad-tab"), function(t){
+    t.addEventListener("click", function(){ openDad(t.dataset.tab); });
+  });
+
+  /* ===== 시작 ===== */
+  if (authed){
+    $("gate").classList.remove("on");
+    startAfterAuth();
+  } else {
+    show("gate");
+    setTimeout(function(){ $("gateInput").focus(); }, 200);
+  }
+})();
+</script>
+</body>
+</html>
