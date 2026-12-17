@@ -149,6 +149,13 @@
   .msg.bot .bubble{background:#fff;box-shadow:var(--shadow);border-bottom-left-radius:8px;}
   .msg.me .bubble{background:linear-gradient(180deg,var(--bubble-user-a),var(--bubble-user-b));color:#fff;border-bottom-right-radius:8px;box-shadow:0 6px 16px rgba(26,166,205,.28);}
   .msg .time{font-size:12px;color:var(--ink-soft);align-self:flex-end;margin-bottom:4px;}
+  .msg .replay{
+    flex:0 0 auto;width:46px;height:46px;border-radius:16px;background:#fff;
+    box-shadow:var(--shadow);font-size:20px;display:flex;align-items:center;justify-content:center;
+    margin-bottom:4px;
+  }
+  .msg .replay:active{transform:scale(.94);}
+  .msg .replay.speaking{background:#fff3c4;box-shadow:0 0 0 3px #ffe58a inset;}
   .typing{display:flex;gap:5px;padding:16px;}
   .typing i{width:9px;height:9px;border-radius:50%;background:#9fd6e8;animation:blink 1s infinite;}
   .typing i:nth-child(2){animation-delay:.15s;}
@@ -483,6 +490,16 @@
     b.className = "bubble";
     b.textContent = text;
     wrap.appendChild(b);
+    if (role === "assistant" && opts.replay !== false){
+      var rp = document.createElement("button");
+      rp.type = "button";
+      rp.className = "replay";
+      rp.textContent = "🔊";
+      rp.setAttribute("aria-label", "다시 듣기");
+      rp.title = "다시 듣기";
+      rp.addEventListener("click", function(e){ e.stopPropagation(); speak(text); });
+      wrap.appendChild(rp);
+    }
     if (opts.time){
       var t = document.createElement("div");
       t.className = "time";
@@ -629,22 +646,32 @@
   });
 
   /* ===== 읽어주기 ===== */
+  function detectLang(text){
+    if (/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/.test(text)) return "ko";
+    if (/[\u00C0-\u00FF]/.test(text)) return "it";
+    if (/\b(il|lo|la|gli|le|un|una|che|per|con|sono|sei|ciao|grazie|molto|bene|andiamo|come|perché|questo|questa|anche|dove)\b/i.test(text)) return "it";
+    return state.lang;
+  }
   function pickVoice(lang){
     if (!window.speechSynthesis) return null;
     var voices = window.speechSynthesis.getVoices() || [];
     var want = lang === "it" ? "it" : "ko";
     var match = voices.filter(function(v){ return (v.lang || "").toLowerCase().indexOf(want) === 0; });
+    // 한국어 음성: 가능하면 여성/자연스러운 음성을 선호
+    var nice = match.filter(function(v){ return /(female|Google|Yuna|Heami|Siri)/i.test(v.name || ""); });
+    if (nice.length) return nice[0];
     return match.length ? match[0] : null;
   }
-  function speak(text){
-    if (!window.speechSynthesis) return;
+  function speak(text, lang){
+    if (!window.speechSynthesis || !text) return;
+    lang = lang || detectLang(text);
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = state.lang === "it" ? "it-IT" : "ko-KR";
-      var v = pickVoice(state.lang);
+      u.lang = lang === "it" ? "it-IT" : "ko-KR";
+      var v = pickVoice(lang);
       if (v) u.voice = v;
-      u.rate = state.lang === "it" ? 0.95 : 0.98;
+      u.rate = 0.95;
       u.pitch = 1.12;
       window.speechSynthesis.speak(u);
     } catch(e){}
