@@ -310,13 +310,14 @@
     box-shadow:0 8px 18px var(--ring);
     display:flex;align-items:center;justify-content:center;gap:6px;
   }
-  .send svg{width:22px;height:22px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .send svg{display:none;width:22px;height:22px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
   .send:disabled{opacity:.45;box-shadow:none;}
   @media (max-width:430px){
     #textInput{padding:12px 14px;font-size:18px;}
     #textInput::placeholder{font-size:15px;letter-spacing:-.5px;}
     .send{min-width:56px;padding:0;}
     .send .lbl{display:none;}
+    .send svg{display:block;}
   }
   .hint-lang{
     position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));
