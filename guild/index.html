@@ -391,6 +391,44 @@
 
     .send-btn:disabled { opacity: 0.5; pointer-events: none; }
 
+    /* 직통 답장 (코박사 · 코빈치) */
+    .direct-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .direct-btn {
+      flex: 1 1 0;
+      min-width: 132px;
+      background: rgba(8, 12, 16, 0.92);
+      color: var(--agent-color, var(--text));
+      border: 2px solid var(--agent-color, #fff);
+      box-shadow: 2px 2px 0 #000;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .direct-btn:active { transform: translateY(2px); box-shadow: none; }
+    .direct-btn:disabled { opacity: 0.55; pointer-events: none; }
+    .direct-btn.busy { background: rgba(35, 29, 7, 0.95); }
+
+    .chat-row.is-live .chat-bubble {
+      border-style: dashed;
+      animation: livePulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
     /* Chat Bubbles */
     .chat-list {
       display: flex;
@@ -808,6 +846,10 @@
           <input class="cmd-input" id="chatInput" type="text" placeholder="길드 단톡방에 지시나 말을 남겨..." autocomplete="off" />
           <button class="send-btn" id="chatSendBtn" type="submit">▶ 전송</button>
         </form>
+        <div class="direct-row">
+          <button type="button" class="direct-btn" id="directGptBtn" style="--agent-color:var(--gpt)">📜 코박사 바로 답장</button>
+          <button type="button" class="direct-btn" id="directGeminiBtn" style="--agent-color:var(--gemini)">🎨 코빈치 바로 답장</button>
+        </div>
 
       </div>
 
@@ -937,6 +979,7 @@
     
     const SUPABASE_URL = "https://ugcaozbtpircgnraqlhq.supabase.co";
     const SB_KEY = "sb_publishable_znSsxddjlMWtYFqxw8WH6g_0y8xtCTE";
+    const AI_REPLY_URL = `${SUPABASE_URL}/functions/v1/guild-ai-reply`;
     function sbHeaders(prefer) {
       const h = {
         "apikey": SB_KEY,
@@ -1078,9 +1121,8 @@
       const list = document.getElementById("chatList");
       if (allMessages.length === 0) {
         list.innerHTML = `<div class="empty-state">아직 단톡방이 조용하다... 첫 명령을 내려 봐!</div>`;
-        return;
-      }
-      list.innerHTML = allMessages.map(m => {
+      } else {
+        list.innerHTML = allMessages.map(m => {
         const agent = AGENT_MAP[m.sender] || { name: m.sender, role: "", color: "#94a3b8" };
         const isUser = m.sender === "user" || m.sender === "boss";
         const mentions = Array.isArray(m.mentions) ? m.mentions : [];
@@ -1103,6 +1145,9 @@
           </div>
         `;
       }).join("");
+      }
+      // 직통 답장 대기 버블은 새로고침 뒤에도 맨 위(최신)에 남긴다
+      Object.values(liveReplies).forEach(el => list.insertBefore(el, list.firstChild));
     }
 
     function renderTasks() {
@@ -1376,12 +1421,147 @@
         errEl.style.display = "none";
         input.value = "";
         await refreshAll();
+        // 코박사/코빈치에게 보냈으면 저장 직후 바로 직통 답장을 건다(입력은 막지 않는다)
+        if (mentions.length === 1 && (mentions[0] === "gpt" || mentions[0] === "gemini")) {
+          askDirect(mentions[0], body);
+        }
       } catch (err) {
         errEl.textContent = "전송 중 통신 에러가 났어!";
         errEl.style.display = "block";
       } finally {
         sendBtn.disabled = false;
         sendBtn.textContent = "▶ 전송";
+      }
+    }
+
+    // ── 코박사 · 코빈치 직통 답장 (Supabase Edge Function: guild-ai-reply) ──
+    const liveReplies = {};
+    const directBusy = { gpt: false, gemini: false };
+    const DIRECT_LABEL = { gpt: "📜 코박사 바로 답장", gemini: "🎨 코빈치 바로 답장" };
+    const DIRECT_THINK = { gpt: "코박사 생각중...", gemini: "코빈치 생각중..." };
+    const DIRECT_NAME = { gpt: "코박사", gemini: "코빈치" };
+
+    function directBtn(target) {
+      return document.getElementById(target === "gpt" ? "directGptBtn" : "directGeminiBtn");
+    }
+
+    function setDirectBusy(target, busy) {
+      directBusy[target] = busy;
+      const btn = directBtn(target);
+      if (!btn) return;
+      btn.disabled = busy;
+      btn.classList.toggle("busy", busy);
+      btn.textContent = busy ? `⏳ ${DIRECT_THINK[target]}` : DIRECT_LABEL[target];
+    }
+
+    function createLiveBubble(target) {
+      const agent = AGENT_MAP[target] || { name: target, role: "", color: "#94a3b8" };
+      const row = document.createElement("div");
+      row.className = "chat-row is-live";
+      row.style.setProperty("--agent-color", agent.color);
+      row.innerHTML = `
+        ${avatarHtml(target)}
+        <div class="chat-bubble" style="--agent-color:${agent.color}">
+          <div class="chat-head">
+            <span class="chat-sender">${escapeHtml(agent.role ? agent.role + " " : "")}${escapeHtml(agent.name)} · 직통</span>
+            <span class="chat-time">생각중...</span>
+          </div>
+          <p class="chat-body">생각중...</p>
+        </div>
+      `;
+      return row;
+    }
+
+    async function askDirect(target, prompt) {
+      if (target !== "gpt" && target !== "gemini") return;
+      if (directBusy[target]) return;
+      setDirectBusy(target, true);
+
+      const row = createLiveBubble(target);
+      const bodyEl = row.querySelector(".chat-body");
+      const timerEl = row.querySelector(".chat-time");
+      liveReplies[target] = row;
+      renderChat();
+
+      const t0 = Date.now();
+      let typing = false;
+      let acc = "";
+      let saved = false;
+      const ticker = setInterval(() => {
+        if (!typing) timerEl.textContent = `생각중... ${Math.round((Date.now() - t0) / 1000)}초`;
+      }, 500);
+
+      try {
+        const res = await fetch(AI_REPLY_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SB_KEY,
+            "Authorization": `Bearer ${SB_KEY}`,
+          },
+          body: JSON.stringify(Object.assign({ target, stream: true }, prompt ? { prompt } : {})),
+        });
+        if (!res.ok || !res.body) {
+          let msg = `HTTP ${res.status}`;
+          try { const j = await res.json(); msg = j.error || msg; } catch (_) {}
+          throw new Error(msg);
+        }
+
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = "";
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let idx;
+          while ((idx = buf.indexOf("\n\n")) !== -1) {
+            const chunk = buf.slice(0, idx);
+            buf = buf.slice(idx + 2);
+            for (const rawLine of chunk.split("\n")) {
+              const line = rawLine.trim();
+              if (!line.startsWith("data:")) continue;
+              let evt;
+              try { evt = JSON.parse(line.slice(5).trim()); } catch (_) { continue; }
+              if (evt.type === "delta" && evt.text) {
+                acc += evt.text;
+                typing = true;
+                timerEl.textContent = "답장중";
+                bodyEl.textContent = acc;
+              } else if (evt.type === "done") {
+                if (evt.reply) { acc = evt.reply; bodyEl.textContent = acc; }
+                if (evt.save_error) {
+                  timerEl.textContent = "저장 실패";
+                } else {
+                  timerEl.textContent = "직통 답장";
+                  saved = true;
+                }
+              } else if (evt.type === "error") {
+                throw new Error(evt.error || "답장 생성 실패");
+              }
+            }
+          }
+        }
+        if (!acc.trim()) throw new Error("빈 답장을 받았어");
+      } catch (err) {
+        saved = false;
+        const msg = String((err && err.message) || err);
+        timerEl.textContent = "실패";
+        bodyEl.textContent = `${acc ? acc + "\n\n" : ""}⚠ 직통 답장 실패: ${msg}`;
+        const errEl = document.getElementById("errorBanner");
+        if (errEl) {
+          errEl.textContent = `직통 답장 실패: ${msg}`;
+          errEl.style.display = "block";
+        }
+      } finally {
+        clearInterval(ticker);
+        setDirectBusy(target, false);
+        if (saved) {
+          delete liveReplies[target];
+          await refreshAll();
+        } else {
+          setTimeout(() => { delete liveReplies[target]; renderChat(); }, 7000);
+        }
       }
     }
 
@@ -1426,6 +1606,8 @@
 
     document.getElementById("refreshBtn").addEventListener("click", refreshAll);
     document.getElementById("chatForm").addEventListener("submit", submitChat);
+    document.getElementById("directGptBtn").addEventListener("click", () => askDirect("gpt"));
+    document.getElementById("directGeminiBtn").addEventListener("click", () => askDirect("gemini"));
     document.getElementById("taskForm").addEventListener("submit", submitTask);
     document.getElementById("pasteForm").addEventListener("submit", submitPaste);
     document.querySelectorAll(".quick-chip").forEach(chip => {
