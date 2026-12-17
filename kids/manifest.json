@@ -1,14 +1,14 @@
 {
-  "name": "아이언맨 AI 친구",
-  "short_name": "아이언맨",
-  "description": "리안과 제이만 쓰는 히어로 AI 친구 아이언맨",
+  "name": "리안 · 제이의 히어로 친구",
+  "short_name": "히어로 친구",
+  "description": "리안은 아이언맨, 제이는 번개맨과 이야기하는 우리 가족 전용 히어로 AI 친구",
   "lang": "ko",
   "start_url": "/kids/",
   "scope": "/kids/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1120",
-  "theme_color": "#991b1b",
+  "background_color": "#F6F8FC",
+  "theme_color": "#FFF3EF",
   "icons": [
     {
       "src": "/kids/icon-192.png",

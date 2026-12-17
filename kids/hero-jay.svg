@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="번개맨">
+  <defs>
+    <linearGradient id="jBlue" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#3C7BFF"/>
+      <stop offset="0.5" stop-color="#2159E0"/>
+      <stop offset="1" stop-color="#163C9E"/>
+    </linearGradient>
+    <linearGradient id="jCape" x1="0.1" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#274BB0"/>
+      <stop offset="1" stop-color="#101F58"/>
+    </linearGradient>
+    <linearGradient id="jGoggle" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#FFD868"/>
+      <stop offset="0.5" stop-color="#FFB01F"/>
+      <stop offset="1" stop-color="#DE8800"/>
+    </linearGradient>
+    <linearGradient id="jSkin" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#FFDDBE"/>
+      <stop offset="1" stop-color="#F3BE95"/>
+    </linearGradient>
+    <linearGradient id="jGold" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#FFE88F"/>
+      <stop offset="1" stop-color="#F7B500"/>
+    </linearGradient>
+    <filter id="jSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- 망토 (어깨 뒤로 펼쳐짐) -->
+  <path d="M14 200 C14 158 28 126 54 114 L100 124 L146 114 C172 126 186 158 186 200 Z" fill="url(#jCape)"/>
+  <path d="M14 200 C14 158 28 126 54 114 L60 122 C40 134 30 164 30 200 Z" fill="#3A63C9" opacity="0.45"/>
+  <path d="M186 200 C186 158 172 126 146 114 L140 122 C160 134 170 164 170 200 Z" fill="#3A63C9" opacity="0.45"/>
+
+  <!-- 몸통 슈트 -->
+  <path d="M32 200 C32 175 50 157 72 149 L128 149 C150 157 168 175 168 200 Z" fill="url(#jBlue)"/>
+  <path d="M32 200 C32 178 44 162 58 155 L66 161 C52 170 42 183 41 200 Z" fill="#122B70" opacity="0.4"/>
+  <path d="M168 200 C168 178 156 162 142 155 L134 161 C148 170 158 183 159 200 Z" fill="#122B70" opacity="0.4"/>
+
+  <!-- 어깨 볼트 장식 -->
+  <path d="M50 168 l-6 11 h5 l-3 9 9 -12 h-5 l2 -8 z" fill="#FFC61A" opacity="0.95"/>
+  <path d="M150 168 l6 11 h-5 l3 9 -9 -12 h5 l-2 -8 z" fill="#FFC61A" opacity="0.95"/>
+
+  <!-- 가슴 번개 -->
+  <path d="M104 158 L88 180 L98 180 L94 195 L113 172 L102 172 Z" fill="url(#jGold)" stroke="#E09B00" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <!-- 목 -->
+  <path d="M88 118 L112 118 L112 150 L88 150 Z" fill="#E9AE84"/>
+  <path d="M88 118 L100 118 L100 150 L88 150 Z" fill="#F3BE95"/>
+
+  <!-- 칼라 -->
+  <path d="M74 148 C84 160 116 160 126 148 L132 155 C120 167 80 167 68 155 Z" fill="#163C9E"/>
+  <path d="M77 150 C87 161 113 161 123 150" fill="none" stroke="#FFC61A" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- 귀 -->
+  <ellipse cx="58" cy="100" rx="6" ry="9" fill="#F3BE95"/>
+  <ellipse cx="142" cy="100" rx="6" ry="9" fill="#F3BE95"/>
+
+  <!-- 얼굴 -->
+  <path d="M100 44 C125 44 140 63 140 92 C140 118 122 138 100 138 C78 138 60 118 60 92 C60 63 75 44 100 44 Z" fill="url(#jSkin)"/>
+
+  <!-- 볼 -->
+  <ellipse cx="78" cy="115" rx="8" ry="4.6" fill="#F3A98A" opacity="0.4"/>
+  <ellipse cx="122" cy="115" rx="8" ry="4.6" fill="#F3A98A" opacity="0.4"/>
+
+  <!-- 고글 -->
+  <path d="M61 80 C61 72 67 67 76 67 L124 67 C133 67 139 72 139 80 L139 94 C139 101 133 106 124 106 L76 106 C67 106 61 101 61 94 Z" fill="#16306E"/>
+  <path d="M65 81 C65 76 69 71 77 71 L123 71 C131 71 135 76 135 81 L135 92 C135 97 131 102 123 102 L77 102 C69 102 65 97 65 92 Z" fill="url(#jGoggle)"/>
+  <path d="M69 80 C73 75 83 74 91 74 L91 78 C83 78 75 80 70 84 Z" fill="#FFFFFF" opacity="0.55"/>
+  <path d="M109 74 L123 74 C129 75 132 78 132 82 L132 85 C126 78 118 75 109 74 Z" fill="#FFFFFF" opacity="0.28"/>
+  <path d="M65 94 C69 100 75 102 82 102 L118 102 C125 102 131 100 135 94" fill="none" stroke="#FFE9AE" stroke-width="1.5" opacity="0.45"/>
+
+  <!-- 코 -->
+  <path d="M100 98 L96.5 113 C98 115.5 102 115.5 103.5 113 L100 98 Z" fill="#E0A57C" opacity="0.5"/>
+
+  <!-- 미소 -->
+  <path d="M87 122 C92 130 108 130 113 122" fill="none" stroke="#B5623C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M90 124 C94 127 106 127 110 124" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity="0.45"/>
+
+  <!-- 삐죽삐죽한 머리 -->
+  <path d="M59 76 C56 46 74 33 100 33 C126 33 144 46 141 76 C133 58 119 49 100 49 C81 49 67 58 59 76 Z" fill="#2C2622"/>
+  <path d="M61 64 L50 38 L74 55 Z" fill="#2C2622"/>
+  <path d="M77 54 L72 26 L92 47 Z" fill="#2C2622"/>
+  <path d="M95 49 L100 20 L115 47 Z" fill="#2C2622"/>
+  <path d="M118 51 L135 28 L137 60 Z" fill="#2C2622"/>
+  <path d="M133 68 L151 52 L144 78 Z" fill="#2C2622"/>
+  <path d="M68 62 C78 50 89 46 100 46" fill="none" stroke="#5B4A40" stroke-width="2" opacity="0.45" stroke-linecap="round"/>
+
+  <!-- 턱 하이라이트 -->
+  <path d="M87 133 C93 135 107 135 113 133" fill="none" stroke="#E0A57C" stroke-width="1.8" opacity="0.35" stroke-linecap="round"/>
+</svg>
