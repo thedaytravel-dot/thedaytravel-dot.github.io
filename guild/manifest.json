@@ -1,0 +1,23 @@
+{
+  "name": "더데이트래블 AI 길드",
+  "short_name": "AI 길드",
+  "start_url": "/guild/",
+  "scope": "/guild/",
+  "display": "standalone",
+  "background_color": "#0d1b3e",
+  "theme_color": "#0d1b3e",
+  "icons": [
+    {
+      "src": "/guild/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/guild/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
