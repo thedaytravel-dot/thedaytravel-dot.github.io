@@ -54,7 +54,6 @@
       background-position: center top;
       background-size: cover;
       background-repeat: no-repeat;
-      background-attachment: fixed;
       color: var(--text);
       font-family: 'Galmuri11', 'Press Start 2P', monospace;
       line-height: 1.55;
@@ -1352,8 +1351,6 @@
           allTasks = Array.isArray(tasks) ? tasks : [];
           renderAll();
         }
-    refreshAll();
-    setInterval(refreshAll, 15000);
       } catch (e) {
         errEl.textContent = "통신 에러가 발생했다!";
         errEl.style.display = "block";
