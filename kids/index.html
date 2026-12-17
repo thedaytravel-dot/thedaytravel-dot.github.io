@@ -491,8 +491,8 @@
   var BOT_NAME = "아이언맨";
 
   var KIDS = {
-    rian: { name: "리안", face: "🦸", age: "8살" },
-    jay:  { name: "제이", face: "🦸‍♂️", age: "7살" }
+    rian: { name: "리안", call: "리안아", face: "🦸", age: "8살" },
+    jay:  { name: "제이", call: "제이야", face: "🦸‍♂️", age: "7살" }
   };
 
   var GREETING = {
@@ -572,7 +572,7 @@
     storeSet(K_CHILD, child, true);
     $("whoFace").textContent = KIDS[child].face;
     $("whoName").textContent = KIDS[child].name;
-    $("textInput").placeholder = KIDS[child].name + "아, " + BOT_NAME + "에게 물어봐!";
+    $("textInput").placeholder = KIDS[child].call + ", " + BOT_NAME + "에게 물어봐!";
     show("chat");
     loadHistory(child);
   }
