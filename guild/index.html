@@ -706,9 +706,58 @@
       color: #fca5a5;
       font-size: 13px;
     }
+  
+    /* Guild Password Gate */
+    #pwGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(8, 14, 32, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #pwGate.hidden { display: none; }
+    .pw-box {
+      width: 100%;
+      max-width: 360px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+    .pw-box h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: normal;
+      color: var(--gold);
+      text-shadow: 2px 2px 0 #000;
+    }
+    .pw-box p {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pw-err {
+      color: #fca5a5;
+      font-size: 12px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
   </style>
 </head>
 <body>
+
+  <div id="pwGate">
+    <form class="pw-box dq-win" id="pwForm">
+      <h2>🔐 AI 길드 입장</h2>
+      <p>길드마스터 비밀번호를 입력해 주세요</p>
+      <input class="cmd-input" id="pwInput" type="password" placeholder="비밀번호 입력..." autocomplete="current-password" style="width:100%;margin-bottom:10px;" />
+      <button class="send-btn" type="submit" style="width:100%;">▶ 입장하기</button>
+      <div class="pw-err" id="pwErr"></div>
+    </form>
+  </div>
+
   <div class="container">
     <header class="header dq-win">
       <div class="title-wrap">
@@ -794,6 +843,38 @@
   </div>
 
   <script>
+
+    const PW_HASH = "1bc9203a10579a0e9c9c29dfc711599674e30c104acc8d8ddc180f6da8ab0e29";
+    const PW_KEY = "theday_guild_auth_v1";
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    (function initGate() {
+      const gate = document.getElementById("pwGate");
+      const form = document.getElementById("pwForm");
+      const input = document.getElementById("pwInput");
+      const err = document.getElementById("pwErr");
+      if (localStorage.getItem(PW_KEY) === PW_HASH) {
+        gate.classList.add("hidden");
+      }
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const val = input.value;
+        if (!val) return;
+        const h = await sha256Hex(val);
+        if (h === PW_HASH) {
+          localStorage.setItem(PW_KEY, PW_HASH);
+          gate.classList.add("hidden");
+          err.textContent = "";
+        } else {
+          err.textContent = "비밀번호가 틀렸어!";
+          input.value = "";
+          input.focus();
+        }
+      });
+    })();
+
     const CHAR_IMAGES = {
       user: "char_user.png",
       boss: "char_user.png",
