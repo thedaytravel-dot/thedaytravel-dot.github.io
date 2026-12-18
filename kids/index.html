@@ -262,11 +262,11 @@
     background:#E9FBF0;color:#0B7A3E;border:1.5px solid #7ADFA5;
     box-shadow:var(--shadow-sm);
   }
-  .call-btn .e{font-size:16px;line-height:1;}
+  .call-btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
   .call-btn:active{transform:scale(.96);}
   @media (max-width:640px){
-    .call-btn{min-width:0;padding:0 9px;gap:3px;font-size:13px;}
-    .call-btn .e{font-size:14px;}
+    .call-btn{min-width:0;padding:0 8px;gap:3px;font-size:13px;}
+    .call-btn svg{width:15px;height:15px;}
     .icon-btn.lang{min-width:48px;padding:0 6px;font-size:12px;}
   }
   @media (max-width:430px){
@@ -690,7 +690,8 @@
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4.5 12L20 4.5 14.5 20 12 13.5z"/><path d="M12 13.5L20 4.5"/></symbol>
-</svg>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 4h2.6l1.5 3.8-1.9 1.6a12.5 12.5 0 0 0 6.2 6.2l1.6-1.9 3.8 1.5v2.6c0 1.2-1 2.2-2.2 2.2A14.8 14.8 0 0 1 4 5.2C4 4.5 5 4 6.2 4z"/></symbol>
+</svg> 
 
 <!-- ===== 잠금 화면 ===== -->
 <div id="gate" class="screen on">
@@ -749,8 +750,8 @@
       <span class="sw">바꾸기</span>
     </button>
     <div class="top-actions">
-      <a class="call-btn" href="https://wa.me/393314444424" target="_blank" rel="noopener" title="왓츠앱으로 아빠에게 전화" aria-label="왓츠앱으로 아빠에게 전화"><span class="e">📞</span><span class="lbl">아빠</span></a>
-      <a class="call-btn" href="https://wa.me/393662222025" target="_blank" rel="noopener" title="왓츠앱으로 엄마에게 전화" aria-label="왓츠앱으로 엄마에게 전화"><span class="e">📞</span><span class="lbl">엄마</span></a>
+      <a class="call-btn" href="https://wa.me/393314444424" target="_blank" rel="noopener" title="왓츠앱으로 아빠에게 전화" aria-label="왓츠앱으로 아빠에게 전화"><svg><use href="#i-phone"/></svg><span class="lbl">아빠</span></a>
+      <a class="call-btn" href="https://wa.me/393662222025" target="_blank" rel="noopener" title="왓츠앱으로 엄마에게 전화" aria-label="왓츠앱으로 엄마에게 전화"><svg><use href="#i-phone"/></svg><span class="lbl">엄마</span></a>
       <button id="ttsBtn" class="icon-btn" title="읽어주기" aria-label="읽어주기"><svg><use href="#i-speaker"/></svg></button>
       <button id="langBtn" class="icon-btn lang" title="말하는 언어" aria-label="언어 바꾸기">한국어</button>
       <button id="dadBtn" class="icon-btn" title="아빠 보기" aria-label="아빠 보기"><svg><use href="#i-lock"/></svg></button>
