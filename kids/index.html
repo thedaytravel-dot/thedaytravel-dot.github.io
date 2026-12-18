@@ -443,7 +443,10 @@
   body[data-hero="rian"] #chat::before{
     content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(closest-side at 50% 6%, rgba(140,215,255,.16), transparent),
+      radial-gradient(circle at 50% 52%, transparent 236px, rgba(140,215,255,.16) 238px, rgba(140,215,255,.16) 242px, transparent 244px),
+      radial-gradient(circle at 50% 52%, transparent 314px, rgba(140,215,255,.10) 316px, rgba(140,215,255,.10) 319px, transparent 321px),
+      radial-gradient(circle at 50% 52%, rgba(140,215,255,.08) 0, transparent 48%),
+      radial-gradient(closest-side at 50% 6%, rgba(140,215,255,.20), transparent),
       repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 46px);
   }
   body[data-hero="rian"] .topbar{
@@ -608,6 +611,21 @@
     border:2px solid #FFD23F;box-shadow:0 5px 0 #123E9E, 0 8px 16px rgba(33,89,224,.25);
   }
   body[data-hero="jay"] .hint-lang{background:rgba(16,48,111,.95);color:#FFE38A;}
+
+  /* 태블릿 세로: 선택 카드를 조금 더 크게 */
+  @media (min-width:640px){
+    #profile{gap:26px;}
+    #profile .head h2{font-size:32px;}
+    #profile .head p{font-size:19px;}
+    .kid-card{width:300px;}
+    .kid-card .art{height:200px;}
+    .kid-card .art img{width:166px;height:166px;}
+    .kid-card .body{padding:16px 22px 22px;gap:9px;}
+    .kid-card .nm strong{font-size:30px;}
+    .kid-card .nm span{font-size:18px;}
+    .kid-card .badge{font-size:16px;padding:7px 14px;}
+    .kid-card .go{height:52px;font-size:19px;}
+  }
 
   /* 가로 화면 / 작은 높이 */
   @media (orientation:landscape) and (max-height:620px){
