@@ -1769,6 +1769,26 @@
 
   var ttsAudio = new Audio();
   ttsAudio.preload = "auto";
+  // 토깽이(rian) 목소리는 'Sage super' — 재생 속도 1.22배 + 피치 보존 끄기(하이톤).
+  // 제이(jay)는 원래 속도·피치 그대로(1.0배, 피치 보존).
+  var ttsHeroNow = "jay";
+  function applyTtsTone(hero, audio){
+    var el = audio || ttsAudio;
+    if (!el) return;
+    var isRian = (hero === "rian");
+    var rate = isRian ? 1.22 : 1.0;
+    var keep = !isRian;
+    try { el.preservesPitch = keep; } catch(e){}
+    try { el.mozPreservesPitch = keep; } catch(e){}
+    try { el.webkitPreservesPitch = keep; } catch(e){}
+    try { el.defaultPlaybackRate = rate; } catch(e){}
+    try { el.playbackRate = rate; } catch(e){}
+  }
+  // 안드로이드 WebView/Chrome 은 미디어를 새로 불러올 때 속도·피치를 기본값으로 되돌리므로
+  // 메타데이터 로드·재생 시작 시점마다 다시 적용해 준다.
+  ["loadedmetadata","loadeddata","canplay","canplaythrough","play","playing"].forEach(function(ev){
+    ttsAudio.addEventListener(ev, function(){ applyTtsTone(ttsHeroNow, ttsAudio); });
+  });
   var TTS_CACHE_LIMIT = 90;
   var ttsCache = new Map();
   var ttsSeq = 0;
@@ -1782,6 +1802,7 @@
     if (ttsUnlocked) return;
     ttsUnlocked = true;
     try {
+      applyTtsTone("jay", ttsAudio);
       ttsAudio.src = TTS_SILENT_WAV;
       var p = ttsAudio.play();
       if (p && p.catch) p.catch(function(){});
@@ -1860,6 +1881,8 @@
     if (btn && ttsActiveBtn === btn && ttsBusy){ stopSpeaking(); return; }
     var hero = opts.hero || state.child || "rian";
     if (!KIDS[hero]) hero = "rian";
+    ttsHeroNow = hero;
+    applyTtsTone(hero, ttsAudio);
     lang = lang || detectLang(text);
     stopSpeaking();
     var seq = ttsSeq;
@@ -1899,8 +1922,14 @@
           if (i === 0){ finish(); speakLocal(text, lang, pitch); }
           else playNext();
         };
+        ttsHeroNow = hero;
         ttsAudio.src = r.src;
+        applyTtsTone(hero, ttsAudio);
         var p = ttsAudio.play();
+        applyTtsTone(hero, ttsAudio);
+        if (p && p.then){
+          p.then(function(){ if (seq === ttsSeq) applyTtsTone(hero, ttsAudio); }, function(){});
+        }
         if (p && p.catch){
           p.catch(function(){
             if (seq !== ttsSeq) return;
