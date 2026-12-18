@@ -253,13 +253,13 @@
   .icon-btn svg{width:23px;height:23px;stroke:var(--ink-soft);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
   .icon-btn.off{opacity:.45;}
   .icon-btn.lang{width:auto;min-width:62px;padding:0 10px;font-size:14px;font-weight:900;color:var(--brand);letter-spacing:-.4px;}
-  /* 급할 때 왓츠앱 전화 연결 (아빠·엄마) */
+  /* 급할 때 Google Meet 영상 통화 연결 (아빠·엄마) */
   .call-btn{
     height:46px;min-width:76px;padding:0 12px;border-radius:14px;
     display:inline-flex;align-items:center;justify-content:center;gap:4px;
     font-size:15px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;
     text-decoration:none;flex:0 0 auto;
-    background:#E9FBF0;color:#0B7A3E;border:1.5px solid #7ADFA5;
+    background:#E8F0FE;color:#174EA6;border:1.5px solid #8AB4F8;
     box-shadow:var(--shadow-sm);
   }
   .call-btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
@@ -395,6 +395,19 @@
     z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:88%;
   }
   .hint-lang.on{opacity:1;}
+  /* 🔊 읽어주기 중 떠 있는 ⏹️ 멈춤 버튼 */
+  .tts-stop{
+    position:fixed;left:50%;top:calc(78px + env(safe-area-inset-top));transform:translateX(-50%);
+    z-index:60;height:52px;padding:0 20px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    background:linear-gradient(180deg,#EF4444,#B91C1C);color:#fff;
+    font-size:18px;font-weight:900;letter-spacing:-.3px;
+    border:2px solid rgba(255,255,255,.65);
+    box-shadow:0 8px 22px rgba(185,28,28,.42), inset 0 1px 0 rgba(255,255,255,.3);
+    animation:pop .18s ease-out;
+  }
+  .tts-stop:active{transform:translateX(-50%) scale(.96);}
+  @media (max-width:430px){ .tts-stop{height:48px;padding:0 16px;font-size:16px;top:calc(70px + env(safe-area-inset-top));} }
 
   /* ---------- 아빠 보기 ---------- */
   #dad{
@@ -496,10 +509,10 @@
   body[data-hero="rian"] .icon-btn svg{stroke:#F0D48A;}
   body[data-hero="rian"] .icon-btn.lang{color:#FFD56B;}
   body[data-hero="rian"] .call-btn{
-    background:linear-gradient(180deg,#2A4A3A 0%,#163024 100%);
-    border:1px solid rgba(93,224,150,.55);
-    color:#8CF0B3;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 12px rgba(72,209,131,.18), 0 3px 8px rgba(0,0,0,.45);
+    background:linear-gradient(180deg,#223E66 0%,#152B47 100%);
+    border:1px solid rgba(138,180,248,.55);
+    color:#BFD8FF;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 12px rgba(90,160,255,.18), 0 3px 8px rgba(0,0,0,.45);
   }
   body[data-hero="rian"] .msg .av{
     box-shadow:0 0 0 2px #F7C948, 0 0 12px rgba(120,205,255,.45), 0 4px 10px rgba(0,0,0,.4);
@@ -586,7 +599,7 @@
   body[data-hero="jay"] .icon-btn svg{stroke:#1B55D0;}
   body[data-hero="jay"] .icon-btn.lang{color:#B45309;}
   body[data-hero="jay"] .call-btn{
-    border-radius:16px;border:2px solid #7ADFA5;background:#fff;color:#0B7A3E;
+    border-radius:16px;border:2px solid #8AB4F8;background:#fff;color:#174EA6;
     box-shadow:0 3px 0 #BFE0FF;
   }
   body[data-hero="jay"] .msg .av{
@@ -644,7 +657,7 @@
   /* ============================================================
      🎮 형제 놀이방 (이야기 · 미션 · 배지)
      ============================================================ */
-  #play,#story,#mission,#badges{
+  #play,#story,#mission,#badges,#dict{
     position:fixed;inset:0;z-index:41;
     flex-direction:column;height:100dvh;overflow:hidden;
     background:
@@ -693,11 +706,13 @@
   .pl-card.story{background:linear-gradient(135deg,#FFF7DA 0%,#FFE7B8 100%);border-color:#FFC94A;color:#5B3A00;}
   .pl-card.mission{background:linear-gradient(135deg,#E4F1FF 0%,#BBDDFF 100%);border-color:#7CC0FF;color:#12326F;}
   .pl-card.badge{background:linear-gradient(135deg,#FFEAF4 0%,#EFE3FF 100%);border-color:#D7B4FF;color:#43206B;}
+  .pl-card.dict{background:linear-gradient(135deg,#E6FBF0 0%,#C9F2DE 100%);border-color:#5AD89A;color:#0B5136;}
   .pl-card .pastille{position:absolute;right:-28px;top:-28px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.35);}
 
   /* 프로필 화면 놀이방 진입 카드 */
   #profile > .head{margin-top:auto;}
-  #profile > .play-entry{margin-bottom:auto;}
+  #profile > .play-entry{margin-bottom:0;}
+  #profile > .play-entry.dict-entry{margin-bottom:auto;}
   .play-entry{
     position:relative;z-index:1;width:100%;max-width:720px;
     display:flex;align-items:center;gap:14px;text-align:left;
@@ -920,6 +935,93 @@
     .btn-big{min-height:48px;font-size:16px;padding:9px 14px;}
   }
 
+  /* ============================================================
+     📖 3개국어 사전 (이탈리아어 · 한국어 · 영어)
+     ============================================================ */
+  #dict{
+    position:fixed;inset:0;z-index:41;
+    flex-direction:column;height:100dvh;overflow:hidden;
+    background:
+      radial-gradient(60% 42% at 6% 0%, rgba(33,89,224,.13), rgba(33,89,224,0) 70%),
+      radial-gradient(60% 42% at 96% 100%, rgba(247,181,0,.16), rgba(247,181,0,0) 70%),
+      linear-gradient(180deg,#FFFFFF 0%,#F2F8FF 100%);
+    color:var(--ink);
+  }
+  .dict-search{display:flex;gap:8px;flex:0 0 auto;}
+  .dict-search input{
+    flex:1 1 auto;min-width:0;height:56px;border-radius:16px;border:2px solid #C9D4E8;background:#fff;
+    padding:0 15px;font-size:18px;font-family:inherit;color:var(--ink);outline:none;
+  }
+  .dict-search input::placeholder{font-size:15px;color:#9AA3B5;letter-spacing:-.2px;}
+  .dict-search input:focus{border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.14);}
+  .dict-search button{
+    flex:0 0 auto;height:56px;padding:0 15px;border-radius:16px;
+    background:linear-gradient(180deg,#8E5CF0,#5B2BC4);color:#fff;
+    font-size:16px;font-weight:900;box-shadow:0 4px 0 #45209B;white-space:nowrap;
+  }
+  .dict-search button:active{transform:translateY(2px);box-shadow:none;}
+  .dict-tip{margin:0 2px;font-size:14px;font-weight:800;color:var(--ink-soft);text-align:center;flex:0 0 auto;}
+  .dict-cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;flex:0 0 auto;}
+  .dict-cats::-webkit-scrollbar{display:none;}
+  .dict-cat{
+    flex:0 0 auto;height:46px;padding:0 15px;border-radius:999px;border:2px solid var(--line);background:#fff;
+    font-size:16px;font-weight:900;color:var(--ink-soft);box-shadow:0 3px 0 var(--line);
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .dict-cat.on{background:linear-gradient(180deg,#3B82F6,#1B55D0);color:#fff;border-color:#93C5FD;box-shadow:0 3px 0 #123E9E;}
+  .dict-grid{display:grid;grid-template-columns:1fr;gap:12px;flex:0 0 auto;}
+  @media (min-width:640px){ .dict-grid{grid-template-columns:repeat(2,1fr);} }
+  .dict-card{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px 13px 13px;border-radius:24px;background:#fff;border:2px solid var(--line);
+    box-shadow:0 6px 0 #E9EEF8, 0 10px 18px rgba(20,28,54,.05);
+  }
+  .dict-card .dc-emoji{
+    flex:0 0 auto;width:62px;height:62px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+    font-size:36px;line-height:1;background:linear-gradient(160deg,#FFF8DC,#EEF5FF);
+    border:2px solid #FFE08A;
+  }
+  .dict-card .dc-rows{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px;}
+  .dc-row{display:flex;align-items:center;gap:7px;min-height:44px;}
+  .dc-row .dc-lang{
+    flex:0 0 auto;font-size:12px;font-weight:900;line-height:1;padding:5px 7px;border-radius:8px;
+    letter-spacing:-.3px;white-space:nowrap;
+  }
+  .dc-row.it .dc-lang{background:#E3F7E8;color:#0B5D1E;}
+  .dc-row.ko .dc-lang{background:#FFE9E6;color:#B11711;}
+  .dc-row.en .dc-lang{background:#E6EEFF;color:#1B49A4;}
+  .dc-row .dc-word{flex:1 1 auto;min-width:0;font-size:20px;font-weight:900;letter-spacing:-.3px;line-height:1.25;color:var(--ink);text-align:left;word-break:break-word;}
+  .dc-row.it .dc-word{color:#0B5D1E;}
+  .dc-row.ko .dc-word{color:#B11711;}
+  .dc-row.en .dc-word{color:#1B49A4;}
+  .dc-pron{font-size:15px;font-weight:800;color:#7A869D;margin-left:3px;letter-spacing:0;}
+  .dc-spk{
+    flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:1.5px solid var(--line);background:#F4F7FD;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #E3E9F6;
+  }
+  .dc-spk svg{width:22px;height:22px;stroke:#5B6376;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .dc-spk:active{transform:translateY(2px);box-shadow:none;}
+  .dc-spk.speaking{background:linear-gradient(180deg,#3B82F6,#1B55D0);border-color:#1B55D0;box-shadow:0 3px 0 #123E9E;}
+  .dc-spk.speaking svg{stroke:#fff;}
+  .dc-ex{display:flex;align-items:center;gap:6px;padding-left:4px;font-size:15px;font-weight:800;color:#5B6376;}
+  .dc-ex .tx{flex:1 1 auto;min-width:0;line-height:1.35;}
+  .dc-ex .dc-exspk{
+    flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:#F4F7FD;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .dc-ex .dc-exspk svg{width:18px;height:18px;stroke:#5B6376;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .dc-ex .dc-exspk.speaking{background:linear-gradient(180deg,#3B82F6,#1B55D0);border-color:#1B55D0;}
+  .dc-ex .dc-exspk.speaking svg{stroke:#fff;}
+  .dict-empty{padding:26px 12px;text-align:center;font-size:17px;font-weight:900;color:var(--ink-soft);flex:0 0 auto;}
+  .dict-entry.play-entry{background:linear-gradient(120deg,#E6FBF0 0%,#EAF4FF 55%,#FFF3D6 100%);border-color:#7ADFA5;box-shadow:0 14px 30px rgba(30,120,80,.16), inset 0 1px 0 #fff;}
+  .dict-entry.play-entry .pe-tx strong{color:#0B5136;}
+  .dict-entry.play-entry .pe-tx span{color:#2F7A5C;}
+  .dict-entry.play-entry .pe-go{background:linear-gradient(180deg,#22B573,#128A56);box-shadow:0 4px 0 #0C6B42;}
+  @keyframes ttsPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+  .replay.speaking,.say-btn.speaking,.dc-spk.speaking,.dc-exspk.speaking,.btn-big.speaking{animation:ttsPulse .75s ease-in-out infinite;}
+  .say-btn.speaking{background:linear-gradient(180deg,#3B82F6,#1B55D0) !important;border-color:#1B55D0 !important;color:#fff !important;}
+  .btn-big.speaking{background:linear-gradient(180deg,#3B82F6,#1B55D0) !important;border-color:#1B55D0 !important;color:#fff !important;}
+
   /* 태블릿 세로: 선택 카드를 조금 더 크게 */
   @media (min-width:640px){
     #profile{gap:26px;}
@@ -970,6 +1072,7 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4.5 12L20 4.5 14.5 20 12 13.5z"/><path d="M12 13.5L20 4.5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 4h2.6l1.5 3.8-1.9 1.6a12.5 12.5 0 0 0 6.2 6.2l1.6-1.9 3.8 1.5v2.6c0 1.2-1 2.2-2.2 2.2A14.8 14.8 0 0 1 4 5.2C4 4.5 5 4 6.2 4z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.8" y="6.2" width="12.4" height="11.6" rx="3.2"/><path d="M15.2 10.4l6-3.1v9.4l-6-3.1z"/></symbol>
 </svg> 
 
 <!-- ===== 잠금 화면 ===== -->
@@ -1020,6 +1123,11 @@
     <span class="pe-tx"><strong>형제 놀이방</strong><span>리안·제이 함께 놀기 · 이야기 · 미션 · 배지</span></span>
     <span class="pe-go">함께 놀기 ▶</span>
   </button>
+  <button class="play-entry dict-entry" id="dictEntry" aria-label="3개국어 사전 열기">
+    <span class="pe-ic">📖</span>
+    <span class="pe-tx"><strong>3개국어 사전</strong><span>이탈리아어 · 한국어 · 영어 단어를 🔊 소리로 배워요</span></span>
+    <span class="pe-go">단어 보기 ▶</span>
+  </button>
 </div>
 
 <!-- ===== 대화 ===== -->
@@ -1034,8 +1142,8 @@
       <span class="sw">바꾸기</span>
     </button>
     <div class="top-actions">
-      <a class="call-btn" href="https://wa.me/393314444424" target="_blank" rel="noopener" title="왓츠앱으로 아빠에게 전화" aria-label="왓츠앱으로 아빠에게 전화"><svg><use href="#i-phone"/></svg><span class="lbl">아빠</span></a>
-      <a class="call-btn" href="https://wa.me/393662222025" target="_blank" rel="noopener" title="왓츠앱으로 엄마에게 전화" aria-label="왓츠앱으로 엄마에게 전화"><svg><use href="#i-phone"/></svg><span class="lbl">엄마</span></a>
+      <a class="call-btn meet" id="meetDad" href="https://meet.google.com/new" target="_blank" rel="noopener" data-who="아빠" title="Google Meet로 아빠에게 영상 통화" aria-label="Google Meet로 아빠에게 영상 통화"><svg><use href="#i-video"/></svg><span class="lbl">아빠</span></a>
+      <a class="call-btn meet" id="meetMom" href="https://meet.google.com/new" target="_blank" rel="noopener" data-who="엄마" title="Google Meet로 엄마에게 영상 통화" aria-label="Google Meet로 엄마에게 영상 통화"><svg><use href="#i-video"/></svg><span class="lbl">엄마</span></a>
       <button id="ttsBtn" class="icon-btn" title="읽어주기" aria-label="읽어주기"><svg><use href="#i-speaker"/></svg></button>
       <button id="langBtn" class="icon-btn lang" title="말하는 언어" aria-label="언어 바꾸기">한국어</button>
       <button id="dadBtn" class="icon-btn" title="아빠 보기" aria-label="아빠 보기"><svg><use href="#i-lock"/></svg></button>
@@ -1046,6 +1154,7 @@
 
   <div class="quick-row" id="quickRow">
     <button class="quick" data-play="1">🎮 형제 놀이방</button>
+    <button class="quick" data-dict="1">📖 3개국어 사전</button>
     <button class="quick" data-q="이탈리아 숙제를 같이 해 줘! 내가 숙제를 말하면 도와줄래?">🇮🇹 이탈리아어 숙제</button>
     <button class="quick" data-q="한국어 글쓰기 숙제를 도와줘! 무슨 주제로 쓸지 같이 정해 줘.">🇰🇷 한국어 글쓰기</button>
     <button class="quick" data-q="수학 퀴즈 하나 내 줘! 내가 맞히면 칭찬해 줘.">🔢 수학 퀴즈</button>
@@ -1062,6 +1171,7 @@
 </div>
 
 <div id="hintLang" class="hint-lang"></div>
+<button id="ttsStop" class="tts-stop hidden" type="button" aria-label="읽어주기 멈추기"><span>⏹️</span> 멈춤</button>
 
 <!-- ===== 아빠 보기 ===== -->
 <div id="dad" class="screen">
@@ -1100,6 +1210,12 @@
     <button class="pl-card badge" id="modeBadges">
       <span class="ic">🏅</span>
       <span class="tx"><strong>히어로 배지 도감</strong><span>오늘의 챌린지를 해내고 반짝이는 배지를 모아요!</span></span>
+      <span class="arrow">▶</span>
+      <span class="pastille"></span>
+    </button>
+    <button class="pl-card dict" id="modeDict">
+      <span class="ic">📖</span>
+      <span class="tx"><strong>3개국어 사전</strong><span>이탈리아어 · 한국어 · 영어 단어를 🔊 소리로 배워요!</span></span>
       <span class="arrow">▶</span>
       <span class="pastille"></span>
     </button>
@@ -1142,6 +1258,25 @@
     <div class="badge-grid" id="badgeGrid"></div>
     <h3 class="special-title">✨ 특별 배지</h3>
     <div class="badge-grid special" id="specialGrid"></div>
+  </div>
+</div>
+
+<!-- ===== 📖 3개국어 사전 ===== -->
+<div id="dict" class="screen">
+  <div class="pl-head">
+    <button class="pl-back" id="dictBack" aria-label="뒤로">←</button>
+    <h2>📖 3개국어 사전</h2>
+    <span class="pl-stars" id="dictStars">⭐ 0</span>
+  </div>
+  <div class="pl-body" id="dictBody">
+    <div class="dict-search">
+      <input id="dictSearch" type="search" placeholder="한국어·이탈리아어·영어 단어 찾기" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단어 찾기" />
+      <button id="dictAsk" type="button">🙋 물어보기</button>
+    </div>
+    <p class="dict-tip">🔊 버튼을 누르면 아이언맨·번개맨 목소리로 읽어 줘! 모르는 단어는 🙋 물어보기!</p>
+    <div class="dict-cats" id="dictCats"></div>
+    <div class="dict-grid" id="dictGrid"></div>
+    <div class="dict-empty hidden" id="dictEmpty">찾는 단어가 없어요. 🙋 물어보기로 히어로에게 물어봐!</div>
   </div>
 </div>
 
@@ -1214,7 +1349,7 @@
   var messagesEl = $("messages");
 
   function show(id){
-    ["gate","profile","chat","dad","play","story","mission","badges"].forEach(function(s){ $(s).classList.remove("on"); });
+    ["gate","profile","chat","dad","play","story","mission","badges","dict"].forEach(function(s){ $(s).classList.remove("on"); });
     if (id) $(id).classList.add("on");
   }
   function setTheme(child){
@@ -1284,7 +1419,7 @@
     $("whoHero").textContent = k.hero;
     $("textInput").placeholder = k.placeholder;
     show("chat");
-    loadHistory(child);
+    return loadHistory(child);
   }
 
   /* ===== 말풍선 ===== */
@@ -1326,9 +1461,7 @@
       rp.title = "다시 듣기";
       rp.addEventListener("click", function(e){
         e.stopPropagation();
-        speak(text);
-        rp.classList.add("speaking");
-        setTimeout(function(){ rp.classList.remove("speaking"); }, 1800);
+        speak(text, undefined, undefined, { hero: state.child, btn: rp });
       });
       wrap.appendChild(rp);
     }
@@ -1446,12 +1579,12 @@
         return;
       }
       var reply = data.reply;
-      addBubble("assistant", reply);
+      var rwrap = addBubble("assistant", reply);
       saveMsg(child, "assistant", reply);
       state.history.push({ role: "user", content: text });
       state.history.push({ role: "assistant", content: reply });
       if (state.history.length > 12) state.history = state.history.slice(-12);
-      if (state.tts) speak(reply);
+      if (state.tts) speak(reply, undefined, undefined, { hero: child, btn: rwrap ? rwrap.querySelector(".replay") : null });
     } catch(e){
       removeTyping();
       addBubble("assistant", k.errOff);
@@ -1478,40 +1611,148 @@
   Array.prototype.forEach.call(document.querySelectorAll(".quick"), function(btn){
     btn.addEventListener("click", function(){
       if (btn.dataset.play){ openPlay(); return; }
+      if (btn.dataset.dict){ openDict("chat"); return; }
       send(btn.dataset.q);
     });
   });
 
-  /* ===== 읽어주기 ===== */
+  /* ===== 읽어주기 (서버 AI 음성 TTS 우선 → 실패 시 브라우저 음성) ===== */
   function detectLang(text){
     if (/[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/.test(text)) return "ko";
     if (/[\u00C0-\u00FF]/.test(text)) return "it";
     if (/\b(il|lo|la|gli|le|un|una|che|per|con|sono|sei|ciao|grazie|molto|bene|andiamo|come|perché|questo|questa|anche|dove)\b/i.test(text)) return "it";
+    if (/^[\x00-\x7F\s\d.,!?'"():\-;]+$/.test(text)) return "en";
     return state.lang;
   }
   function pickVoice(lang){
     if (!window.speechSynthesis) return null;
     var voices = window.speechSynthesis.getVoices() || [];
-    var want = lang === "it" ? "it" : "ko";
+    var want = lang === "it" ? "it" : (lang === "en" ? "en" : "ko");
     var match = voices.filter(function(v){ return (v.lang || "").toLowerCase().indexOf(want) === 0; });
-    var nice = match.filter(function(v){ return /(female|Google|Yuna|Heami|Siri)/i.test(v.name || ""); });
+    var nice = match.filter(function(v){ return /(female|Google|Yuna|Heami|Siri|Samantha)/i.test(v.name || ""); });
     if (nice.length) return nice[0];
     return match.length ? match[0] : null;
   }
-  function speak(text, lang, pitch){
+  function speakLocal(text, lang, pitch){
     if (!window.speechSynthesis || !text) return;
     lang = lang || detectLang(text);
     var k = KIDS[state.child] || KIDS.rian;
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === "it" ? "it-IT" : "ko-KR";
+      u.lang = lang === "it" ? "it-IT" : (lang === "en" ? "en-US" : "ko-KR");
       var v = pickVoice(lang);
       if (v) u.voice = v;
       u.rate = 0.95;
       u.pitch = (typeof pitch === "number") ? pitch : k.pitch;
       window.speechSynthesis.speak(u);
     } catch(e){}
+  }
+
+  var ttsAudio = new Audio();
+  ttsAudio.preload = "auto";
+  var TTS_CACHE_LIMIT = 90;
+  var ttsCache = new Map();
+  var ttsSeq = 0;
+  var ttsActiveBtn = null;
+  var ttsBusy = false;
+  var ttsUnlocked = false;
+  var TTS_SILENT_WAV = "data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+
+  // 첫 터치에서 오디오 잠금을 풀어 둔다 (Android WebView · 모바일 자동재생 제한 대비)
+  function unlockTts(){
+    if (ttsUnlocked) return;
+    ttsUnlocked = true;
+    try {
+      ttsAudio.src = TTS_SILENT_WAV;
+      var p = ttsAudio.play();
+      if (p && p.catch) p.catch(function(){});
+    } catch(e){}
+  }
+  ["pointerdown","touchstart","mousedown","keydown"].forEach(function(ev){
+    document.addEventListener(ev, unlockTts, { passive: true });
+  });
+
+  function markSpeaking(btn, on){
+    if (!btn) return;
+    btn.classList.toggle("speaking", !!on);
+  }
+  function paintTtsStop(on){
+    var el = $("ttsStop");
+    if (el) el.classList.toggle("hidden", !on);
+  }
+  function stopSpeaking(){
+    ttsSeq++;
+    ttsBusy = false;
+    try { ttsAudio.pause(); } catch(e){}
+    if (ttsActiveBtn){ ttsActiveBtn.classList.remove("speaking"); ttsActiveBtn = null; }
+    paintTtsStop(false);
+    if (window.speechSynthesis){ try { window.speechSynthesis.cancel(); } catch(e){} }
+  }
+  function fetchTts(text, hero, lang){
+    var key = hero + "|" + lang + "|" + text;
+    if (ttsCache.has(key)) return Promise.resolve(ttsCache.get(key));
+    return fetch(CHAT_URL, {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: "tts", text: text, hero: hero, lang: lang })
+    }).then(function(res){
+      if (!res.ok) throw new Error("tts " + res.status);
+      return res.json();
+    }).then(function(d){
+      if (!d || !d.audio) throw new Error("no audio");
+      ttsCache.set(key, d.audio);
+      if (ttsCache.size > TTS_CACHE_LIMIT){
+        var oldest = ttsCache.keys().next().value;
+        ttsCache.delete(oldest);
+      }
+      return d.audio;
+    });
+  }
+  // speak(text, lang?, pitch?, { hero, btn }) — 같은 버튼을 다시 누르면 즉시 멈춤
+  function speak(text, lang, pitch, opts){
+    if (!text) return;
+    opts = opts || {};
+    var btn = opts.btn || null;
+    if (btn && ttsActiveBtn === btn && ttsBusy){ stopSpeaking(); return; }
+    var hero = opts.hero || state.child || "rian";
+    if (!KIDS[hero]) hero = "rian";
+    lang = lang || detectLang(text);
+    stopSpeaking();
+    var seq = ttsSeq;
+    ttsBusy = true;
+    ttsActiveBtn = btn;
+    markSpeaking(btn, true);
+    paintTtsStop(true);
+    var finish = function(){
+      if (seq !== ttsSeq) return;
+      ttsBusy = false;
+      markSpeaking(btn, false);
+      if (ttsActiveBtn === btn) ttsActiveBtn = null;
+      paintTtsStop(false);
+    };
+    fetchTts(text, hero, lang).then(function(src){
+      if (seq !== ttsSeq) return;
+      ttsAudio.onended = finish;
+      ttsAudio.onerror = function(){
+        if (seq !== ttsSeq) return;
+        finish();
+        speakLocal(text, lang, pitch);
+      };
+      ttsAudio.src = src;
+      var p = ttsAudio.play();
+      if (p && p.catch){
+        p.catch(function(){
+          if (seq !== ttsSeq) return;
+          finish();
+          speakLocal(text, lang, pitch);
+        });
+      }
+    }).catch(function(){
+      if (seq !== ttsSeq) return;
+      finish();
+      speakLocal(text, lang, pitch);
+    });
   }
 
   var ttsStored = storeGet(K_TTS);
@@ -1524,11 +1765,20 @@
   }
   paintTts();
   $("ttsBtn").addEventListener("click", function(){
+    if (ttsBusy){
+      stopSpeaking();
+      showHint("읽어주기 멈췄어! ⏹️");
+      return;
+    }
     state.tts = !state.tts;
     storeSet(K_TTS, state.tts ? "1" : "0", true);
     paintTts();
-    if (!state.tts && window.speechSynthesis) window.speechSynthesis.cancel();
+    if (!state.tts) stopSpeaking();
     if (state.tts) showHint(state.lang === "it" ? "이탈리아어로 읽어 줄게! 🔊" : "한국어로 읽어 줄게! 🔊");
+  });
+  $("ttsStop").addEventListener("click", function(){
+    stopSpeaking();
+    showHint("읽어주기 멈췄어! ⏹️");
   });
 
   /* ===== 말하는 언어 ===== */
@@ -1553,6 +1803,14 @@
     clearTimeout(hintTimer);
     hintTimer = setTimeout(function(){ el.classList.remove("on"); }, 2200);
   }
+
+  /* ===== Google Meet 영상 통화 연결 (아빠 · 엄마) ===== */
+  Array.prototype.forEach.call(document.querySelectorAll(".call-btn.meet"), function(a){
+    a.addEventListener("click", function(){
+      stopSpeaking();
+      showHint("📹 Google Meet를 열어! " + (a.dataset.who || "") + "와 영상 통화해 봐!");
+    });
+  });
 
   /* ===== 음성 인식 ===== */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1696,9 +1954,9 @@
       return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
     });
   }
-  function speakAs(kid, text){
+  function speakAs(kid, text, btn){
     var k = KIDS[kid] || KIDS.rian;
-    speak(text, "ko", k.pitch);
+    speak(text, "ko", k.pitch, { hero: (kid === "jay" ? "jay" : "rian"), btn: btn || null });
   }
 
   /* --- 별 포인트 (형제 공통) --- */
@@ -1708,7 +1966,7 @@
   }
   function paintStars(){
     var t = "⭐ " + getStars();
-    ["playStars","storyStars","missionStars","badgesStars"].forEach(function(id){
+    ["playStars","storyStars","missionStars","badgesStars","dictStars"].forEach(function(id){
       var el = $(id); if (el) el.textContent = t;
     });
   }
@@ -1755,7 +2013,7 @@
 
   /* --- 허브 --- */
   function openPlay(){
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     paintStars();
     show("play");
   }
@@ -1775,7 +2033,7 @@
   function otherKid(k){ return k === "rian" ? "jay" : "rian"; }
 
   function startStory(){
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     var next = lsGet(K_START, "rian");
     if (next !== "jay") next = "rian";
     story = { entries: [], speaker: next, step: 0, busy: true, ended: false, choices: [], title: "", rewarded: false, ownOpen: false, lastReq: null };
@@ -1884,7 +2142,7 @@
       sc.innerHTML = '<div class="spk">' + spkLabel + '<button type="button" class="say-btn" id="storySay">🔊 다시 듣기</button></div>' +
         '<div>' + escapeHtml(cur.scene) + '</div>';
       body.appendChild(sc);
-      $("storySay").addEventListener("click", function(){ speakAs(story.speaker, cur.scene); });
+      $("storySay").addEventListener("click", function(){ speakAs(story.speaker, cur.scene, this); });
     }
 
     if (story.busy){
@@ -1964,7 +2222,7 @@
     if (story.busy || story.ended) return;
     var cur = story.entries[story.entries.length - 1];
     if (!cur || cur.chosen) return;
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     cur.chosen = choice;
     var nextSpeaker = otherKid(story.speaker);
     var nextTurn = story.step + 1;
@@ -2006,7 +2264,7 @@
   }
 
   $("storyBack").addEventListener("click", function(){
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     openPlay();
   });
 
@@ -2053,7 +2311,7 @@
   }
 
   function openMission(){
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     stopMissionTimer();
     paintStars();
     renderMissionPick();
@@ -2090,7 +2348,7 @@
 
   function startMission(type){
     stopMissionTimer();
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     var pool = MISSIONS[type];
     var idx = Math.floor(Math.random() * pool.length);
     if (pool.length > 1 && idx === missionState.idx) idx = (idx + 1) % pool.length;
@@ -2120,7 +2378,7 @@
     card.innerHTML = '<div class="me">' + m.emoji + '</div><div class="mt">' + escapeHtml(m.text) + '</div>' +
       '<button type="button" class="say-btn" id="missionSay">🔊 미션 다시 듣기</button>';
     body.appendChild(card);
-    $("missionSay").addEventListener("click", function(){ speakAs(missionSpeaker(), m.text); });
+    $("missionSay").addEventListener("click", function(){ speakAs(missionSpeaker(), m.text, this); });
 
     var tw = document.createElement("div");
     tw.className = "timer-wrap";
@@ -2151,7 +2409,7 @@
     var pickBtn = document.createElement("button");
     pickBtn.type = "button"; pickBtn.className = "btn-big ghost";
     pickBtn.textContent = "↩️ 종류 고르기";
-    pickBtn.addEventListener("click", function(){ if (window.speechSynthesis) window.speechSynthesis.cancel(); renderMissionPick(); });
+    pickBtn.addEventListener("click", function(){ stopSpeaking(); renderMissionPick(); });
     acts.appendChild(pickBtn);
 
     body.appendChild(acts);
@@ -2192,7 +2450,7 @@
     var kid = missionSpeaker();
     addStars(3);
     unlockSpecial(meta.special);
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     renderMissionDone(kid);
     var name = KIDS[kid].name;
     var lines = [
@@ -2237,7 +2495,7 @@
 
   $("missionBack").addEventListener("click", function(){
     stopMissionTimer();
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     openPlay();
   });
 
@@ -2278,7 +2536,7 @@
     }
   }
   function openBadges(){
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     if (state.child === "rian" || state.child === "jay") badgeKid = state.child;
     paintStars();
     paintKidSwitch();
@@ -2355,9 +2613,218 @@
     });
   });
   $("badgesBack").addEventListener("click", function(){
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopSpeaking();
     openPlay();
   });
+
+  /* ============================================================
+     📖 3개국어 사전 (이탈리아어 · 한국어 · 영어)
+     ============================================================ */
+  var DICT_CATS = [
+    { id: "all",     emoji: "🌟", label: "전체" },
+    { id: "greet",   emoji: "👋", label: "인사·예절" },
+    { id: "school",  emoji: "🏫", label: "학교·친구" },
+    { id: "food",    emoji: "🍕", label: "음식·간식" },
+    { id: "home",    emoji: "🏠", label: "가족·집" },
+    { id: "nature",  emoji: "🐾", label: "동물·자연" },
+    { id: "rome",    emoji: "🏛️", label: "탈것·로마" },
+    { id: "numbers", emoji: "🔢", label: "숫자·색깔" },
+    { id: "hero",    emoji: "🦸", label: "히어로·놀이" }
+  ];
+  var DICT = [
+    /* 인사·예절 */
+    { cat: "greet", emoji: "👋", ko: "안녕", it: "Ciao", pron: "차오", ex: "Ciao, come stai?", en: "Hello" },
+    { cat: "greet", emoji: "🙏", ko: "고마워", it: "Grazie", pron: "그라찌에", ex: "Grazie mille!", en: "Thank you" },
+    { cat: "greet", emoji: "🙇", ko: "미안해", it: "Scusa", pron: "스쿠자", ex: "Scusa, non ho capito.", en: "Sorry" },
+    { cat: "greet", emoji: "🤝", ko: "안녕히 가세요", it: "Arrivederci", pron: "아리베데르치", ex: "Arrivederci, a domani!", en: "Goodbye" },
+    { cat: "greet", emoji: "🌅", ko: "좋은 아침", it: "Buongiorno", pron: "부온조르노", ex: "Buongiorno, maestra!", en: "Good morning" },
+    { cat: "greet", emoji: "🌙", ko: "안녕히 주무세요", it: "Buonanotte", pron: "부오나노떼", ex: "Buonanotte, mamma!", en: "Good night" },
+    { cat: "greet", emoji: "😊", ko: "실례합니다", it: "Permesso", pron: "페르메쏘", ex: "Permesso, posso passare?", en: "Excuse me" },
+    { cat: "greet", emoji: "🎉", ko: "축하해", it: "Auguri", pron: "아우구리", ex: "Buon compleanno, auguri!", en: "Congratulations" },
+    /* 학교·친구 */
+    { cat: "school", emoji: "🏫", ko: "학교", it: "Scuola", pron: "스쿠올라", ex: "Vado a scuola.", en: "School" },
+    { cat: "school", emoji: "👩‍🏫", ko: "선생님", it: "Maestra", pron: "마에스트라", ex: "La maestra spiega.", en: "Teacher" },
+    { cat: "school", emoji: "🧑‍🤝‍🧑", ko: "친구", it: "Amico", pron: "아미코", ex: "Sei il mio amico.", en: "Friend" },
+    { cat: "school", emoji: "📚", ko: "책", it: "Libro", pron: "리브로", ex: "Questo libro è bello.", en: "Book" },
+    { cat: "school", emoji: "✏️", ko: "연필", it: "Matita", pron: "마티타", ex: "Ho una matita.", en: "Pencil" },
+    { cat: "school", emoji: "🎒", ko: "가방", it: "Zaino", pron: "자이노", ex: "Lo zaino è pesante.", en: "Backpack" },
+    { cat: "school", emoji: "✍️", ko: "숙제", it: "Compiti", pron: "콤피티", ex: "Faccio i compiti.", en: "Homework" },
+    { cat: "school", emoji: "🪑", ko: "의자", it: "Sedia", pron: "세디아", ex: "Siedo sulla sedia.", en: "Chair" },
+    /* 음식·간식 */
+    { cat: "food", emoji: "🍕", ko: "피자", it: "Pizza", pron: "삣짜", ex: "Mi piace la pizza.", en: "Pizza" },
+    { cat: "food", emoji: "🍝", ko: "파스타", it: "Pasta", pron: "빠스타", ex: "La pasta è buona.", en: "Pasta" },
+    { cat: "food", emoji: "🍦", ko: "아이스크림", it: "Gelato", pron: "젤라또", ex: "Voglio un gelato.", en: "Ice cream" },
+    { cat: "food", emoji: "🍎", ko: "사과", it: "Mela", pron: "멜라", ex: "La mela è rossa.", en: "Apple" },
+    { cat: "food", emoji: "🥛", ko: "우유", it: "Latte", pron: "라떼", ex: "Bevo il latte.", en: "Milk" },
+    { cat: "food", emoji: "🍞", ko: "빵", it: "Pane", pron: "빠네", ex: "Il pane è caldo.", en: "Bread" },
+    { cat: "food", emoji: "💧", ko: "물", it: "Acqua", pron: "아콰", ex: "Bevo l'acqua.", en: "Water" },
+    { cat: "food", emoji: "🍓", ko: "딸기", it: "Fragola", pron: "프라골라", ex: "La fragola è dolce.", en: "Strawberry" },
+    /* 가족·집 */
+    { cat: "home", emoji: "👨", ko: "아빠", it: "Papà", pron: "빠빠", ex: "Papà è a casa.", en: "Dad" },
+    { cat: "home", emoji: "👩", ko: "엄마", it: "Mamma", pron: "맘마", ex: "Mamma mi abbraccia.", en: "Mom" },
+    { cat: "home", emoji: "👦", ko: "형·오빠", it: "Fratello", pron: "프라텔로", ex: "Mio fratello gioca con me.", en: "Brother" },
+    { cat: "home", emoji: "👧", ko: "누나·언니", it: "Sorella", pron: "소렐라", ex: "Mia sorella canta.", en: "Sister" },
+    { cat: "home", emoji: "🏠", ko: "집", it: "Casa", pron: "카사", ex: "Casa mia è bella.", en: "House" },
+    { cat: "home", emoji: "🚪", ko: "문", it: "Porta", pron: "뽀르타", ex: "Chiudi la porta.", en: "Door" },
+    { cat: "home", emoji: "🪟", ko: "창문", it: "Finestra", pron: "피네스트라", ex: "Guardo dalla finestra.", en: "Window" },
+    { cat: "home", emoji: "🛏️", ko: "침대", it: "Letto", pron: "렛또", ex: "Vado a letto.", en: "Bed" },
+    /* 동물·자연 */
+    { cat: "nature", emoji: "🐶", ko: "개", it: "Cane", pron: "까네", ex: "Il cane corre.", en: "Dog" },
+    { cat: "nature", emoji: "🐱", ko: "고양이", it: "Gatto", pron: "갓또", ex: "Il gatto dorme.", en: "Cat" },
+    { cat: "nature", emoji: "🐦", ko: "새", it: "Uccello", pron: "우첼로", ex: "L'uccello vola.", en: "Bird" },
+    { cat: "nature", emoji: "🐟", ko: "물고기", it: "Pesce", pron: "뻬셰", ex: "Il pesce nuota.", en: "Fish" },
+    { cat: "nature", emoji: "🌳", ko: "나무", it: "Albero", pron: "알베로", ex: "L'albero è alto.", en: "Tree" },
+    { cat: "nature", emoji: "🌸", ko: "꽃", it: "Fiore", pron: "피오레", ex: "Il fiore è profumato.", en: "Flower" },
+    { cat: "nature", emoji: "☀️", ko: "해", it: "Sole", pron: "쏠레", ex: "Il sole splende.", en: "Sun" },
+    { cat: "nature", emoji: "🌧️", ko: "비", it: "Pioggia", pron: "삐오자", ex: "Oggi c'è la pioggia.", en: "Rain" },
+    /* 탈것·로마 */
+    { cat: "rome", emoji: "🚌", ko: "버스", it: "Autobus", pron: "아우토부스", ex: "Prendo l'autobus.", en: "Bus" },
+    { cat: "rome", emoji: "🚗", ko: "자동차", it: "Macchina", pron: "막키나", ex: "La macchina è rossa.", en: "Car" },
+    { cat: "rome", emoji: "🚆", ko: "기차", it: "Treno", pron: "트레노", ex: "Il treno arriva.", en: "Train" },
+    { cat: "rome", emoji: "✈️", ko: "비행기", it: "Aereo", pron: "아에레오", ex: "L'aereo vola alto.", en: "Airplane" },
+    { cat: "rome", emoji: "🚲", ko: "자전거", it: "Bicicletta", pron: "비치클렛타", ex: "Andiamo in bicicletta.", en: "Bicycle" },
+    { cat: "rome", emoji: "🏛️", ko: "콜로세움", it: "Colosseo", pron: "콜로세오", ex: "Il Colosseo è grande.", en: "Colosseum" },
+    { cat: "rome", emoji: "⛲", ko: "분수", it: "Fontana", pron: "폰타나", ex: "La fontana di Trevi è bella.", en: "Fountain" },
+    { cat: "rome", emoji: "🏙️", ko: "로마", it: "Roma", pron: "로마", ex: "Roma è la mia città.", en: "Rome" },
+    /* 숫자·색깔 */
+    { cat: "numbers", emoji: "1️⃣", ko: "하나", it: "Uno", pron: "우노", ex: "Ho uno zaino.", en: "One" },
+    { cat: "numbers", emoji: "2️⃣", ko: "둘", it: "Due", pron: "두에", ex: "Due mele, per favore.", en: "Two" },
+    { cat: "numbers", emoji: "3️⃣", ko: "셋", it: "Tre", pron: "트레", ex: "Tre gatti.", en: "Three" },
+    { cat: "numbers", emoji: "4️⃣", ko: "넷", it: "Quattro", pron: "꽈뜨로", ex: "Quattro amici.", en: "Four" },
+    { cat: "numbers", emoji: "5️⃣", ko: "다섯", it: "Cinque", pron: "친꾸에", ex: "Cinque dita.", en: "Five" },
+    { cat: "numbers", emoji: "🔴", ko: "빨강", it: "Rosso", pron: "롯소", ex: "Il cuore è rosso.", en: "Red" },
+    { cat: "numbers", emoji: "🔵", ko: "파랑", it: "Blu", pron: "블루", ex: "Il cielo è blu.", en: "Blue" },
+    { cat: "numbers", emoji: "🟡", ko: "노랑", it: "Giallo", pron: "잘로", ex: "Il sole è giallo.", en: "Yellow" },
+    /* 히어로·놀이 */
+    { cat: "hero", emoji: "🦸", ko: "히어로", it: "Eroe", pron: "에로에", ex: "Sono un eroe!", en: "Hero" },
+    { cat: "hero", emoji: "⚡", ko: "번개", it: "Fulmine", pron: "풀미네", ex: "Il fulmine è veloce!", en: "Lightning" },
+    { cat: "hero", emoji: "🤖", ko: "로봇", it: "Robot", pron: "로봇", ex: "Il robot cammina.", en: "Robot" },
+    { cat: "hero", emoji: "🚀", ko: "로켓", it: "Razzo", pron: "랏조", ex: "Il razzo parte!", en: "Rocket" },
+    { cat: "hero", emoji: "🎮", ko: "게임", it: "Gioco", pron: "조코", ex: "Facciamo un gioco.", en: "Game" },
+    { cat: "hero", emoji: "🎨", ko: "그림", it: "Disegno", pron: "디제뇨", ex: "Che bel disegno!", en: "Drawing" },
+    { cat: "hero", emoji: "🎵", ko: "노래", it: "Canzone", pron: "칸조네", ex: "Cantiamo una canzone.", en: "Song" },
+    { cat: "hero", emoji: "⭐", ko: "별", it: "Stella", pron: "스텔라", ex: "La stella brilla.", en: "Star" }
+  ];
+  var dictState = { cat: "all", q: "", returnTo: "profile" };
+
+  function activeChild(){
+    if (state.child === "rian" || state.child === "jay") return state.child;
+    var last = storeGet(K_CHILD);
+    return last === "jay" ? "jay" : "rian";
+  }
+  function normText(s){
+    s = String(s || "").toLowerCase();
+    try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch(e){}
+    return s;
+  }
+  function buildDictCats(){
+    var box = $("dictCats");
+    box.innerHTML = "";
+    DICT_CATS.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dict-cat" + (dictState.cat === c.id ? " on" : "");
+      b.dataset.cat = c.id;
+      b.innerHTML = "<span>" + c.emoji + "</span><span>" + c.label + "</span>";
+      b.addEventListener("click", function(){
+        dictState.cat = c.id;
+        paintDictCats();
+        renderDict();
+      });
+      box.appendChild(b);
+    });
+  }
+  function paintDictCats(){
+    var btns = document.querySelectorAll("#dictCats .dict-cat");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle("on", btns[i].dataset.cat === dictState.cat);
+    }
+  }
+  function dictSpeak(btn, lang, text, hero){
+    speak(text, lang, undefined, { hero: hero || activeChild(), btn: btn });
+  }
+  function renderDict(){
+    var grid = $("dictGrid");
+    grid.innerHTML = "";
+    var q = normText(dictState.q);
+    var rows = DICT.filter(function(w){
+      if (!q && dictState.cat !== "all" && w.cat !== dictState.cat) return false;
+      if (!q) return true;
+      return normText([w.ko, w.it, w.pron, w.ex, w.en].join(" ")).indexOf(q) !== -1;
+    });
+    $("dictEmpty").classList.toggle("hidden", rows.length > 0);
+    var hero = activeChild();
+    var spk = '<svg><use href="#i-speaker"/></svg>';
+    rows.forEach(function(w){
+      var card = document.createElement("div");
+      card.className = "dict-card";
+      card.innerHTML =
+        '<div class="dc-emoji">' + escapeHtml(w.emoji) + '</div>' +
+        '<div class="dc-rows">' +
+          '<div class="dc-row it"><span class="dc-lang">이탈리아어</span>' +
+            '<span class="dc-word">' + escapeHtml(w.it) + '<span class="dc-pron">[' + escapeHtml(w.pron) + ']</span></span>' +
+            '<button type="button" class="dc-spk" data-lang="it" aria-label="이탈리아어로 듣기">' + spk + '</button></div>' +
+          '<div class="dc-ex"><span class="tx">예: ' + escapeHtml(w.ex) + '</span>' +
+            '<button type="button" class="dc-exspk" aria-label="예문 듣기">' + spk + '</button></div>' +
+          '<div class="dc-row ko"><span class="dc-lang">한국어</span>' +
+            '<span class="dc-word">' + escapeHtml(w.ko) + '</span>' +
+            '<button type="button" class="dc-spk" data-lang="ko" aria-label="한국어로 듣기">' + spk + '</button></div>' +
+          '<div class="dc-row en"><span class="dc-lang">영어</span>' +
+            '<span class="dc-word">' + escapeHtml(w.en) + '</span>' +
+            '<button type="button" class="dc-spk" data-lang="en" aria-label="영어로 듣기">' + spk + '</button></div>' +
+        '</div>';
+      Array.prototype.forEach.call(card.querySelectorAll(".dc-spk"), function(b){
+        b.addEventListener("click", function(){
+          var lang = b.dataset.lang;
+          var txt = lang === "it" ? w.it : (lang === "ko" ? w.ko : w.en);
+          dictSpeak(b, lang, txt, hero);
+        });
+      });
+      var exBtn = card.querySelector(".dc-exspk");
+      exBtn.addEventListener("click", function(){ dictSpeak(exBtn, "it", w.ex, hero); });
+      grid.appendChild(card);
+    });
+  }
+  function openDict(from){
+    stopSpeaking();
+    dictState.returnTo = from || "profile";
+    dictState.q = $("dictSearch").value = "";
+    buildDictCats();
+    paintStars();
+    renderDict();
+    show("dict");
+  }
+  function openDictAsk(){
+    var q = ($("dictSearch").value || "").trim();
+    if (!q){ showHint("찾고 싶은 단어를 위에 먼저 써 줘! ✏️"); $("dictSearch").focus(); return; }
+    stopSpeaking();
+    var child = activeChild();
+    var prompt = "'" + q + "'라는 말을 한국어·이탈리아어·영어로 각각 어떻게 말하는지, 어떻게 발음하는지 알려 줘. 짧고 쉽게!";
+    var go = function(){
+      show("chat");
+      setTimeout(function(){ send(prompt); }, 80);
+    };
+    if (!state.child){
+      var p = enterChat(child);
+      if (p && p.then) p.then(go, go); else go();
+    } else go();
+  }
+  $("dictBack").addEventListener("click", function(){
+    stopSpeaking();
+    if (dictState.returnTo === "play") openPlay();
+    else if (dictState.returnTo === "chat" && state.child) show("chat");
+    else { setTheme("rian"); show("profile"); }
+  });
+  $("dictSearch").addEventListener("input", function(){
+    dictState.q = $("dictSearch").value || "";
+    renderDict();
+  });
+  $("dictSearch").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); openDictAsk(); }
+  });
+  $("dictAsk").addEventListener("click", openDictAsk);
+  $("dictEntry").addEventListener("click", function(){ openDict("profile"); });
+  $("modeDict").addEventListener("click", function(){ openDict("play"); });
 
   paintStars();
 
