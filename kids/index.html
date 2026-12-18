@@ -1880,7 +1880,7 @@
     if (cur){
       var sc = document.createElement("div");
       sc.className = "story-current" + (!story.ended && story.speaker === "jay" ? " jay" : "");
-      var spkLabel = story.ended ? "🎉 이야기 완성!" : ((story.speaker === "jay" ? "⚡ " : "🤖 ") + KIDS[story.speaker].hero + "가 들려줘");
+      var spkLabel = story.ended ? "🎉 이야기 완성!" : ((story.speaker === "jay" ? "⚡ " : "🤖 ") + KIDS[story.speaker].hero + "이 들려줘");
       sc.innerHTML = '<div class="spk">' + spkLabel + '<button type="button" class="say-btn" id="storySay">🔊 다시 듣기</button></div>' +
         '<div>' + escapeHtml(cur.scene) + '</div>';
       body.appendChild(sc);
