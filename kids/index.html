@@ -1497,8 +1497,24 @@
     return (d.getMonth()+1) + "월 " + d.getDate() + "일";
   }
 
+  // 말풍선에 마크다운 별표(**)나 사진 태그가 그대로 보이지 않게 정리한다. (예전에 저장된 대화도 깨끗하게)
+  function cleanMarkdown(text){
+    return String(text == null ? "" : text)
+      .replace(/\[\s*IMAGE\s*[:：][^\]\n]*\]/gi, "")
+      .replace(/\*\*\s*([^*\n]+?)\s*\*\*/g, "$1")
+      .replace(/\*\*/g, "")
+      .replace(/(^|[\s(\["'])\*([^*\n]+?)\*(?=[\s).,!?\]"']|$)/g, "$1$2")
+      .replace(/__\s*([^_\n]+?)\s*__/g, "$1")
+      .replace(/`+/g, "")
+      .replace(/^[ \t]*#{1,6}[ \t]+/gm, "")
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
   function addBubble(role, text, opts){
     opts = opts || {};
+    text = cleanMarkdown(text);
     var child = state.child || "rian";
     var k = KIDS[child];
     var wrap = document.createElement("div");
@@ -1621,7 +1637,7 @@
         if (dl !== lastDay){ addDaySep(dl); lastDay = dl; }
         addBubble(r.role, r.content, { time: nowLabelOf(r.created_at) });
       });
-      state.history = rows.slice(-10).map(function(r){ return { role: r.role, content: r.content }; });
+      state.history = rows.slice(-10).map(function(r){ return { role: r.role, content: cleanMarkdown(r.content) }; });
     } else {
       addBubble("assistant", KIDS[child].greet);
     }
@@ -1680,7 +1696,7 @@
         addBubble("assistant", k.errNet);
         return;
       }
-      var reply = data.reply;
+      var reply = cleanMarkdown(data.reply);
       var rwrap = addBubble("assistant", reply, { image: data.image || null });
       saveMsg(child, "assistant", reply);
       state.history.push({ role: "user", content: text });
@@ -2068,7 +2084,7 @@
       m.className = "m";
       m.textContent = (r.role === "user" ? KIDS[child].name : KIDS[child].hero) + " · " + stamp;
       var c = document.createElement("div");
-      c.textContent = r.content;
+      c.textContent = cleanMarkdown(r.content);
       div.appendChild(m); div.appendChild(c);
       body.appendChild(div);
     });
