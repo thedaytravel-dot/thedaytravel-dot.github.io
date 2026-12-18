@@ -253,20 +253,7 @@
   .icon-btn svg{width:23px;height:23px;stroke:var(--ink-soft);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
   .icon-btn.off{opacity:.45;}
   .icon-btn.lang{width:auto;min-width:62px;padding:0 10px;font-size:14px;font-weight:900;color:var(--brand);letter-spacing:-.4px;}
-  /* 급할 때 Google Meet 영상 통화 연결 (아빠·엄마) */
-  .call-btn{
-    height:46px;min-width:76px;padding:0 12px;border-radius:14px;
-    display:inline-flex;align-items:center;justify-content:center;gap:4px;
-    font-size:15px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;
-    text-decoration:none;flex:0 0 auto;
-    background:#E8F0FE;color:#174EA6;border:1.5px solid #8AB4F8;
-    box-shadow:var(--shadow-sm);
-  }
-  .call-btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
-  .call-btn:active{transform:scale(.96);}
   @media (max-width:640px){
-    .call-btn{min-width:0;padding:0 8px;gap:3px;font-size:13px;}
-    .call-btn svg{width:15px;height:15px;}
     .icon-btn.lang{min-width:48px;padding:0 6px;font-size:12px;}
   }
   @media (max-width:430px){
@@ -528,12 +515,6 @@
   }
   body[data-hero="rian"] .icon-btn svg{stroke:#F0D48A;}
   body[data-hero="rian"] .icon-btn.lang{color:#FFD56B;}
-  body[data-hero="rian"] .call-btn{
-    background:linear-gradient(180deg,#223E66 0%,#152B47 100%);
-    border:1px solid rgba(138,180,248,.55);
-    color:#BFD8FF;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 12px rgba(90,160,255,.18), 0 3px 8px rgba(0,0,0,.45);
-  }
   body[data-hero="rian"] .msg .av{
     box-shadow:0 0 0 3px #F7C948, 0 0 16px rgba(120,205,255,.55), 0 4px 10px rgba(0,0,0,.4);
   }
@@ -625,10 +606,6 @@
   }
   body[data-hero="jay"] .icon-btn svg{stroke:#1B55D0;}
   body[data-hero="jay"] .icon-btn.lang{color:#B45309;}
-  body[data-hero="jay"] .call-btn{
-    border-radius:16px;border:2px solid #8AB4F8;background:#fff;color:#174EA6;
-    box-shadow:0 3px 0 #BFE0FF;
-  }
   body[data-hero="jay"] .msg .av{
     box-shadow:0 0 0 3px #FFD23F, 0 0 0 5px #fff, 0 0 12px rgba(33,89,224,.35);
   }
@@ -1059,7 +1036,6 @@
     .who .sw{font-size:13px;}
     .icon-btn{width:50px;height:50px;}
     .icon-btn svg{width:25px;height:25px;}
-    .call-btn{height:50px;}
     .msg{gap:12px;}
     .msg .av{width:54px;height:54px;}
     .bubble{padding:15px 19px;font-size:20px;}
@@ -1094,7 +1070,6 @@
     .who .ava{width:36px;height:36px;}
     .msg .av{width:42px;height:42px;}
     .icon-btn{width:44px;height:44px;border-radius:13px;}
-    .call-btn{height:44px;border-radius:13px;padding:0 10px;}
     .quick{min-height:42px;font-size:15px;padding:8px 12px;}
     .mic,.send{height:50px;}
     .mic{width:50px;}
@@ -1122,7 +1097,6 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4.5 12L20 4.5 14.5 20 12 13.5z"/><path d="M12 13.5L20 4.5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 4h2.6l1.5 3.8-1.9 1.6a12.5 12.5 0 0 0 6.2 6.2l1.6-1.9 3.8 1.5v2.6c0 1.2-1 2.2-2.2 2.2A14.8 14.8 0 0 1 4 5.2C4 4.5 5 4 6.2 4z"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.8" y="6.2" width="12.4" height="11.6" rx="3.2"/><path d="M15.2 10.4l6-3.1v9.4l-6-3.1z"/></symbol>
 </svg> 
 
 <!-- ===== 잠금 화면 ===== -->
@@ -1193,8 +1167,6 @@
       <span class="sw">바꾸기</span>
     </button>
     <div class="top-actions">
-      <a class="call-btn meet" id="meetDad" href="https://meet.google.com/iwb-vves-wmz" target="_blank" rel="noopener" data-who="아빠" data-target="dad" title="Google Meet로 아빠에게 영상 통화" aria-label="Google Meet로 아빠에게 영상 통화"><svg><use href="#i-video"/></svg><span class="lbl">아빠</span></a>
-      <a class="call-btn meet" id="meetMom" href="https://meet.google.com/iwb-vves-wmz" target="_blank" rel="noopener" data-who="엄마" data-target="mom" title="Google Meet로 엄마에게 영상 통화" aria-label="Google Meet로 엄마에게 영상 통화"><svg><use href="#i-video"/></svg><span class="lbl">엄마</span></a>
       <button id="ttsBtn" class="icon-btn" title="읽어주기" aria-label="읽어주기"><svg><use href="#i-speaker"/></svg></button>
       <button id="langBtn" class="icon-btn lang" title="말하는 언어" aria-label="언어 바꾸기">한국어</button>
       <button id="dadBtn" class="icon-btn" title="아빠 보기" aria-label="아빠 보기"><svg><use href="#i-lock"/></svg></button>
@@ -1854,27 +1826,6 @@
     clearTimeout(hintTimer);
     hintTimer = setTimeout(function(){ el.classList.remove("on"); }, 2200);
   }
-
-  /* ===== Google Meet 영상 통화 연결 (아빠 · 엄마) ===== */
-  Array.prototype.forEach.call(document.querySelectorAll(".call-btn.meet"), function(a){
-    a.addEventListener("click", function(){
-      stopSpeaking();
-      showHint("📹 Google Meet를 열어! " + (a.dataset.who || "") + "와 영상 통화해 봐!");
-      // 부모 호출 알림 기록 — 페이지가 Meet로 넘어가도 요청이 끊기지 않게 keepalive
-      try {
-        fetch(CHAT_URL, {
-          method: "POST",
-          headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            mode: "call_alert",
-            child: state.child || "rian",
-            target: a.dataset.target || (a.id === "meetMom" ? "mom" : "dad")
-          }),
-          keepalive: true
-        }).catch(function(){});
-      } catch(e){}
-    });
-  });
 
   /* ===== 음성 인식 ===== */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
