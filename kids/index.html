@@ -6,7 +6,7 @@
 <title>리안 · 제이의 히어로 친구 (아이언맨 · 번개맨)</title>
 <meta name="robots" content="noindex,nofollow" />
 <meta name="description" content="리안은 아이언맨, 제이는 번개맨과 이야기하는 우리 가족 전용 히어로 AI 친구" />
-<meta name="theme-color" content="#ffffff" id="themeColor" />
+<meta name="theme-color" content="#15171E" id="themeColor" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -84,12 +84,25 @@
     box-shadow:var(--shadow-lg);
     text-align:center;
   }
-  .gate-heroes{display:flex;justify-content:center;gap:10px;margin-bottom:14px;}
-  .gate-heroes img{
-    width:78px;height:78px;border-radius:50%;display:block;background:#fff;
+  .gate-heroes{
+    display:flex;justify-content:center;align-items:center;gap:24px;
+    margin:0 0 16px;padding:16px 18px;border-radius:24px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(55% 90% at 22% 45%, rgba(120,200,255,.30), rgba(120,200,255,0) 70%),
+      linear-gradient(105deg,#171A22 0 49.3%, #CFE7FF 49.7% 100%);
+    border:1px solid rgba(247,201,72,.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 10px 24px rgba(20,28,54,.18);
   }
-  .gate-heroes .h-rian{box-shadow:0 0 0 3px #fff, 0 0 0 6px rgba(217,35,31,.22), var(--shadow-sm);}
-  .gate-heroes .h-jay{box-shadow:0 0 0 3px #fff, 0 0 0 6px rgba(33,89,224,.22), var(--shadow-sm);}
+  .gate-heroes::after{
+    content:"";position:absolute;left:50%;top:8%;bottom:8%;width:2px;transform:translateX(-50%) skewX(-12deg);
+    background:linear-gradient(180deg,rgba(247,201,72,.1),#F7C948 35%,#FFC61A 65%,rgba(255,198,26,.1));
+    box-shadow:0 0 12px rgba(247,201,72,.6);
+  }
+  .gate-heroes img{
+    width:92px;height:92px;border-radius:50%;display:block;object-fit:cover;position:relative;z-index:1;
+  }
+  .gate-heroes .h-rian{box-shadow:0 0 0 3px #F7C948, 0 0 22px rgba(120,200,255,.65), 0 6px 14px rgba(0,0,0,.5);}
+  .gate-heroes .h-jay{box-shadow:0 0 0 3px #FFC61A, 0 0 0 5px #fff, 0 6px 14px rgba(33,89,224,.28);}
   .gate-card h1{
     font-size:25px;line-height:1.35;margin:0 0 6px;letter-spacing:-.6px;font-weight:900;color:var(--ink);
   }
@@ -106,9 +119,9 @@
   #gateInput:focus{border-color:#2159E0;background:#fff;box-shadow:0 0 0 4px rgba(33,89,224,.12);}
   .btn-primary{
     width:100%;height:62px;margin-top:12px;border-radius:18px;
-    background:linear-gradient(180deg,#2C6BF0,#1B49C4);
+    background:linear-gradient(100deg,#C21C18 0%,#A3120E 38%,#1B49C4 62%,#163C9E 100%);
     color:#fff;font-size:21px;font-weight:900;letter-spacing:-.3px;
-    box-shadow:0 10px 22px rgba(33,89,224,.30);
+    box-shadow:0 10px 22px rgba(33,89,224,.30), inset 0 1px 0 rgba(255,255,255,.25);
     transition:transform .12s ease, box-shadow .12s ease;
   }
   .btn-primary:active{transform:translateY(2px);box-shadow:0 6px 14px rgba(33,89,224,.26);}
@@ -130,40 +143,77 @@
   #profile .head p{margin:8px 0 0;font-size:17px;font-weight:700;color:var(--ink-soft);}
   .kid-row{position:relative;z-index:1;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;width:100%;max-width:720px;}
   .kid-card{
-    width:248px;border-radius:28px;overflow:hidden;background:var(--surface);
+    width:260px;border-radius:30px;overflow:hidden;background:var(--surface);
     border:1px solid var(--line);box-shadow:var(--shadow);
     display:flex;flex-direction:column;text-align:left;
     transition:transform .14s ease, box-shadow .14s ease;
   }
   .kid-card:active{transform:translateY(2px) scale(.99);}
   .kid-card .art{
-    position:relative;height:150px;display:flex;align-items:flex-end;justify-content:center;
+    position:relative;height:172px;display:flex;align-items:center;justify-content:center;
     overflow:hidden;
   }
-  .kid-card .art img{width:140px;height:140px;display:block;position:relative;z-index:1;}
-  .kid-card.rian .art{background:linear-gradient(160deg,#FFE9E4 0%,#FFD3C9 55%,#FFC0B2 100%);}
-  .kid-card.jay .art{background:linear-gradient(160deg,#E7F0FF 0%,#D3E3FF 55%,#BFD5FF 100%);}
+  .kid-card .art img{width:142px;height:142px;display:block;position:relative;z-index:1;border-radius:50%;object-fit:cover;}
   .kid-card .art::after{
-    content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
-    width:132px;height:22px;border-radius:50%;background:rgba(20,28,54,.10);filter:blur(6px);
+    content:"";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+    width:128px;height:20px;border-radius:50%;filter:blur(8px);
   }
-  .kid-card .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:7px;}
+  .kid-card .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;}
   .kid-card .nm{display:flex;align-items:baseline;gap:8px;}
-  .kid-card .nm strong{font-size:25px;font-weight:900;letter-spacing:-.8px;}
+  .kid-card .nm strong{font-size:26px;font-weight:900;letter-spacing:-.8px;}
   .kid-card .nm span{font-size:16px;font-weight:800;color:var(--ink-soft);}
   .kid-card .badge{
     align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
-    padding:6px 12px;border-radius:999px;font-size:15px;font-weight:900;letter-spacing:-.2px;
+    padding:6px 13px;border-radius:999px;font-size:15px;font-weight:900;letter-spacing:-.2px;
   }
-  .kid-card.rian .badge{background:#FDECE8;color:#C21C18;}
-  .kid-card.jay .badge{background:#E8F0FF;color:#1B49C4;}
   .kid-card .badge i{font-style:normal;font-size:15px;}
   .kid-card .go{
-    margin-top:2px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:2px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:6px;
     font-size:17px;font-weight:900;color:#fff;letter-spacing:-.2px;
   }
-  .kid-card.rian .go{background:linear-gradient(180deg,#E23A31,#B41712);box-shadow:0 8px 18px rgba(217,35,31,.28);}
-  .kid-card.jay .go{background:linear-gradient(180deg,#2C6BF0,#1B49C4);box-shadow:0 8px 18px rgba(33,89,224,.28);}
+
+  /* 리안 카드: 리얼 메탈 아머 */
+  .kid-card.rian{
+    background:linear-gradient(180deg,#2B2F3A 0%,#1A1D26 55%,#111319 100%);
+    border:1.5px solid rgba(247,201,72,.6);
+    box-shadow:0 16px 34px rgba(8,10,18,.5), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .kid-card.rian .art{
+    background:
+      radial-gradient(58% 70% at 50% 46%, rgba(120,200,255,.34), rgba(120,200,255,0) 70%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg,#343947 0%,#1D2029 55%,#12141A 100%);
+  }
+  .kid-card.rian .art img{box-shadow:0 0 0 3px #F7C948, 0 0 26px rgba(120,200,255,.55), 0 8px 18px rgba(0,0,0,.5);}
+  .kid-card.rian .art::after{background:rgba(0,0,0,.55);}
+  .kid-card.rian .nm strong{color:#FFF4DC;text-shadow:0 1px 0 #000;}
+  .kid-card.rian .nm span{color:#C9B98F;}
+  .kid-card.rian .badge{background:rgba(247,201,72,.16);color:#FFD56B;border:1px solid rgba(247,201,72,.4);}
+  .kid-card.rian .go{
+    background:linear-gradient(180deg,#EA463D 0%,#B11711 50%,#8C0F0B 100%);
+    border:1px solid rgba(255,215,120,.55);
+    box-shadow:0 8px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+
+  /* 제이 카드: 귀여운 번개맨 */
+  .kid-card.jay{
+    border-radius:34px;background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);
+    border:2px solid #7CC0FF;box-shadow:0 16px 30px rgba(33,89,224,.22);
+  }
+  .kid-card.jay .art{
+    background:
+      radial-gradient(58% 70% at 72% 16%, rgba(255,214,64,.6), rgba(255,214,64,0) 62%),
+      linear-gradient(160deg,#C4E5FF 0%,#93CDFF 55%,#6FB9FF 100%);
+  }
+  .kid-card.jay .art img{box-shadow:0 0 0 4px #FFD23F, 0 0 0 7px #fff, 0 8px 18px rgba(33,89,224,.28);}
+  .kid-card.jay .art::after{background:rgba(33,89,224,.18);}
+  .kid-card.jay .nm strong{color:#10306F;}
+  .kid-card.jay .nm span{color:#3D66B0;}
+  .kid-card.jay .badge{background:#FFF3C4;color:#B45309;border:1px solid #FFD23F;}
+  .kid-card.jay .go{
+    border-radius:18px;background:linear-gradient(180deg,#3B82F6,#1B55D0);
+    border:2px solid #FFD23F;box-shadow:0 5px 0 #123E9E,0 8px 18px rgba(33,89,224,.28);
+  }
 
   /* ---------- 대화 화면 ---------- */
   #chat{
@@ -375,6 +425,190 @@
   #askPw .cancel{background:#F4F7FD;border:1px solid var(--line);color:var(--ink-soft);}
   #askPw .ok{background:linear-gradient(180deg,var(--brand),var(--brand-deep));color:#fff;}
 
+  /* ============================================================
+     리안 = 리얼 메탈 아이언맨 HUD 테마
+     ============================================================ */
+  body[data-hero="rian"]{
+    --brand:#D9231F; --brand-deep:#8C0F0B; --accent:#F7C948;
+    --tint:#14161C; --tint-2:#1D212B; --ring:rgba(247,201,72,.24);
+  }
+  body[data-hero="rian"] #chat{
+    background:
+      radial-gradient(56% 30% at 50% 4%, rgba(130,210,255,.22), rgba(130,210,255,0) 70%),
+      radial-gradient(40% 24% at 50% 24%, rgba(130,210,255,.10), rgba(130,210,255,0) 72%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 2px, transparent 2px 5px),
+      linear-gradient(180deg,#1E212B 0%,#14161C 55%,#0E1015 100%);
+    color:#F6EEDC;
+  }
+  body[data-hero="rian"] #chat::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(closest-side at 50% 6%, rgba(140,215,255,.16), transparent),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 46px);
+  }
+  body[data-hero="rian"] .topbar{
+    background:linear-gradient(180deg,#2E323D 0%,#191C24 100%);
+    border-bottom:1px solid rgba(247,201,72,.45);
+    box-shadow:0 4px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  body[data-hero="rian"] .who{
+    background:linear-gradient(180deg,#3C414E 0%,#23262F 100%);
+    border:1px solid rgba(247,201,72,.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 8px rgba(0,0,0,.4);
+  }
+  body[data-hero="rian"] .who .ava{
+    box-shadow:0 0 0 2px #F7C948, 0 0 12px rgba(120,205,255,.55);
+  }
+  body[data-hero="rian"] .who .nm{color:#FFF4DC;}
+  body[data-hero="rian"] .who .hr{color:#FFD56B;}
+  body[data-hero="rian"] .who .hr::before{
+    content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:#9FDFFF;box-shadow:0 0 8px #7FD4FF;margin-right:5px;vertical-align:middle;
+  }
+  body[data-hero="rian"] .who .sw{color:#B7A77E;}
+  body[data-hero="rian"] .icon-btn{
+    background:linear-gradient(180deg,#3C414E 0%,#23262F 100%);
+    border:1px solid rgba(247,201,72,.4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 3px 8px rgba(0,0,0,.45);
+  }
+  body[data-hero="rian"] .icon-btn svg{stroke:#F0D48A;}
+  body[data-hero="rian"] .icon-btn.lang{color:#FFD56B;}
+  body[data-hero="rian"] .msg .av{
+    box-shadow:0 0 0 2px #F7C948, 0 0 12px rgba(120,205,255,.45), 0 4px 10px rgba(0,0,0,.4);
+  }
+  body[data-hero="rian"] .msg.bot .bubble{
+    background:#FFFFFF;color:#1F2430;
+    border:1px solid #E7BF5C;
+    box-shadow:0 6px 18px rgba(0,0,0,.4), inset 0 1px 0 #fff;
+  }
+  body[data-hero="rian"] .msg.me .bubble{
+    background:linear-gradient(160deg,#E23A31 0%,#AF1610 48%,#7C0D09 100%);
+    color:#FFF8EC;border:1px solid rgba(255,215,120,.6);
+    box-shadow:0 8px 20px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  body[data-hero="rian"] .msg .replay{
+    background:linear-gradient(180deg,#3C414E 0%,#23262F 100%);
+    border:1px solid rgba(247,201,72,.4);
+    box-shadow:0 3px 8px rgba(0,0,0,.4);
+  }
+  body[data-hero="rian"] .msg .replay svg{stroke:#F0D48A;}
+  body[data-hero="rian"] .msg .replay.speaking{background:#F7C948;border-color:#FFE08A;}
+  body[data-hero="rian"] .msg .replay.speaking svg{stroke:#2A1B00;}
+  body[data-hero="rian"] .msg .time{color:#B7A77E;}
+  body[data-hero="rian"] .day-sep{
+    background:rgba(38,42,52,.92);color:#F2DFA8;border:1px solid rgba(247,201,72,.35);
+  }
+  body[data-hero="rian"] .sys-note{color:#B7A77E;}
+  body[data-hero="rian"] .typing i{background:#F7C948;}
+  body[data-hero="rian"] .quick{
+    background:linear-gradient(180deg,#3C414E 0%,#23262F 100%);
+    color:#FFE08A;border:1px solid rgba(247,201,72,.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 10px rgba(0,0,0,.4);
+  }
+  body[data-hero="rian"] .composer{
+    background:linear-gradient(180deg,#262A34 0%,#15171D 100%);
+    border-top:1px solid rgba(247,201,72,.45);
+    box-shadow:0 -4px 16px rgba(0,0,0,.4);
+  }
+  body[data-hero="rian"] #textInput{
+    background:#F8F5EC;color:#1F2430;border:2px solid #8A6A2A;
+  }
+  body[data-hero="rian"] #textInput::placeholder{color:#8C8574;}
+  body[data-hero="rian"] #textInput:focus{
+    background:#fff;border-color:#F7C948;box-shadow:0 0 0 4px rgba(247,201,72,.28);
+  }
+  body[data-hero="rian"] .mic{
+    background:linear-gradient(180deg,#F5CB5C 0%,#A67C1E 100%);
+    box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  body[data-hero="rian"] .mic svg{stroke:#3A2408;}
+  body[data-hero="rian"] .send{
+    background:linear-gradient(180deg,#EA463D 0%,#A3120E 55%,#7C0D09 100%);
+    border:1px solid rgba(255,215,120,.55);
+    box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  body[data-hero="rian"] .hint-lang{background:rgba(38,28,10,.95);color:#FFE08A;}
+
+  /* ============================================================
+     제이 = 귀여운 번개맨 스카이블루 & 옐로우 테마
+     ============================================================ */
+  body[data-hero="jay"] #chat{
+    background:
+      radial-gradient(52% 34% at 86% 0%, rgba(255,214,64,.50), rgba(255,214,64,0) 70%),
+      radial-gradient(60% 40% at 6% 100%, rgba(120,190,255,.45), rgba(120,190,255,0) 70%),
+      linear-gradient(180deg,#EAF5FF 0%,#D9ECFF 55%,#CDE6FF 100%);
+  }
+  body[data-hero="jay"] .topbar{
+    background:rgba(255,255,255,.93);
+    border-bottom:2px solid #FFD23F;
+    box-shadow:0 4px 14px rgba(33,89,224,.12);
+  }
+  body[data-hero="jay"] .who{
+    background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FF 100%);
+    border:2px solid #A8D4FF;border-radius:20px;
+  }
+  body[data-hero="jay"] .who .ava{box-shadow:0 0 0 2px #FFD23F, 0 0 0 4px #3B82F6;}
+  body[data-hero="jay"] .who .hr{color:#1B55D0;}
+  body[data-hero="jay"] .who .hr::before{content:"⚡";margin-right:3px;}
+  body[data-hero="jay"] .who .sw{color:#6D8FC9;}
+  body[data-hero="jay"] .icon-btn{
+    border-radius:16px;border:2px solid #BFE0FF;background:#fff;
+    box-shadow:0 3px 0 #BFE0FF;
+  }
+  body[data-hero="jay"] .icon-btn svg{stroke:#1B55D0;}
+  body[data-hero="jay"] .icon-btn.lang{color:#B45309;}
+  body[data-hero="jay"] .msg .av{
+    box-shadow:0 0 0 2px #FFD23F, 0 0 0 4px #fff, 0 2px 6px rgba(33,89,224,.25);
+  }
+  body[data-hero="jay"] .msg.bot .bubble{
+    background:#FFFFFF;border:2px solid #A8D4FF;
+    border-radius:24px;border-bottom-left-radius:10px;
+    box-shadow:0 5px 0 rgba(33,89,224,.10), 0 8px 18px rgba(33,89,224,.14);
+  }
+  body[data-hero="jay"] .msg.me .bubble{
+    background:linear-gradient(165deg,#3B82F6,#1B55D0);
+    border:2px solid #FFD23F;
+    border-radius:24px;border-bottom-right-radius:10px;
+    box-shadow:0 5px 0 rgba(22,60,158,.25), 0 8px 18px rgba(33,89,224,.25);
+  }
+  body[data-hero="jay"] .msg .replay{
+    border-radius:16px;border:2px solid #A8D4FF;background:#fff;box-shadow:0 3px 0 #BFE0FF;
+  }
+  body[data-hero="jay"] .msg .replay svg{stroke:#1B55D0;}
+  body[data-hero="jay"] .msg .replay.speaking{background:#FFC61A;border-color:#FFD23F;}
+  body[data-hero="jay"] .msg .replay.speaking svg{stroke:#5A3300;}
+  body[data-hero="jay"] .msg .time{color:#4A72B8;}
+  body[data-hero="jay"] .day-sep{
+    background:#FFF6CC;border:2px solid #FFD23F;color:#8A5A00;border-radius:16px;
+  }
+  body[data-hero="jay"] .sys-note{color:#4A72B8;}
+  body[data-hero="jay"] .typing i{background:#3B82F6;}
+  body[data-hero="jay"] .quick{
+    background:#FFFFFF;border:2px solid #FFD23F;border-radius:999px;
+    color:#1B55D0;box-shadow:0 4px 0 #FFE38A, 0 6px 12px rgba(33,89,224,.12);
+  }
+  body[data-hero="jay"] .composer{
+    background:rgba(255,255,255,.95);border-top:2px solid #FFD23F;
+    box-shadow:0 -4px 14px rgba(33,89,224,.10);
+  }
+  body[data-hero="jay"] .mic{
+    border-radius:20px;background:linear-gradient(180deg,#FFC61A,#F59E0B);
+    box-shadow:0 5px 0 #C77800, 0 8px 16px rgba(245,158,11,.35);
+  }
+  body[data-hero="jay"] .mic svg{stroke:#5A3300;}
+  body[data-hero="jay"] #textInput{
+    border:2px solid #A8D4FF;border-radius:20px;background:#F4FAFF;
+  }
+  body[data-hero="jay"] #textInput::placeholder{color:#7C9BCB;}
+  body[data-hero="jay"] #textInput:focus{
+    border-color:#3B82F6;background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.16);
+  }
+  body[data-hero="jay"] .send{
+    border-radius:20px;background:linear-gradient(180deg,#3B82F6,#1B55D0);
+    border:2px solid #FFD23F;box-shadow:0 5px 0 #123E9E, 0 8px 16px rgba(33,89,224,.25);
+  }
+  body[data-hero="jay"] .hint-lang{background:rgba(16,48,111,.95);color:#FFE38A;}
+
   /* 가로 화면 / 작은 높이 */
   @media (orientation:landscape) and (max-height:620px){
     body{font-size:17px;}
@@ -414,8 +648,8 @@
 <div id="gate" class="screen on">
   <div class="gate-card">
     <div class="gate-heroes">
-      <img class="h-rian" src="hero-rian.svg" alt="아이언맨" />
-      <img class="h-jay" src="hero-jay.svg" alt="번개맨" />
+      <img class="h-rian" src="hero-rian.jpg" alt="아이언맨" />
+      <img class="h-jay" src="hero-jay.jpg" alt="번개맨" />
     </div>
     <h1><em>리안</em> · <b>제이</b>의 히어로 친구</h1>
     <p class="sub">가족 비밀번호를 입력해 줘!</p>
@@ -437,7 +671,7 @@
   </div>
   <div class="kid-row">
     <button class="kid-card rian" data-child="rian">
-      <span class="art"><img src="hero-rian.svg" alt="아이언맨" /></span>
+      <span class="art"><img src="hero-rian.jpg" alt="아이언맨" /></span>
       <span class="body">
         <span class="nm"><strong>리안</strong><span>8살</span></span>
         <span class="badge"><i>🤖</i> 아이언맨</span>
@@ -445,7 +679,7 @@
       </span>
     </button>
     <button class="kid-card jay" data-child="jay">
-      <span class="art"><img src="hero-jay.svg" alt="번개맨" /></span>
+      <span class="art"><img src="hero-jay.jpg" alt="번개맨" /></span>
       <span class="body">
         <span class="nm"><strong>제이</strong><span>7살</span></span>
         <span class="badge"><i>⚡</i> 번개맨</span>
@@ -459,7 +693,7 @@
 <div id="chat" class="screen">
   <header class="topbar">
     <button id="whoBtn" class="who" aria-label="히어로 바꾸기">
-      <span class="ava"><img id="whoAva" src="hero-rian.svg" alt="" /></span>
+      <span class="ava"><img id="whoAva" src="hero-rian.jpg" alt="" /></span>
       <span class="txt">
         <span class="nm" id="whoName">리안</span>
         <span class="hr" id="whoHero">아이언맨</span>
@@ -540,8 +774,8 @@
     rian: {
       name: "리안", call: "리안아", age: "8살",
       hero: "아이언맨", heroIcon: "🤖",
-      avatar: "hero-rian-avatar.svg",
-      themeColor: "#D9231F",
+      avatar: "hero-rian-avatar.jpg",
+      themeColor: "#1A1D25",
       greet: "안녕 리안아! 나는 아이언맨이야! 오늘 어떤 궁금한 걸 풀어볼까?",
       placeholder: "리안아, 아이언맨에게 물어봐!",
       errNet: "아이언맨 슈트가 잠깐 점검 중이야 🔧 다시 한 번 물어봐 줄래?",
@@ -551,8 +785,8 @@
     jay: {
       name: "제이", call: "제이야", age: "7살",
       hero: "번개맨", heroIcon: "⚡",
-      avatar: "hero-jay-avatar.svg",
-      themeColor: "#2159E0",
+      avatar: "hero-jay-avatar.jpg",
+      themeColor: "#EAF4FF",
       greet: "안녕 제이야! 번개 파워! 나는 번개맨이야 ⚡ 오늘 뭐가 궁금해?",
       placeholder: "제이야, 번개맨에게 물어봐!",
       errNet: "번개 파워가 잠깐 충전 중이야 ⚡ 다시 한 번 말해 줄래?",
@@ -581,7 +815,7 @@
   function setTheme(child){
     document.body.setAttribute("data-hero", child);
     var meta = $("themeColor");
-    if (meta) meta.setAttribute("content", child === "jay" ? "#EEF4FF" : "#FFF3EF");
+    if (meta) meta.setAttribute("content", child === "jay" ? "#EAF4FF" : "#15171E");
   }
 
   /* ===== 저장소 ===== */
