@@ -799,6 +799,112 @@
     .composer-row { flex-wrap: wrap; }
     .cmd-input { min-width: 0; flex: 1 1 180px; }
 
+    /* 사진 첨부 */
+    .img-preview {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      background: rgba(8, 12, 16, 0.88);
+      border: 2px dashed #94a3b8;
+    }
+    .img-preview.visible { display: flex; }
+    .img-preview img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      background: #0b152c;
+      flex-shrink: 0;
+      image-rendering: auto;
+    }
+    .img-preview-meta {
+      flex: 1;
+      min-width: 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .img-preview-cancel {
+      background: rgba(38, 13, 20, 0.95);
+      color: #fca5a5;
+      border: 2px solid var(--blocked);
+      min-width: 44px;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .attach-btn {
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text);
+      border: 2px solid #94a3b8;
+      box-shadow: 2px 2px 0 #000;
+      min-width: 46px;
+      padding: 0 8px;
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .attach-btn:active { transform: translateY(2px); box-shadow: none; }
+    .chat-body:empty { display: none; }
+    .chat-image {
+      display: block;
+      margin-top: 7px;
+      width: min(260px, 100%);
+      max-height: 320px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 10px;
+      background: #0b152c;
+      cursor: zoom-in;
+      image-rendering: auto;
+    }
+    .chat-image.solo { margin-top: 2px; }
+
+    /* 사진 크게 보기 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(3, 6, 14, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #000, 0 10px 40px rgba(0, 0, 0, 0.7);
+      background: #0b152c;
+      image-rendering: auto;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top));
+      right: 12px;
+      min-width: 48px;
+      min-height: 48px;
+      background: rgba(35, 29, 7, 0.95);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      box-shadow: 2px 2px 0 #000;
+      font-family: inherit;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -842,7 +948,14 @@
           <button type="button" class="quick-chip" data-text="오늘 진행 상황 각자 보고해줘">상황 보고</button>
           <button type="button" class="quick-chip" data-text="수고했어! ⚔️">수고했어 ⚔️</button>
         </div>
+        <div class="img-preview" id="imgPreview">
+          <img id="imgPreviewThumb" alt="첨부 사진 미리보기" />
+          <span class="img-preview-meta" id="imgPreviewName"></span>
+          <button type="button" class="img-preview-cancel" id="imgPreviewCancel" aria-label="첨부 사진 취소">✕</button>
+        </div>
         <form class="input-row" id="chatForm">
+          <button type="button" class="attach-btn" id="imgAttachBtn" aria-label="사진 첨부">📷</button>
+          <input type="file" id="imgInput" accept="image/*" style="display:none" />
           <input class="cmd-input" id="chatInput" type="text" placeholder="길드 단톡방에 지시나 말을 남겨..." autocomplete="off" />
           <button class="send-btn" id="chatSendBtn" type="submit">▶ 전송</button>
         </form>
@@ -899,6 +1012,11 @@
       <p class="section-label">▼ 보고 기록</p>
       <section class="feed" id="feed"></section>
     </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="사진 닫기">✕</button>
+    <img id="lightboxImg" alt="첨부 사진 크게 보기" />
   </div>
 
   <script>
@@ -1011,6 +1129,126 @@
       });
       if (!r.ok) throw new Error(await r.text());
       return r.json();
+    }
+
+    // ── 사진 첨부 (Supabase Storage: guild-images) ──
+    const GUILD_IMG_BUCKET = "guild-images";
+    const GUILD_IMG_MAX_BYTES = 120 * 1024; // 미니앱 프록시 한도(192KB)에 들어오도록 저장 용량을 줄인다
+    const GUILD_IMG_MAX_DIM = 1600;
+    const GUILD_IMG_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+    let pendingImage = null; // { file: Blob, url: objectURL, name }
+    let pendingImageBusy = false;
+
+    function imgExtFor(type) {
+      if (type === "image/png") return "png";
+      if (type === "image/webp") return "webp";
+      if (type === "image/gif") return "gif";
+      return "jpg";
+    }
+
+    function canvasToBlob(canvas, type, quality) {
+      return new Promise(resolve => canvas.toBlob(b => resolve(b), type, quality));
+    }
+
+    async function decodeImageFile(file) {
+      if (window.createImageBitmap) {
+        try { return await createImageBitmap(file); } catch (_) {}
+      }
+      return await new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const im = new Image();
+        im.onload = () => { URL.revokeObjectURL(url); resolve(im); };
+        im.onerror = () => { URL.revokeObjectURL(url); reject(new Error("이미지를 읽을 수 없어요")); };
+        im.src = url;
+      });
+    }
+
+    // 큰 사진·PNG 스크린샷을 120KB 안팎(최대 1600px)으로 줄여 올린다. 작은 파일은 원본 그대로.
+    async function compressImageForGuild(file) {
+      const typeOk = GUILD_IMG_TYPES.includes(file.type);
+      if (typeOk && file.size <= GUILD_IMG_MAX_BYTES) return file;
+
+      const src = await decodeImageFile(file);
+      const sw = src.width, sh = src.height;
+      if (!sw || !sh) throw new Error("이미지를 읽을 수 없어요");
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      let best = null;
+      const maxDims = [GUILD_IMG_MAX_DIM, 1280, 1024, 800];
+      for (const maxDim of maxDims) {
+        const scale = Math.min(1, maxDim / Math.max(sw, sh));
+        const w = Math.max(1, Math.round(sw * scale));
+        const h = Math.max(1, Math.round(sh * scale));
+        canvas.width = w;
+        canvas.height = h;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(src, 0, 0, w, h);
+        for (const q of [0.86, 0.78, 0.7, 0.62, 0.54, 0.46]) {
+          let blob = await canvasToBlob(canvas, "image/webp", q);
+          if (!blob || blob.type !== "image/webp") {
+            blob = await canvasToBlob(canvas, "image/jpeg", q);
+          }
+          if (!blob) continue;
+          if (!best || blob.size < best.size) best = blob;
+          if (blob.size <= GUILD_IMG_MAX_BYTES) return blob;
+        }
+      }
+      if (best) return best;
+      throw new Error("이미지를 변환하지 못했어요");
+    }
+
+    function clearPendingImage() {
+      if (pendingImage && pendingImage.url) URL.revokeObjectURL(pendingImage.url);
+      pendingImage = null;
+      const input = document.getElementById("imgInput");
+      if (input) input.value = "";
+      const box = document.getElementById("imgPreview");
+      if (box) box.classList.remove("visible");
+    }
+
+    function setPendingImage(blob, displayName) {
+      clearPendingImage();
+      const url = URL.createObjectURL(blob);
+      const name = displayName || blob.name || "사진";
+      pendingImage = { file: blob, url, name };
+      document.getElementById("imgPreviewThumb").src = url;
+      document.getElementById("imgPreviewName").textContent = `${name} · ${Math.max(1, Math.round(blob.size / 1024))}KB`;
+      document.getElementById("imgPreview").classList.add("visible");
+    }
+
+    async function uploadGuildImage(blob) {
+      const ext = imgExtFor(blob.type);
+      const d = new Date();
+      const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+      const rand = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      const path = `${ymd}/${rand}.${ext}`;
+      const r = await fetch(`${SUPABASE_URL}/storage/v1/object/${GUILD_IMG_BUCKET}/${path}`, {
+        method: "POST",
+        headers: {
+          "apikey": SB_KEY,
+          "Authorization": `Bearer ${SB_KEY}`,
+          "Content-Type": blob.type || "image/jpeg",
+        },
+        body: blob,
+      });
+      if (!r.ok) {
+        let detail = "";
+        try { const j = await r.json(); detail = j.message || j.error || ""; } catch (_) {}
+        throw new Error(`사진 업로드 실패 (${r.status}${detail ? ": " + detail : ""})`);
+      }
+      return `${SUPABASE_URL}/storage/v1/object/public/${GUILD_IMG_BUCKET}/${path}`;
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").hidden = false;
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").hidden = true;
+      document.getElementById("lightboxImg").src = "";
     }
 
     const init = window.initialData || {};
@@ -1126,6 +1364,8 @@
         const agent = AGENT_MAP[m.sender] || { name: m.sender, role: "", color: "#94a3b8" };
         const isUser = m.sender === "user" || m.sender === "boss";
         const mentions = Array.isArray(m.mentions) ? m.mentions : [];
+        const bodyText = String(m.body ?? "");
+        const hasImg = typeof m.image_url === "string" && /^https?:\/\//i.test(m.image_url);
 
         return `
           <div class="chat-row ${isUser ? "is-user" : ""}">
@@ -1135,7 +1375,8 @@
                 <span class="chat-sender">${agent.role ? escapeHtml(agent.role) + " " : ""}${escapeHtml(agent.name)}</span>
                 <span class="chat-time">${formatTime(m.created_at)}</span>
               </div>
-              <p class="chat-body">${escapeHtml(m.body)}</p>
+              ${bodyText.trim() ? `<p class="chat-body">${escapeHtml(bodyText)}</p>` : ""}
+              ${hasImg ? `<img class="chat-image ${bodyText.trim() ? "" : "solo"}" src="${escapeHtml(m.image_url)}" alt="첨부 사진" loading="lazy" data-full="${escapeHtml(m.image_url)}" />` : ""}
               ${mentions.length > 0 ? `
                 <div class="chat-mentions">
                   ${mentions.map(x => `<span class="mention-tag">@${escapeHtml(x)}</span>`).join("")}
@@ -1411,24 +1652,37 @@
       const sendBtn = document.getElementById("chatSendBtn");
       const errEl = document.getElementById("errorBanner");
       const body = input.value.trim();
-      if (!body) return;
+      const img = pendingImage;
+      if (!body && !img) return;
+      if (pendingImageBusy) return;
 
       const mentions = selectedMention === "all" ? ["all"] : [selectedMention];
       sendBtn.disabled = true;
-      sendBtn.textContent = "전송중...";
+      sendBtn.textContent = img ? "사진 올리는중..." : "전송중...";
+      pendingImageBusy = true;
       try {
-        await sbPost("messages", { sender: "user", body, mentions });
+        let imageUrl = null;
+        if (img) {
+          const blob = await compressImageForGuild(img.file);
+          imageUrl = await uploadGuildImage(blob);
+        }
+        const payload = { sender: "user", body, mentions };
+        if (imageUrl) payload.image_url = imageUrl;
+        await sbPost("messages", payload);
         errEl.style.display = "none";
         input.value = "";
+        clearPendingImage();
         await refreshAll();
         // 코박사/코빈치에게 보냈으면 저장 직후 바로 직통 답장을 건다(입력은 막지 않는다)
         if (mentions.length === 1 && (mentions[0] === "gpt" || mentions[0] === "gemini")) {
           askDirect(mentions[0], body);
         }
       } catch (err) {
-        errEl.textContent = "전송 중 통신 에러가 났어!";
+        const msg = String((err && err.message) || err || "");
+        errEl.textContent = msg ? `전송 실패: ${msg}` : "전송 중 통신 에러가 났어!";
         errEl.style.display = "block";
       } finally {
+        pendingImageBusy = false;
         sendBtn.disabled = false;
         sendBtn.textContent = "▶ 전송";
       }
@@ -1606,6 +1860,34 @@
 
     document.getElementById("refreshBtn").addEventListener("click", refreshAll);
     document.getElementById("chatForm").addEventListener("submit", submitChat);
+    document.getElementById("imgAttachBtn").addEventListener("click", () => {
+      document.getElementById("imgInput").click();
+    });
+    document.getElementById("imgInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const errEl = document.getElementById("errorBanner");
+      try {
+        if (!file.type || !file.type.startsWith("image/")) throw new Error("이미지 파일만 올릴 수 있어요");
+        if (file.size > 40 * 1024 * 1024) throw new Error("사진이 너무 커요 (최대 40MB)");
+        const prepared = await compressImageForGuild(file);
+        setPendingImage(prepared, file.name || "사진");
+        errEl.style.display = "none";
+      } catch (err) {
+        clearPendingImage();
+        errEl.textContent = `사진 첨부 실패: ${(err && err.message) || err}`;
+        errEl.style.display = "block";
+      }
+    });
+    document.getElementById("imgPreviewCancel").addEventListener("click", clearPendingImage);
+    document.getElementById("chatList").addEventListener("click", (e) => {
+      const el = e.target && e.target.closest ? e.target.closest(".chat-image") : null;
+      if (el) openLightbox(el.getAttribute("data-full") || el.getAttribute("src"));
+    });
+    document.getElementById("lightbox").addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
     document.getElementById("directGptBtn").addEventListener("click", () => askDirect("gpt"));
     document.getElementById("directGeminiBtn").addEventListener("click", () => askDirect("gemini"));
     document.getElementById("taskForm").addEventListener("submit", submitTask);
