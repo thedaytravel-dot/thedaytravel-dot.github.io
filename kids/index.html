@@ -1817,13 +1817,23 @@
     if (!s) return [];
     var raw = s.match(/[^.!?。？！\n]+[.!?。？！]*/g) || [s];
     var out = [];
-    raw.forEach(function(p){ p = p.trim(); if (p) out.push(p); });
-    if (out.length > 6){
-      var head = out.slice(0, 5);
-      head.push(out.slice(5).join(" "));
+    raw.forEach(function(p){
+      p = p.trim();
+      if (!p) return;
+      if (!/[가-힣A-Za-z0-9À-ÿ]/.test(p)) return; // 이모지만 있는 조각은 읽지 않는다
+      out.push(p);
+    });
+    if (!out.length) return [];
+    // 첫 문장이 길면 첫 쉼표에서 한 번 나눠 첫 소리 시작을 더 앞당긴다. (예: "리안아," / "귀신은 …")
+    var first = out[0];
+    var m = first.match(/^(.{1,14}?,)\s*(.+)$/);
+    if (m && first.length > 18) out.splice(0, 1, m[1], m[2]);
+    if (out.length > 7){
+      var head = out.slice(0, 6);
+      head.push(out.slice(6).join(" "));
       out = head;
     }
-    return out.length ? out : [s];
+    return out;
   }
   // speak(text, lang?, pitch?, { hero, btn }) — 같은 버튼을 다시 누르면 즉시 멈춤
   // 문장별 TTS를 병렬로 미리 요청해 두고, 첫 문장이 오자마자 재생하며 나머지를 이어 붙인다.
