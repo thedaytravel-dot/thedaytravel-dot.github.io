@@ -3,34 +3,34 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>리안 · 제이의 히어로 친구 (아이언맨 · 번개맨)</title>
+<title>리안 · 제이의 히어로 친구 (토깽이 · 번개맨)</title>
 <meta name="robots" content="noindex,nofollow" />
-<meta name="description" content="리안은 아이언맨, 제이는 번개맨과 이야기하는 우리 가족 전용 히어로 AI 친구" />
-<meta name="theme-color" content="#15171E" id="themeColor" />
+<meta name="description" content="리안은 귀여운 흰 토끼 토깽이, 제이는 번개맨과 이야기하는 우리 가족 전용 히어로 AI 친구" />
+<meta name="theme-color" content="#FFF3F8" id="themeColor" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="히어로 친구" />
 <link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="icon-180.png?v=3" />
-<link rel="icon" type="image/png" href="icon-32.png?v=3" />
+<link rel="apple-touch-icon" href="icon-180.png?v=4" />
+<link rel="icon" type="image/png" href="icon-32.png?v=4" />
 <style>
   :root{
-    --brand:#D9231F;
-    --brand-deep:#A3120E;
-    --accent:#F7B500;
-    --tint:#FFF3EF;
-    --tint-2:#FFE7DF;
-    --ring:rgba(217,35,31,.16);
-    --ink:#1F2430;
-    --ink-soft:#5B6376;
-    --line:#E6E9F0;
+    --brand:#EC6A9A;
+    --brand-deep:#C04077;
+    --accent:#FFC94A;
+    --tint:#FFF7FA;
+    --tint-2:#FFE9F1;
+    --ring:rgba(236,106,154,.18);
+    --ink:#3F3340;
+    --ink-soft:#7A6676;
+    --line:#F2E4EC;
     --surface:#FFFFFF;
-    --page:#F6F8FC;
+    --page:#FFF8FC;
     --radius:26px;
-    --shadow-sm:0 2px 10px rgba(20,28,54,.06);
-    --shadow:0 10px 30px rgba(20,28,54,.10);
-    --shadow-lg:0 18px 44px rgba(20,28,54,.16);
+    --shadow-sm:0 2px 10px rgba(120,60,90,.07);
+    --shadow:0 10px 30px rgba(120,60,90,.10);
+    --shadow-lg:0 18px 44px rgba(120,60,90,.16);
     --font:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
   }
   body[data-hero="jay"]{
@@ -63,8 +63,8 @@
   .hero-bg{
     position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(70% 50% at 8% 0%, rgba(217,35,31,.10) 0%, rgba(217,35,31,0) 70%),
-      radial-gradient(70% 50% at 95% 100%, rgba(33,89,224,.12) 0%, rgba(33,89,224,0) 70%),
+      radial-gradient(70% 50% at 8% 0%, rgba(236,106,154,.12) 0%, rgba(236,106,154,0) 70%),
+      radial-gradient(70% 50% at 95% 100%, rgba(33,89,224,.10) 0%, rgba(33,89,224,0) 70%),
       linear-gradient(180deg,#FFFFFF 0%, var(--page) 100%);
   }
 
@@ -88,25 +88,25 @@
     display:flex;justify-content:center;align-items:center;gap:24px;
     margin:0 0 16px;padding:16px 18px;border-radius:24px;position:relative;overflow:hidden;
     background:
-      radial-gradient(55% 90% at 22% 45%, rgba(120,200,255,.30), rgba(120,200,255,0) 70%),
-      linear-gradient(105deg,#171A22 0 49.3%, #CFE7FF 49.7% 100%);
-    border:1px solid rgba(247,201,72,.45);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 10px 24px rgba(20,28,54,.18);
+      radial-gradient(55% 90% at 22% 45%, rgba(255,196,220,.65), rgba(255,196,220,0) 70%),
+      linear-gradient(105deg,#FFF1F7 0 49.3%, #CFE7FF 49.7% 100%);
+    border:1px solid rgba(255,184,208,.85);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 10px 24px rgba(160,80,120,.16);
   }
   .gate-heroes::after{
     content:"";position:absolute;left:50%;top:8%;bottom:8%;width:2px;transform:translateX(-50%) skewX(-12deg);
-    background:linear-gradient(180deg,rgba(247,201,72,.1),#F7C948 35%,#FFC61A 65%,rgba(255,198,26,.1));
-    box-shadow:0 0 12px rgba(247,201,72,.6);
+    background:linear-gradient(180deg,rgba(255,209,102,.1),#FFC94A 35%,#FFC61A 65%,rgba(255,198,26,.1));
+    box-shadow:0 0 12px rgba(255,201,74,.6);
   }
   .gate-heroes img{
     width:104px;height:104px;border-radius:50%;display:block;object-fit:cover;position:relative;z-index:1;
   }
-  .gate-heroes .h-rian{box-shadow:0 0 0 3px #F7C948, 0 0 22px rgba(120,200,255,.65), 0 6px 14px rgba(0,0,0,.5);}
+  .gate-heroes .h-rian{box-shadow:0 0 0 3px #FFD166, 0 0 0 5px #fff, 0 0 22px rgba(236,106,154,.45), 0 6px 14px rgba(160,80,120,.25);}
   .gate-heroes .h-jay{box-shadow:0 0 0 3px #FFC61A, 0 0 0 5px #fff, 0 6px 14px rgba(33,89,224,.28);}
   .gate-card h1{
     font-size:25px;line-height:1.35;margin:0 0 6px;letter-spacing:-.6px;font-weight:900;color:var(--ink);
   }
-  .gate-card h1 em{font-style:normal;color:#D9231F;}
+  .gate-card h1 em{font-style:normal;color:#E0538A;}
   .gate-card h1 b{color:#2159E0;}
   .gate-card .sub{margin:0 0 18px;color:var(--ink-soft);font-size:17px;font-weight:700;}
   #gateInput{
@@ -119,12 +119,12 @@
   #gateInput:focus{border-color:#2159E0;background:#fff;box-shadow:0 0 0 4px rgba(33,89,224,.12);}
   .btn-primary{
     width:100%;height:62px;margin-top:12px;border-radius:18px;
-    background:linear-gradient(100deg,#C21C18 0%,#A3120E 38%,#1B49C4 62%,#163C9E 100%);
+    background:linear-gradient(100deg,#F27BA6 0%,#E0538A 38%,#1B49C4 62%,#163C9E 100%);
     color:#fff;font-size:21px;font-weight:900;letter-spacing:-.3px;
-    box-shadow:0 10px 22px rgba(33,89,224,.30), inset 0 1px 0 rgba(255,255,255,.25);
+    box-shadow:0 10px 22px rgba(180,80,140,.26), inset 0 1px 0 rgba(255,255,255,.25);
     transition:transform .12s ease, box-shadow .12s ease;
   }
-  .btn-primary:active{transform:translateY(2px);box-shadow:0 6px 14px rgba(33,89,224,.26);}
+  .btn-primary:active{transform:translateY(2px);box-shadow:0 6px 14px rgba(180,80,140,.22);}
   .err{min-height:22px;margin:10px 0 0;color:#D9231F;font-size:16px;font-weight:800;}
   .keep{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;color:var(--ink-soft);font-size:16px;font-weight:700;}
   .keep input{width:22px;height:22px;accent-color:#2159E0;}
@@ -172,27 +172,24 @@
     font-size:17px;font-weight:900;color:#fff;letter-spacing:-.2px;
   }
 
-  /* 리안 카드: 리얼 메탈 아머 */
+  /* 리안 카드: 귀여운 흰 토끼 '토깽이' */
   .kid-card.rian{
-    background:linear-gradient(180deg,#2B2F3A 0%,#1A1D26 55%,#111319 100%);
-    border:1.5px solid rgba(247,201,72,.6);
-    box-shadow:0 16px 34px rgba(8,10,18,.5), inset 0 1px 0 rgba(255,255,255,.14);
+    border-radius:34px;background:linear-gradient(180deg,#FFFFFF 0%,#FFF0F6 100%);
+    border:2px solid #FFB8D0;box-shadow:0 16px 30px rgba(236,106,154,.22);
   }
   .kid-card.rian .art{
     background:
-      radial-gradient(58% 70% at 50% 46%, rgba(120,200,255,.34), rgba(120,200,255,0) 70%),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 5px),
-      linear-gradient(160deg,#343947 0%,#1D2029 55%,#12141A 100%);
+      radial-gradient(58% 70% at 50% 46%, rgba(255,214,228,.85), rgba(255,214,228,0) 70%),
+      linear-gradient(160deg,#FFF6FA 0%,#FFE3EF 55%,#FFD5E5 100%);
   }
-  .kid-card.rian .art img{box-shadow:0 0 0 3px #F7C948, 0 0 26px rgba(120,200,255,.55), 0 8px 18px rgba(0,0,0,.5);}
-  .kid-card.rian .art::after{background:rgba(0,0,0,.55);}
-  .kid-card.rian .nm strong{color:#FFF4DC;text-shadow:0 1px 0 #000;}
-  .kid-card.rian .nm span{color:#C9B98F;}
-  .kid-card.rian .badge{background:rgba(247,201,72,.16);color:#FFD56B;border:1px solid rgba(247,201,72,.4);}
+  .kid-card.rian .art img{box-shadow:0 0 0 4px #FFD166, 0 0 0 7px #fff, 0 8px 18px rgba(236,106,154,.28);}
+  .kid-card.rian .art::after{background:rgba(236,106,154,.20);}
+  .kid-card.rian .nm strong{color:#5A3348;}
+  .kid-card.rian .nm span{color:#B08097;}
+  .kid-card.rian .badge{background:#FFE4EE;color:#B03A6A;border:2px solid #FFB8D0;}
   .kid-card.rian .go{
-    background:linear-gradient(180deg,#EA463D 0%,#B11711 50%,#8C0F0B 100%);
-    border:1px solid rgba(255,215,120,.55);
-    box-shadow:0 8px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28);
+    border-radius:18px;background:linear-gradient(180deg,#FF9CBE,#E86A9B);
+    border:2px solid #FFD166;box-shadow:0 5px 0 #C04077,0 8px 18px rgba(236,106,154,.28);
   }
 
   /* 제이 카드: 귀여운 번개맨 */
@@ -316,6 +313,19 @@
   .msg .replay:active{transform:scale(.95);}
   .msg .replay.speaking{background:var(--brand);border-color:var(--brand);}
   .msg .replay.speaking svg{stroke:#fff;}
+  /* 📷 아이가 "보여줘" 할 때 말풍선에 함께 뜨는 사진 (Wikimedia Commons 자유 이용 사진) */
+  .msg .bubble .msg-photo{margin:11px 0 2px;padding:0;display:block;}
+  .msg-photo img{
+    display:block;width:100%;max-width:420px;max-height:300px;object-fit:cover;
+    border-radius:16px;border:2px solid rgba(236,106,154,.35);background:#F4F7FD;
+    box-shadow:0 6px 16px rgba(20,28,54,.12);
+  }
+  .msg-photo figcaption{
+    margin-top:6px;font-size:12px;font-weight:700;line-height:1.4;color:var(--ink-soft);
+    white-space:normal;
+  }
+  .msg-photo figcaption a{color:inherit;text-decoration:underline;}
+  body[data-hero="jay"] .msg-photo img{border-color:#A8D4FF;}
   .typing{display:flex;gap:5px;padding:19px 18px;}
   .typing i{width:9px;height:9px;border-radius:50%;background:var(--brand);opacity:.35;animation:blink 1.1s infinite;}
   .typing i:nth-child(2){animation-delay:.16s;}
@@ -458,19 +468,18 @@
   #askPw .ok{background:linear-gradient(180deg,var(--brand),var(--brand-deep));color:#fff;}
 
   /* ============================================================
-     리안 = 리얼 메탈 아이언맨 HUD 테마
+     리안 = 귀여운 흰 토끼 '토깽이' 파스텔 핑크 & 크림 테마
      ============================================================ */
   body[data-hero="rian"]{
-    --brand:#D9231F; --brand-deep:#8C0F0B; --accent:#F7C948;
-    --tint:#14161C; --tint-2:#1D212B; --ring:rgba(247,201,72,.24);
+    --brand:#EC6A9A; --brand-deep:#C04077; --accent:#FFC94A;
+    --tint:#FFF7FA; --tint-2:#FFE9F1; --ring:rgba(236,106,154,.20);
   }
   body[data-hero="rian"] #chat{
     background:
-      radial-gradient(56% 30% at 50% 4%, rgba(130,210,255,.22), rgba(130,210,255,0) 70%),
-      radial-gradient(40% 24% at 50% 24%, rgba(130,210,255,.10), rgba(130,210,255,0) 72%),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 2px, transparent 2px 5px),
-      linear-gradient(180deg,#1E212B 0%,#14161C 55%,#0E1015 100%);
-    color:#F6EEDC;
+      radial-gradient(52% 34% at 88% 2%, rgba(255,205,224,.85), rgba(255,205,224,0) 70%),
+      radial-gradient(60% 40% at 4% 100%, rgba(255,236,208,.80), rgba(255,236,208,0) 70%),
+      linear-gradient(180deg,#FFF9FB 0%,#FFEFF5 55%,#FFE3EE 100%);
+    color:#4A3040;
   }
   /* 대화 영역 중앙 히어로 엠블럼 (선택된 히어로에 따라 이미지가 바뀐다) */
   .chat-emblem{
@@ -483,9 +492,9 @@
     mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 54%, rgba(0,0,0,.5) 72%, transparent 90%);
   }
   body[data-hero="rian"] .chat-emblem{
-    background-image:url("hero-rian.jpg?v=3");
-    opacity:.35;
-    filter:saturate(1.1) brightness(1.08);
+    background-image:url("hero-rian.jpg?v=4");
+    opacity:.42;
+    filter:saturate(1.05) brightness(1.02);
   }
   body[data-hero="jay"] .chat-emblem{
     background-image:url("hero-jay.jpg");
@@ -495,100 +504,88 @@
   body[data-hero="rian"] #chat::before{
     content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(circle closest-side at 50% calc(50% - 34px), transparent 70%, rgba(140,215,255,.16) 70.6%, rgba(140,215,255,.16) 71.3%, transparent 72%),
-      radial-gradient(circle closest-side at 50% calc(50% - 34px), transparent 53%, rgba(140,215,255,.16) 53.5%, rgba(140,215,255,.16) 54.2%, transparent 55%),
-      radial-gradient(circle closest-side at 50% calc(50% - 34px), rgba(140,215,255,.14) 0, transparent 100%),
-      radial-gradient(closest-side at 50% 6%, rgba(140,215,255,.20), transparent),
-      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 46px);
+      radial-gradient(circle closest-side at 50% calc(50% - 34px), transparent 70%, rgba(236,106,154,.14) 70.6%, rgba(236,106,154,.14) 71.3%, transparent 72%),
+      radial-gradient(circle closest-side at 50% calc(50% - 34px), transparent 53%, rgba(236,106,154,.12) 53.5%, rgba(236,106,154,.12) 54.2%, transparent 55%),
+      radial-gradient(circle closest-side at 50% calc(50% - 34px), rgba(255,201,225,.22) 0, transparent 100%),
+      radial-gradient(closest-side at 50% 6%, rgba(255,214,228,.35), transparent);
   }
   body[data-hero="rian"] .topbar{
-    background:linear-gradient(180deg,#2E323D 0%,#191C24 100%);
-    border-bottom:1px solid rgba(247,201,72,.45);
-    box-shadow:0 4px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
+    background:rgba(255,255,255,.94);
+    border-bottom:2px solid #FFC2D8;
+    box-shadow:0 4px 14px rgba(236,106,154,.14);
   }
   body[data-hero="rian"] .who{
-    background:linear-gradient(180deg,#3C414E 0%,#23262F 100%);
-    border:1px solid rgba(247,201,72,.45);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 8px rgba(0,0,0,.4);
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFF0F6 100%);
+    border:2px solid #FFD0E0;border-radius:20px;
   }
   body[data-hero="rian"] .who .ava{
-    box-shadow:0 0 0 3px #F7C948, 0 0 16px rgba(120,205,255,.65);
+    box-shadow:0 0 0 3px #FFD166, 0 0 0 5px #F27BA6, 0 0 14px rgba(236,106,154,.35);
   }
-  body[data-hero="rian"] .who .nm{color:#FFF4DC;}
-  body[data-hero="rian"] .who .hr{color:#FFD56B;}
-  body[data-hero="rian"] .who .hr::before{
-    content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
-    background:#9FDFFF;box-shadow:0 0 8px #7FD4FF;margin-right:5px;vertical-align:middle;
-  }
-  body[data-hero="rian"] .who .sw{color:#B7A77E;}
+  body[data-hero="rian"] .who .nm{color:#5A3348;}
+  body[data-hero="rian"] .who .hr{color:#D14D80;}
+  body[data-hero="rian"] .who .hr::before{content:"🐰";margin-right:3px;}
+  body[data-hero="rian"] .who .sw{color:#C0809B;}
   body[data-hero="rian"] .icon-btn{
-    background:linear-gradient(180deg,#3C414E 0%,#23262F 100%);
-    border:1px solid rgba(247,201,72,.4);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 3px 8px rgba(0,0,0,.45);
+    border-radius:16px;border:2px solid #FFD0E0;background:#fff;
+    box-shadow:0 3px 0 #FFD7E5;
   }
-  body[data-hero="rian"] .icon-btn svg{stroke:#F0D48A;}
-  body[data-hero="rian"] .icon-btn.lang{color:#FFD56B;}
+  body[data-hero="rian"] .icon-btn svg{stroke:#D14D80;}
+  body[data-hero="rian"] .icon-btn.lang{color:#C04077;}
   body[data-hero="rian"] .call-btn{
-    background:linear-gradient(180deg,#223E66 0%,#152B47 100%);
-    border:1px solid rgba(138,180,248,.55);
-    color:#BFD8FF;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 12px rgba(90,160,255,.18), 0 3px 8px rgba(0,0,0,.45);
+    border-radius:16px;border:2px solid #FFB8D0;background:#FFF0F6;color:#B03A6A;
+    box-shadow:0 3px 0 #FFD7E5;
   }
   body[data-hero="rian"] .msg .av{
-    box-shadow:0 0 0 3px #F7C948, 0 0 16px rgba(120,205,255,.55), 0 4px 10px rgba(0,0,0,.4);
+    box-shadow:0 0 0 3px #FFD166, 0 0 0 5px #fff, 0 0 12px rgba(236,106,154,.30);
   }
   body[data-hero="rian"] .msg.bot .bubble{
-    background:#FFFFFF;color:#1F2430;
-    border:1px solid #E7BF5C;
-    box-shadow:0 6px 18px rgba(0,0,0,.4), inset 0 1px 0 #fff;
+    background:#FFFFFF;border:2px solid #FFD0E0;
+    border-radius:24px;border-bottom-left-radius:10px;
+    box-shadow:0 5px 0 rgba(236,106,154,.10), 0 8px 18px rgba(236,106,154,.14);
   }
   body[data-hero="rian"] .msg.me .bubble{
-    background:linear-gradient(160deg,#E23A31 0%,#AF1610 48%,#7C0D09 100%);
-    color:#FFF8EC;border:1px solid rgba(255,215,120,.6);
-    box-shadow:0 8px 20px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.28);
+    background:linear-gradient(165deg,#FF9CBE,#E86A9B);
+    border:2px solid #FFD166;
+    border-radius:24px;border-bottom-right-radius:10px;
+    box-shadow:0 5px 0 rgba(192,64,119,.22), 0 8px 18px rgba(236,106,154,.24);
   }
   body[data-hero="rian"] .msg .replay{
-    background:linear-gradient(180deg,#3C414E 0%,#23262F 100%);
-    border:1px solid rgba(247,201,72,.4);
-    box-shadow:0 3px 8px rgba(0,0,0,.4);
+    border-radius:16px;border:2px solid #FFD0E0;background:#fff;box-shadow:0 3px 0 #FFD7E5;
   }
-  body[data-hero="rian"] .msg .replay svg{stroke:#F0D48A;}
-  body[data-hero="rian"] .msg .replay.speaking{background:#F7C948;border-color:#FFE08A;}
-  body[data-hero="rian"] .msg .replay.speaking svg{stroke:#2A1B00;}
-  body[data-hero="rian"] .msg .time{color:#B7A77E;}
+  body[data-hero="rian"] .msg .replay svg{stroke:#D14D80;}
+  body[data-hero="rian"] .msg .replay.speaking{background:#F27BA6;border-color:#FFB3CC;}
+  body[data-hero="rian"] .msg .replay.speaking svg{stroke:#fff;}
+  body[data-hero="rian"] .msg .time{color:#B57A94;}
   body[data-hero="rian"] .day-sep{
-    background:rgba(38,42,52,.92);color:#F2DFA8;border:1px solid rgba(247,201,72,.35);
+    background:#FFF1F6;border:2px solid #FFC2D8;color:#B03A6A;border-radius:16px;
   }
-  body[data-hero="rian"] .sys-note{color:#B7A77E;}
-  body[data-hero="rian"] .typing i{background:#F7C948;}
+  body[data-hero="rian"] .sys-note{color:#B08097;}
+  body[data-hero="rian"] .typing i{background:#F27BA6;}
   body[data-hero="rian"] .quick{
-    background:linear-gradient(180deg,#3C414E 0%,#23262F 100%);
-    color:#FFE08A;border:1px solid rgba(247,201,72,.45);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 4px 10px rgba(0,0,0,.4);
+    background:#FFFFFF;border:2px solid #FFD0E0;border-radius:999px;
+    color:#D14D80;box-shadow:0 4px 0 #FFE1EC, 0 6px 12px rgba(236,106,154,.10);
   }
   body[data-hero="rian"] .composer{
-    background:linear-gradient(180deg,#262A34 0%,#15171D 100%);
-    border-top:1px solid rgba(247,201,72,.45);
-    box-shadow:0 -4px 16px rgba(0,0,0,.4);
-  }
-  body[data-hero="rian"] #textInput{
-    background:#F8F5EC;color:#1F2430;border:2px solid #8A6A2A;
-  }
-  body[data-hero="rian"] #textInput::placeholder{color:#8C8574;}
-  body[data-hero="rian"] #textInput:focus{
-    background:#fff;border-color:#F7C948;box-shadow:0 0 0 4px rgba(247,201,72,.28);
+    background:rgba(255,255,255,.95);border-top:2px solid #FFD0E0;
+    box-shadow:0 -4px 14px rgba(236,106,154,.10);
   }
   body[data-hero="rian"] .mic{
-    background:linear-gradient(180deg,#F5CB5C 0%,#A67C1E 100%);
-    box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.4);
+    border-radius:20px;background:linear-gradient(180deg,#FF9BBE,#EC6A9A);
+    box-shadow:0 5px 0 #C04077, 0 8px 16px rgba(236,106,154,.32);
   }
-  body[data-hero="rian"] .mic svg{stroke:#3A2408;}
+  body[data-hero="rian"] .mic svg{stroke:#fff;}
+  body[data-hero="rian"] #textInput{
+    border:2px solid #FFC2D8;border-radius:20px;background:#FFF7FA;color:#4A3040;
+  }
+  body[data-hero="rian"] #textInput::placeholder{color:#C793AA;}
+  body[data-hero="rian"] #textInput:focus{
+    border-color:#EC6A9A;background:#fff;box-shadow:0 0 0 4px rgba(236,106,154,.16);
+  }
   body[data-hero="rian"] .send{
-    background:linear-gradient(180deg,#EA463D 0%,#A3120E 55%,#7C0D09 100%);
-    border:1px solid rgba(255,215,120,.55);
-    box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.28);
+    border-radius:20px;background:linear-gradient(180deg,#FF8FB6,#E0538A);
+    border:2px solid #FFD166;box-shadow:0 5px 0 #B03A6A, 0 8px 16px rgba(236,106,154,.24);
   }
-  body[data-hero="rian"] .hint-lang{background:rgba(38,28,10,.95);color:#FFE08A;}
+  body[data-hero="rian"] .hint-lang{background:rgba(120,40,75,.95);color:#FFE3EE;}
 
   /* ============================================================
      제이 = 귀여운 번개맨 스카이블루 & 옐로우 테마
@@ -763,17 +760,17 @@
   /* 📖 번갈아 이야기 */
   .turn-banner{
     display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:22px;
-    border:2px solid #FFC94A;background:linear-gradient(120deg,#2B2F3A,#1A1D26);color:#FFF4DC;
-    box-shadow:0 10px 24px rgba(10,12,20,.25);
+    border:2px solid #FFB8D0;background:linear-gradient(120deg,#FFFFFF,#FFE9F2);color:#5A3348;
+    box-shadow:0 10px 24px rgba(236,106,154,.16);
   }
   .turn-banner.jay{border-color:#7CC0FF;background:linear-gradient(120deg,#FFFFFF,#DCEBFF);color:#10306F;box-shadow:0 10px 24px rgba(33,89,224,.16);}
-  .turn-banner .tb-ava{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:0 0 auto;box-shadow:0 0 0 3px #F7C948;}
+  .turn-banner .tb-ava{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:0 0 auto;box-shadow:0 0 0 3px #FFD166, 0 0 0 5px #F27BA6;}
   .turn-banner.jay .tb-ava{box-shadow:0 0 0 3px #FFD23F, 0 0 0 5px #3B82F6;}
   .turn-banner .tb-ava img{width:100%;height:100%;display:block;}
   .turn-banner .tb-tx{display:flex;flex-direction:column;gap:2px;min-width:0;}
   .turn-banner .tb-tx strong{font-size:22px;font-weight:900;letter-spacing:-.5px;}
   .turn-banner .tb-tx span{font-size:14px;font-weight:800;opacity:.82;}
-  .turn-banner .tb-step{margin-left:auto;flex:0 0 auto;font-size:15px;font-weight:900;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.16);}
+  .turn-banner .tb-step{margin-left:auto;flex:0 0 auto;font-size:15px;font-weight:900;padding:6px 11px;border-radius:999px;background:rgba(236,106,154,.14);}
   .turn-banner.jay .tb-step{background:rgba(33,89,224,.12);}
   .story-log{display:flex;flex-direction:column;gap:8px;}
   .story-past{
@@ -784,16 +781,16 @@
   .story-past .pick{display:block;margin-top:4px;color:#5B2BC4;font-weight:900;}
   .story-current{
     padding:20px 18px;border-radius:26px;background:#fff;
-    border:2px solid #FFC94A;box-shadow:var(--shadow);
+    border:2px solid #FFB8D0;box-shadow:var(--shadow);
     font-size:21px;font-weight:800;line-height:1.55;letter-spacing:-.2px;
   }
   .story-current.jay{border-color:#7CC0FF;}
-  .story-current .spk{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:15px;font-weight:900;color:#8A5A00;}
+  .story-current .spk{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:15px;font-weight:900;color:#C04077;}
   .story-current.jay .spk{color:#1B55D0;}
   .story-current .spk .say-btn{
     margin-left:auto;display:inline-flex;align-items:center;gap:5px;
-    height:42px;padding:0 12px;border-radius:14px;background:#FFF6D6;border:1.5px solid #FFC94A;
-    font-size:15px;font-weight:900;color:#8A5A00;
+    height:42px;padding:0 12px;border-radius:14px;background:#FFF0F6;border:1.5px solid #FFB8D0;
+    font-size:15px;font-weight:900;color:#C04077;
   }
   .story-current.jay .spk .say-btn{background:#EEF5FF;border-color:#7CC0FF;color:#1B55D0;}
   .story-loading{display:flex;align-items:center;gap:10px;justify-content:center;padding:22px 0;color:var(--ink-soft);font-weight:900;font-size:17px;}
@@ -900,7 +897,7 @@
     flex:1 1 0;height:56px;border-radius:18px;border:2px solid var(--line);background:#fff;
     font-size:18px;font-weight:900;color:var(--ink-soft);box-shadow:0 4px 0 var(--line);
   }
-  .kid-switch button.on[data-kid="rian"]{background:linear-gradient(120deg,#2B2F3A,#1A1D26);color:#FFE08A;border-color:#F7C948;box-shadow:0 4px 0 #B8891F;}
+  .kid-switch button.on[data-kid="rian"]{background:linear-gradient(120deg,#FFFFFF,#FFE3EF);color:#B03A6A;border-color:#FFB8D0;box-shadow:0 4px 0 #FFB8D0;}
   .kid-switch button.on[data-kid="jay"]{background:linear-gradient(120deg,#FFFFFF,#DCEBFF);color:#10306F;border-color:#7CC0FF;box-shadow:0 4px 0 #7CC0FF;}
   .badge-progress{display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:900;color:var(--ink-soft);}
   .badge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
@@ -1066,7 +1063,7 @@
     .messages{padding:20px 16px 10px;gap:14px;}
     .gate-heroes{padding:18px 26px;gap:30px;}
     .gate-heroes img{width:112px;height:112px;}
-    .gate-heroes .h-rian{box-shadow:0 0 0 4px #F7C948, 0 0 26px rgba(120,200,255,.7), 0 8px 18px rgba(0,0,0,.5);}
+    .gate-heroes .h-rian{box-shadow:0 0 0 4px #FFD166, 0 0 0 6px #fff, 0 0 26px rgba(236,106,154,.5), 0 8px 18px rgba(160,80,120,.28);}
     .gate-heroes .h-jay{box-shadow:0 0 0 4px #FFC61A, 0 0 0 6px #fff, 0 8px 18px rgba(33,89,224,.3);}
   }
 
@@ -1142,7 +1139,7 @@
 <div id="gate" class="screen on">
   <div class="gate-card">
     <div class="gate-heroes">
-      <img class="h-rian" src="hero-rian.jpg?v=3" alt="아이언맨" />
+      <img class="h-rian" src="hero-rian.jpg?v=4" alt="토깽이" />
       <img class="h-jay" src="hero-jay.jpg" alt="번개맨" />
     </div>
     <h1><em>리안</em> · <b>제이</b>의 히어로 친구</h1>
@@ -1165,10 +1162,10 @@
   </div>
   <div class="kid-row">
     <button class="kid-card rian" data-child="rian">
-      <span class="art"><img src="hero-rian.jpg?v=3" alt="아이언맨" /></span>
+      <span class="art"><img src="hero-rian.jpg?v=4" alt="토깽이" /></span>
       <span class="body">
         <span class="nm"><strong>리안</strong><span>8살</span></span>
-        <span class="badge"><i>🤖</i> 아이언맨</span>
+        <span class="badge"><i>🐰</i> 토깽이</span>
         <span class="go">시작하기</span>
       </span>
     </button>
@@ -1198,10 +1195,10 @@
   <div class="chat-emblem" aria-hidden="true"></div>
   <header class="topbar">
     <button id="whoBtn" class="who" aria-label="히어로 바꾸기">
-      <span class="ava"><img id="whoAva" src="hero-rian.jpg?v=3" alt="" /></span>
+      <span class="ava"><img id="whoAva" src="hero-rian-avatar.jpg?v=4" alt="" /></span>
       <span class="txt">
         <span class="nm" id="whoName">리안</span>
-        <span class="hr" id="whoHero">아이언맨</span>
+        <span class="hr" id="whoHero">토깽이</span>
       </span>
       <span class="sw">바꾸기</span>
     </button>
@@ -1228,7 +1225,7 @@
   <footer class="composer">
     <div class="inner">
       <button id="micBtn" class="mic" title="말하기" aria-label="말하기"><svg><use href="#i-mic"/></svg></button>
-      <textarea id="textInput" rows="1" placeholder="리안아, 아이언맨에게 물어봐!" enterkeyhint="send"></textarea>
+      <textarea id="textInput" rows="1" placeholder="리안아, 토깽이에게 물어봐!" enterkeyhint="send"></textarea>
       <button id="sendBtn" class="send" aria-label="보내기"><span class="lbl">보내기</span><svg><use href="#i-send"/></svg></button>
     </div>
   </footer>
@@ -1244,7 +1241,7 @@
     <button class="close" id="dadClose" aria-label="닫기"><svg><use href="#i-close"/></svg></button>
   </div>
   <div class="dad-tabs">
-    <button class="dad-tab on" data-tab="rian">🤖 리안 · 아이언맨</button>
+    <button class="dad-tab on" data-tab="rian">🐰 리안 · 토깽이</button>
     <button class="dad-tab" data-tab="jay">⚡ 제이 · 번개맨</button>
   </div>
   <div class="dad-body" id="dadBody"></div>
@@ -1315,7 +1312,7 @@
   </div>
   <div class="pl-body">
     <div class="kid-switch">
-      <button type="button" data-kid="rian" class="on">🤖 리안</button>
+      <button type="button" data-kid="rian" class="on">🐰 리안</button>
       <button type="button" data-kid="jay">⚡ 제이</button>
     </div>
     <div class="badge-progress" id="badgeProgress">🏅 배지 0 / 8</div>
@@ -1337,7 +1334,7 @@
       <input id="dictSearch" type="search" placeholder="한국어·이탈리아어·영어 단어 찾기" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="단어 찾기" />
       <button id="dictAsk" type="button">🙋 물어보기</button>
     </div>
-    <p class="dict-tip">🔊 버튼을 누르면 아이언맨·번개맨 목소리로 읽어 줘! 모르는 단어는 🙋 물어보기!</p>
+    <p class="dict-tip">🔊 버튼을 누르면 토깽이·번개맨 목소리로 읽어 줘! 모르는 단어는 🙋 물어보기!</p>
     <div class="dict-cats" id="dictCats"></div>
     <div class="dict-grid" id="dictGrid"></div>
     <div class="dict-empty hidden" id="dictEmpty">찾는 단어가 없어요. 🙋 물어보기로 히어로에게 물어봐!</div>
@@ -1377,14 +1374,14 @@
   var KIDS = {
     rian: {
       name: "리안", call: "리안아", age: "8살",
-      hero: "아이언맨", heroIcon: "🤖",
-      avatar: "hero-rian-avatar.jpg?v=3",
-      themeColor: "#1A1D25",
-      greet: "안녕 리안아! 나는 아이언맨이야! 오늘 어떤 궁금한 걸 풀어볼까?",
-      placeholder: "리안아, 아이언맨에게 물어봐!",
-      errNet: "아이언맨 슈트가 잠깐 점검 중이야 🔧 다시 한 번 물어봐 줄래?",
+      hero: "토깽이", heroIcon: "🐰",
+      avatar: "hero-rian-avatar.jpg?v=4",
+      themeColor: "#FFF3F8",
+      greet: "안녕 리안아! 나는 귀여운 흰 토끼 토깽이야! 🐰 오늘 어떤 궁금한 걸 풀어볼까?",
+      placeholder: "리안아, 토깽이에게 물어봐!",
+      errNet: "토깽이의 당근 배터리가 잠깐 충전 중이야 🥕 다시 한 번 물어봐 줄래?",
       errOff: "인터넷이 잠깐 끊긴 것 같아 📶 와이파이를 확인하고 다시 말해 줄래?",
-      pitch: 1.0
+      pitch: 1.05
     },
     jay: {
       name: "제이", call: "제이야", age: "7살",
@@ -1419,7 +1416,7 @@
   function setTheme(child){
     document.body.setAttribute("data-hero", child);
     var meta = $("themeColor");
-    if (meta) meta.setAttribute("content", child === "jay" ? "#EAF4FF" : "#15171E");
+    if (meta) meta.setAttribute("content", child === "jay" ? "#EAF4FF" : "#FFF3F8");
   }
 
   /* ===== 저장소 ===== */
@@ -1515,6 +1512,10 @@
     var b = document.createElement("div");
     b.className = "bubble";
     b.textContent = text;
+    if (opts.image && opts.image.url){
+      var photo = buildPhoto(opts.image);
+      if (photo) b.appendChild(photo);
+    }
     wrap.appendChild(b);
     if (role === "assistant" && opts.replay !== false){
       var rp = document.createElement("button");
@@ -1538,6 +1539,43 @@
     messagesEl.appendChild(wrap);
     scrollBottom();
     return wrap;
+  }
+  // 📷 Wikimedia Commons 등 자유 이용 사진만 말풍선에 표시한다.
+  function safePhotoUrl(u){
+    u = String(u || "");
+    return /^https:\/\/([a-z0-9.-]+\.)?(wikimedia\.org|wikipedia\.org)\//i.test(u) ? u : "";
+  }
+  function buildPhoto(img){
+    var url = safePhotoUrl(img && img.url);
+    if (!url) return null;
+    var fig = document.createElement("figure");
+    fig.className = "msg-photo";
+    var el = document.createElement("img");
+    el.src = url;
+    el.alt = img.title || "사진";
+    el.loading = "lazy";
+    el.referrerPolicy = "no-referrer";
+    el.onerror = function(){ try { fig.remove(); } catch(e){} };
+    el.addEventListener("load", scrollBottom);
+    fig.appendChild(el);
+    var cap = document.createElement("figcaption");
+    var parts = [];
+    if (img.title) parts.push("📷 " + img.title);
+    if (img.license) parts.push(img.license);
+    if (img.credit) parts.push(img.credit);
+    cap.appendChild(document.createTextNode(parts.join(" · ")));
+    var srcUrl = String(img.source_url || "");
+    if (safePhotoUrl(srcUrl)){
+      cap.appendChild(document.createTextNode(" · "));
+      var a = document.createElement("a");
+      a.href = srcUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = img.source || "Wikimedia Commons";
+      cap.appendChild(a);
+    }
+    fig.appendChild(cap);
+    return fig;
   }
   function addDaySep(text){
     var d = document.createElement("div");
@@ -1643,7 +1681,7 @@
         return;
       }
       var reply = data.reply;
-      var rwrap = addBubble("assistant", reply);
+      var rwrap = addBubble("assistant", reply, { image: data.image || null });
       saveMsg(child, "assistant", reply);
       state.history.push({ role: "user", content: text });
       state.history.push({ role: "assistant", content: reply });
@@ -1773,7 +1811,22 @@
       return d.audio;
     });
   }
+  // 긴 답변을 문장 단위로 나눠 첫 문장부터 빨리 들려주기 위한 분할.
+  function splitSentences(text){
+    var s = String(text || "").replace(/\s+/g, " ").trim();
+    if (!s) return [];
+    var raw = s.match(/[^.!?。？！\n]+[.!?。？！]*/g) || [s];
+    var out = [];
+    raw.forEach(function(p){ p = p.trim(); if (p) out.push(p); });
+    if (out.length > 6){
+      var head = out.slice(0, 5);
+      head.push(out.slice(5).join(" "));
+      out = head;
+    }
+    return out.length ? out : [s];
+  }
   // speak(text, lang?, pitch?, { hero, btn }) — 같은 버튼을 다시 누르면 즉시 멈춤
+  // 문장별 TTS를 병렬로 미리 요청해 두고, 첫 문장이 오자마자 재생하며 나머지를 이어 붙인다.
   function speak(text, lang, pitch, opts){
     if (!text) return;
     opts = opts || {};
@@ -1795,28 +1848,43 @@
       if (ttsActiveBtn === btn) ttsActiveBtn = null;
       paintTtsStop(false);
     };
-    fetchTts(text, hero, lang).then(function(src){
-      if (seq !== ttsSeq) return;
-      ttsAudio.onended = finish;
-      ttsAudio.onerror = function(){
-        if (seq !== ttsSeq) return;
-        finish();
-        speakLocal(text, lang, pitch);
-      };
-      ttsAudio.src = src;
-      var p = ttsAudio.play();
-      if (p && p.catch){
-        p.catch(function(){
-          if (seq !== ttsSeq) return;
-          finish();
-          speakLocal(text, lang, pitch);
-        });
-      }
-    }).catch(function(){
-      if (seq !== ttsSeq) return;
-      finish();
-      speakLocal(text, lang, pitch);
+    var chunks = splitSentences(text);
+    var reqs = chunks.map(function(c){
+      return fetchTts(c, hero, lang).then(
+        function(src){ return { ok: true, src: src }; },
+        function(){ return { ok: false }; }
+      );
     });
+    var idx = 0;
+    var playNext = function(){
+      if (seq !== ttsSeq) return;
+      if (idx >= chunks.length){ finish(); return; }
+      var i = idx++;
+      reqs[i].then(function(r){
+        if (seq !== ttsSeq) return;
+        if (!r.ok){
+          if (i === 0){ finish(); speakLocal(text, lang, pitch); return; }
+          playNext();
+          return;
+        }
+        ttsAudio.onended = playNext;
+        ttsAudio.onerror = function(){
+          if (seq !== ttsSeq) return;
+          if (i === 0){ finish(); speakLocal(text, lang, pitch); }
+          else playNext();
+        };
+        ttsAudio.src = r.src;
+        var p = ttsAudio.play();
+        if (p && p.catch){
+          p.catch(function(){
+            if (seq !== ttsSeq) return;
+            if (i === 0){ finish(); speakLocal(text, lang, pitch); }
+            else playNext();
+          });
+        }
+      });
+    };
+    playNext();
   }
 
   var ttsStored = storeGet(K_TTS);
@@ -2192,7 +2260,7 @@
         var e = story.entries[i];
         var p = document.createElement("div");
         p.className = "story-past";
-        p.innerHTML = '<b>' + (e.speaker === "jay" ? "⚡ 제이" : "🤖 리안") + '</b>' + escapeHtml(e.scene) +
+        p.innerHTML = '<b>' + (KIDS[e.speaker].heroIcon + " " + KIDS[e.speaker].name) + '</b>' + escapeHtml(e.scene) +
           (e.chosen ? '<span class="pick">➡️ 선택: ' + escapeHtml(e.chosen.emoji) + " " + escapeHtml(e.chosen.label) + '</span>' : "");
         log.appendChild(p);
       }
@@ -2202,7 +2270,7 @@
     if (cur){
       var sc = document.createElement("div");
       sc.className = "story-current" + (!story.ended && story.speaker === "jay" ? " jay" : "");
-      var spkLabel = story.ended ? "🎉 이야기 완성!" : ((story.speaker === "jay" ? "⚡ " : "🤖 ") + KIDS[story.speaker].hero + "이 들려줘");
+      var spkLabel = story.ended ? "🎉 이야기 완성!" : (KIDS[story.speaker].heroIcon + " " + KIDS[story.speaker].hero + "이 들려줘");
       sc.innerHTML = '<div class="spk">' + spkLabel + '<button type="button" class="say-btn" id="storySay">🔊 다시 듣기</button></div>' +
         '<div>' + escapeHtml(cur.scene) + '</div>';
       body.appendChild(sc);
