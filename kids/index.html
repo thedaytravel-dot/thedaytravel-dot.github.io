@@ -1861,15 +1861,33 @@
       stopSpeaking();
       showHint("📹 Google Meet를 열어! " + (a.dataset.who || "") + "와 영상 통화해 봐!");
       // 부모 호출 알림 기록 — 페이지가 Meet로 넘어가도 요청이 끊기지 않게 keepalive
+      var alertChild = state.child || "rian";
+      var alertTarget = a.dataset.target || (a.id === "meetMom" ? "mom" : "dad");
       try {
         fetch(CHAT_URL, {
           method: "POST",
           headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
           body: JSON.stringify({
             mode: "call_alert",
-            child: state.child || "rian",
-            target: a.dataset.target || (a.id === "meetMom" ? "mom" : "dad")
+            child: alertChild,
+            target: alertTarget
           }),
+          keepalive: true
+        }).catch(function(){});
+      } catch(e){}
+      // 실시간 푸시(ntfy) — 서버 공용 IP 는 ntfy.sh 무료 한도(429)에 걸려 태블릿 브라우저에서 직접 보낸다
+      try {
+        var alertMeet = "https://meet.google.com/iwb-vves-wmz";
+        var alertBody = (alertChild === "jay" ? "제이" : "리안") + "이가 " + (alertTarget === "mom" ? "엄마" : "아빠") + "를 찾아요! 👉 " + alertMeet;
+        fetch("https://ntfy.sh/Solkony", {
+          method: "POST",
+          headers: {
+            "Title": "RianJay Call Alert",
+            "Priority": "urgent",
+            "Tags": "telephone_receiver,rotating_light",
+            "Click": alertMeet
+          },
+          body: alertBody,
           keepalive: true
         }).catch(function(){});
       } catch(e){}
