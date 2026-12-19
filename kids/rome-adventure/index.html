@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>토깽이 · 번개맨의 로마 탐험 🏛️ | 더데이트래블 키즈 아케이드</title>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="description" content="토깽이(리안)와 번개맨(제이)이 함께 떠나는 2D 아케이드 로마 탐험 — 1스테이지 콜로세움의 보물" />
+<meta name="theme-color" content="#2a1712" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="로마 탐험" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app" data-layout="landscape">
+
+  <div id="gameArea">
+    <canvas id="game" aria-label="게임 화면"></canvas>
+
+    <!-- ===== HUD ===== -->
+    <div id="hud" class="hidden">
+      <div class="hud-tl">
+        <div id="hearts" class="hearts" aria-label="생명"></div>
+        <div class="pill"><i class="coin-dot"></i><b id="coinCount">0</b></div>
+        <div class="pill"><span class="emoji">📦</span><b id="treasureCount">0/3</b></div>
+      </div>
+      <div class="hud-tr">
+        <div class="pill sm"><span class="emoji">⏱</span><b id="timer">0:00</b></div>
+        <button id="pauseBtn" class="icon-btn" aria-label="일시정지" title="일시정지 (P)">⏸</button>
+        <button id="soundBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리">🔊</button>
+      </div>
+      <div id="powerBadge" class="power-badge hidden">🔥 불꽃 파워!</div>
+      <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- ===== 타이틀 / 캐릭터 선택 ===== -->
+    <div id="titleScreen" class="overlay">
+      <div class="title-inner">
+        <div class="kicker">🏛️ 더데이트래블 키즈 아케이드</div>
+        <h1 class="logo">
+          <span class="logo-l1">토깽이<span class="dot">·</span>번개맨의</span>
+          <span class="logo-l2">로마 탐험</span>
+        </h1>
+        <div class="ribbon">1스테이지 — 콜로세움의 보물</div>
+
+        <div class="choose-title">누구로 출발할까? <span class="hint">카드를 눌러 골라!</span></div>
+        <div class="cards">
+          <button class="hero-card rabbit" id="cardRabbit" data-char="rabbit" type="button">
+            <canvas class="hero-preview" id="prevRabbit" width="240" height="240"></canvas>
+            <div class="hero-name"><em>🐰</em> 토깽이 <small>리안</small></div>
+            <div class="hero-tag">폴짝폴짝! 두 번 점프도 척척</div>
+            <div class="go">토깽이로 출발! ▶</div>
+          </button>
+          <button class="hero-card lightning" id="cardLightning" data-char="lightning" type="button">
+            <canvas class="hero-preview" id="prevLightning" width="240" height="240"></canvas>
+            <div class="hero-name"><em>⚡</em> 번개맨 <small>제이</small></div>
+            <div class="hero-tag">번쩍번쩍! 번개 불꽃 발사</div>
+            <div class="go">번개맨으로 출발! ▶</div>
+          </button>
+        </div>
+
+        <div class="howto">
+          <span><kbd>◀</kbd><kbd>▶</kbd> 이동</span>
+          <span><kbd>JUMP</kbd> 점프 <b>×2</b></span>
+          <span><kbd>🔥</kbd> 불꽃 발사</span>
+          <span>적은 머리를 <b>밟아서!</b></span>
+          <span>🍕 피자를 먹으면 <b>불꽃 파워!</b></span>
+        </div>
+        <div class="pc-hint">PC 키보드: <kbd>←</kbd><kbd>→</kbd>/<kbd>A</kbd><kbd>D</kbd> 이동 · <kbd>Space</kbd>/<kbd>↑</kbd> 점프 · <kbd>F</kbd> 불꽃 · <kbd>P</kbd> 일시정지</div>
+
+        <div id="bestLine" class="best hidden"></div>
+        <button id="soundBtnTitle" class="icon-btn title-sound" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </div>
+
+    <!-- ===== 클리어 ===== -->
+    <div id="clearScreen" class="overlay hidden">
+      <div class="panel clear-panel">
+        <div class="panel-kicker">STAGE CLEAR!</div>
+        <h2 class="panel-title">콜로세움의 보물을<br/>찾았어요! 🎉</h2>
+        <div id="clearStars" class="stars">⭐⭐⭐</div>
+        <div class="stats">
+          <div class="stat"><span>🪙</span><b id="stCoins">0</b><small>동전</small></div>
+          <div class="stat"><span>📦</span><b id="stTreasure">0/3</b><small>보물상자</small></div>
+          <div class="stat"><span>🍦</span><b id="stGelato">0</b><small>젤라또</small></div>
+          <div class="stat"><span>⚔️</span><b id="stFoes">0</b><small>물리친 적</small></div>
+          <div class="stat"><span>⏱</span><b id="stTime">0:00</b><small>기록</small></div>
+        </div>
+        <div id="newBest" class="newbest hidden">🏆 신기록!</div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnAgain" type="button">한 번 더! 🔁</button>
+          <button class="btn" id="btnSwitch" type="button">친구 바꾸기 🐰⚡</button>
+          <button class="btn ghost" id="btnHome" type="button">타이틀 🏠</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 게임 오버 ===== -->
+    <div id="overScreen" class="overlay hidden">
+      <div class="panel over-panel">
+        <div class="panel-kicker">OH NO!</div>
+        <h2 class="panel-title">앗, 기운이 다 빠졌어요 😵</h2>
+        <p class="panel-sub">괜찮아! 체크포인트에서 다시 출발하면 돼!</p>
+        <div class="btn-row">
+          <button class="btn primary" id="btnRetry" type="button">체크포인트에서 다시 도전 💪</button>
+          <button class="btn ghost" id="btnOverHome" type="button">타이틀 🏠</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 일시정지 ===== -->
+    <div id="pauseScreen" class="overlay hidden">
+      <div class="panel pause-panel">
+        <div class="panel-kicker">PAUSED</div>
+        <h2 class="panel-title">잠깐 쉬는 중 💤</h2>
+        <div class="btn-row">
+          <button class="btn primary" id="btnResume" type="button">계속하기 ▶</button>
+          <button class="btn" id="btnRestart" type="button">처음부터 🔁</button>
+          <button class="btn ghost" id="btnPauseHome" type="button">타이틀 🏠</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 터치 컨트롤 ===== -->
+  <div id="controls" class="hidden">
+    <div class="pad pad-left">
+      <button class="tbtn dir" id="btnLeft" type="button" aria-label="왼쪽">◀</button>
+      <button class="tbtn dir" id="btnRight" type="button" aria-label="오른쪽">▶</button>
+    </div>
+    <div class="pad pad-right">
+      <button class="tbtn fire" id="btnFire" type="button" aria-label="불꽃">🔥<span>FIRE</span></button>
+      <button class="tbtn jump" id="btnJump" type="button" aria-label="점프">⬆<span>JUMP</span></button>
+    </div>
+  </div>
+
+</div>
+<script src="sprites.js"></script>
+<script src="level.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
