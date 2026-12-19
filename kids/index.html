@@ -1041,6 +1041,13 @@
   .dict-entry.play-entry .pe-tx strong{color:#0B5136;}
   .dict-entry.play-entry .pe-tx span{color:#2F7A5C;}
   .dict-entry.play-entry .pe-go{background:linear-gradient(180deg,#22B573,#128A56);box-shadow:0 4px 0 #0C6B42;}
+  /* 🧳 수학 방탈출 대모험 진입 카드 */
+  a.play-entry,a.pl-card{text-decoration:none;color:inherit;}
+  .escape-entry.play-entry{background:linear-gradient(120deg,#FFF3D6 0%,#FFE1EE 52%,#E4EBFF 100%);border-color:#FFB347;box-shadow:0 14px 30px rgba(120,70,20,.16), inset 0 1px 0 #fff;}
+  .escape-entry.play-entry .pe-tx strong{color:#5C3206;}
+  .escape-entry.play-entry .pe-tx span{color:#8A5A22;}
+  .escape-entry.play-entry .pe-go{background:linear-gradient(180deg,#FFA53D,#F07A1E);box-shadow:0 4px 0 #BC5710;}
+  .pl-card.escape{background:linear-gradient(135deg,#FFF3D6 0%,#FFD9A6 100%);border-color:#FFB14E;color:#5C3206;}
   @keyframes ttsPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
   .replay.speaking,.say-btn.speaking,.dc-spk.speaking,.dc-exspk.speaking,.btn-big.speaking{animation:ttsPulse .75s ease-in-out infinite;}
   .say-btn.speaking{background:linear-gradient(180deg,#3B82F6,#1B55D0) !important;border-color:#1B55D0 !important;color:#fff !important;}
@@ -1183,6 +1190,11 @@
     <span class="pe-tx"><strong>형제 놀이방</strong><span>리안·제이 함께 놀기 · 이야기 · 미션 · 배지</span></span>
     <span class="pe-go">함께 놀기 ▶</span>
   </button>
+  <a class="play-entry escape-entry" id="escapeEntry" href="math-escape/" aria-label="수학 방탈출 대모험 열기">
+    <span class="pe-ic">🧳</span>
+    <span class="pe-tx"><strong>수학 방탈출 대모험</strong><span>로마에서 오산 세마 할머니 집까지! 수학 문제로 문을 열어요</span></span>
+    <span class="pe-go">출발 ▶</span>
+  </a>
   <button class="play-entry dict-entry" id="dictEntry" aria-label="3개국어 사전 열기">
     <span class="pe-ic">📖</span>
     <span class="pe-tx"><strong>3개국어 사전</strong><span>이탈리아어 · 한국어 · 영어 단어를 🔊 소리로 배워요</span></span>
@@ -1280,6 +1292,12 @@
       <span class="arrow">▶</span>
       <span class="pastille"></span>
     </button>
+    <a class="pl-card escape" id="modeEscape" href="math-escape/">
+      <span class="ic">🧳</span>
+      <span class="tx"><strong>수학 방탈출 대모험</strong><span>로마에서 오산 세마 할머니 집까지! 수학 문제로 문을 열어요!</span></span>
+      <span class="arrow">▶</span>
+      <span class="pastille"></span>
+    </a>
   </div>
 </div>
 
