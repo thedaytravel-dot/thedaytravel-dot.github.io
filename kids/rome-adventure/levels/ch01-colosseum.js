@@ -2,8 +2,10 @@
 window.Level.defineChapter('colosseum', {
   title: '콜로세움의 보물',
   clearTitle: '콜로세움의 보물을\n찾았어요! 🎉',
-  rev: 1,                // 맵을 고치면 +1 (예전 맵의 '이어하기' 기록이 엉뚱한 곳으로 가지 않게)
-  cols: 170,
+  rev: 2,                // 맵을 고치면 +1 (예전 맵의 '이어하기' 기록이 엉뚱한 곳으로 가지 않게)
+  cols: 274,
+  dusk: { from: 176, to: 238, color: '74,20,70', a: 0.42 },   // 이 칸 사이에서 서서히 노을이 진다
+  bossName: '검투사 대장',
   // 뒤에서 앞 순서. pf: 가로 따라오는 속도, bottom: 그림 아랫변의 세계 y
   layers: [
     { make: 'makeColosseum', pf: 0.17, bottom: 470, w: 1920, h: 420 },
@@ -20,6 +22,11 @@ window.Level.defineChapter('colosseum', {
     { who: 'doctor', cast: [{ who: 'soldier', x: 170 }, { who: 'pigeon', x: 330 }, { who: 'doctor', x: 520 }, { who: 'stone', x: 760, size: 2 }], text: '흥! 내 꼬마 병정이랑 데굴데굴 돌을\n지나갈 수 있을 것 같아?' },
     { who: 'hero', cast: [{ who: 'hero', x: 360, pose: 'win' }, { who: 'pal', x: 620, flip: true, pose: 'win' }], text: '머리를 콩! 밟아 주면 되지!\n자, 콜로세움으로 출발!' }
   ],
+  bossIntro: [
+    { who: 'doctor', cast: [{ who: 'doctor', x: 300 }, { who: 'captain', x: 650, size: 1.9 }], text: '여기까지 오다니! 안 되겠다.\n검투사 대장, 저 꼬마들을 막아라!' },
+    { who: 'captain', cast: [{ who: 'captain', x: 480, size: 2.2 }], text: '크하하! 내 방패는 아주 단단하다!\n이 열쇠 조각은 절대 못 준다!' },
+    { who: 'pal', cast: [{ who: 'hero', x: 350 }, { who: 'pal', x: 610, flip: true }], text: '대장이 벽에 쾅 부딪히면 어질어질해져!\n그때 머리를 콩콩 밟아 줘!' }
+  ],
   outro: [
     { who: 'hero', prop: 'piece', sfx: 'chest', cast: [{ who: 'hero', x: 480, pose: 'win' }], text: '찾았다!\n첫 번째 황금 열쇠 조각이야!' },
     { who: 'pal', prop: 'slots', cast: [{ who: 'hero', x: 350, pose: 'win' }, { who: 'pal', x: 610, flip: true, pose: 'win' }], text: '우아, 정말 최고야!\n이제 다섯 조각 남았어!' },
@@ -28,14 +35,14 @@ window.Level.defineChapter('colosseum', {
     { who: 'hero', cast: [{ who: 'hero', x: 360, pose: 'fire' }, { who: 'pal', x: 620, flip: true, pose: 'win' }], text: '다음은 포로 로마노야!\n우리의 모험은 계속된다!' }
   ],
   build(b) {
-    const { G0, ground, plat, brick, coinbrick, qblock, hard, tileCoin, gelato, soldier, pigeon, stone, chest, checkpoint } = b;
+    const { G0, ground, plat, brick, coinbrick, qblock, hard, tileCoin, gelato, soldier, pigeon, stone, chest, checkpoint, secret } = b;
 
     /* ---------- 지면 (구멍 4개: 31–32, 59–61, 97–99, 131–133) ---------- */
     ground(0, 30);
     ground(33, 58);
     ground(62, 96);
     ground(100, 130);
-    ground(134, 169);
+    ground(134, 195);
     // 구멍 속 디딤돌
     plat(60, 60, 8);
     plat(98, 98, 8);
@@ -110,6 +117,39 @@ window.Level.defineChapter('colosseum', {
     tileCoin(158, 4); tileCoin(161, 4);
     tileCoin(162, 8); tileCoin(163, 8); tileCoin(164, 8);
 
-    b.finish(165);
+    checkpoint(171);
+
+    /* ---------- Zone F (176–205): 무너진 관중석 + 비밀 방 ① ---------- */
+    plat(177, 178, 7);
+    ground(180, 190, 6);                          // 높은 관중석
+    secret(180, 8, 187, 9, 'L');                  // 🤫 왼쪽 벽으로 쏙!
+    for (let c = 182; c <= 187; c++) { tileCoin(c, 8); tileCoin(c, 9); }
+    gelato(186, 10);
+    soldier(185, 182, 190, 6);
+    tileCoin(182, 4); tileCoin(184, 4); tileCoin(186, 4); tileCoin(188, 4);
+    // 넓은 구멍을 발판으로 건너기
+    plat(197, 198, 8); plat(200, 201, 6); plat(203, 204, 8);
+    tileCoin(197, 7); tileCoin(198, 7); tileCoin(200, 5); tileCoin(201, 5); tileCoin(203, 7); tileCoin(204, 7);
+    pigeon(200, 3, 2.5, 40);
+
+    /* ---------- Zone G (206–239): 경기장 가는 길 + 비밀 방 ② ---------- */
+    ground(206, 273);
+    checkpoint(208);
+    stone(213, 210, 219);
+    qblock(212, 6, 'coin'); coinbrick(213, 6); qblock(214, 6, 'coin');
+    plat(221, 222, 7);
+    ground(224, 231, 6);
+    secret(225, 8, 231, 9, 'R');                  // 🤫 지나간 다음 뒤돌아서 쏙!
+    for (let c = 225; c <= 229; c++) { tileCoin(c, 8); tileCoin(c, 9); }
+    gelato(226, 10);
+    soldier(227, 225, 231, 6);
+    tileCoin(225, 4); tileCoin(227, 4); tileCoin(229, 4);
+    checkpoint(234);
+    qblock(237, 6, 'fire'); gelato(238, 10);      // 보스 전에 기운 차리기
+
+    /* ---------- 보스 방 (241–259): 검투사 대장 ---------- */
+    b.bossRoom(241, 259);
+
+    b.finish(268);
   }
 });

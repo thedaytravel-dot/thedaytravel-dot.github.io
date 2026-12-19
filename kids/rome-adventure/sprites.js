@@ -655,6 +655,68 @@
       g.restore();
     },
 
+    // 검투사 대장 (챕터 1 보스) — 원점: 발 바닥 중앙, 키 약 125, 오른쪽을 본다
+    // state: walk | warn | charge | jump | throw | stun | hurt | dead
+    captain(g, t, walk, state) {
+      const O = '#3a1f14', dizzy = state === 'stun' || state === 'hurt' || state === 'dead';
+      const step = state === 'walk' ? Math.sin(walk * 8) : state === 'charge' ? Math.sin(t * 34) : 0;
+      const bob = dizzy ? Math.sin(t * 5) * 2 : Math.abs(step) * -3 + Math.sin(t * 3) * 1.2;
+      const lean = state === 'charge' ? 0.22 : state === 'warn' ? -0.14 + Math.sin(t * 50) * 0.02 : dizzy ? Math.sin(t * 4) * 0.08 : 0;
+      g.save();
+      // 다리
+      for (const s of [-1, 1]) {
+        const fx = s * 17 + step * s * 9, up = state === 'jump' ? 10 : Math.max(0, step * s) * 8;
+        paint(g, O, [{ path: rrect(fx - 10, -30 - up, 20, 26, 7), fill: '#e8b088' }, { path: rrect(fx - 13, -11 - up, 28, 11, 5), fill: '#7a4522' }], 3);
+      }
+      g.translate(0, bob); g.rotate(lean);
+      // 망토
+      paint(g, '#5a1010', [{ path: poly([[-20, -86], [-52 - step * 4, -22], [-30, -16], [14, -30], [20, -86]]), fill: '#b8281f' }], 3);
+      // 치마 갑옷 · 몸통
+      for (let i = -2; i <= 2; i++) paint(g, O, [{ path: rrect(i * 12 - 7, -42, 14, 22, 4), fill: i % 2 ? '#a5642c' : '#c27c38' }], 2.4);
+      paint(g, O, [{ path: ell(0, -62, 36, 30), fill: function (c) {
+        const gr = c.createLinearGradient(-28, -90, 26, -36);
+        gr.addColorStop(0, '#ffe08a'); gr.addColorStop(0.5, '#dc9a35'); gr.addColorStop(1, '#9a5a1c'); return gr;
+      } }], 3.4);
+      g.strokeStyle = 'rgba(110,55,15,.55)'; g.lineWidth = 3; g.lineCap = 'round';
+      g.beginPath(); g.arc(-12, -68, 13, 0.1 * Math.PI, 0.85 * Math.PI); g.stroke();
+      g.beginPath(); g.arc(13, -68, 13, 0.15 * Math.PI, 0.9 * Math.PI); g.stroke();
+      // 뒤쪽 팔 + 곤봉(폭신한 나무 망치)
+      const swing = state === 'warn' ? -0.9 : state === 'jump' ? -1.3 : dizzy ? 0.7 : Math.sin(t * 3) * 0.1;
+      g.save(); g.translate(-30, -74); g.rotate(swing);
+      paint(g, O, [{ path: rrect(-9, -4, 18, 34, 9), fill: '#e8b088' }], 3);
+      paint(g, O, [{ path: rrect(-4, 22, 8, 30, 3), fill: '#8a5228' }, { path: rrect(-16, 44, 32, 22, 7), fill: '#b97a44' }], 3);
+      g.restore();
+      // 머리
+      paint(g, O, [{ path: ell(3, -100, 23, 20), fill: '#f2bd94' }], 3);
+      if (dizzy) {
+        g.strokeStyle = O; g.lineWidth = 3;
+        for (const ex of [-4, 14]) { g.beginPath(); g.moveTo(ex - 4, -104); g.lineTo(ex + 4, -96); g.moveTo(ex + 4, -104); g.lineTo(ex - 4, -96); g.stroke(); }
+        g.fillStyle = '#7a2e2e'; g.beginPath(); g.ellipse(6, -87, 6, 5, 0, 0, TAU); g.fill();
+      } else {
+        circle(g, -3, -99, 3.4, '#2a1a0e'); circle(g, 14, -99, 3.4, '#2a1a0e');
+        g.strokeStyle = O; g.lineWidth = 4;
+        g.beginPath(); g.moveTo(-10, -108); g.lineTo(1, -104); g.moveTo(21, -108); g.lineTo(10, -104); g.stroke();
+        paint(g, O, [{ path: rrect(-4, -92, 22, 7, 3), fill: '#ffffff' }], 2);
+      }
+      g.fillStyle = '#5a3018'; g.beginPath(); g.ellipse(5, -81, 14, 6, 0, 0, TAU); g.fill();
+      // 투구 + 큰 볏
+      paint(g, O, [{ path: function (c) { c.beginPath(); c.arc(2, -108, 25, Math.PI, TAU); c.lineTo(27, -100); c.lineTo(20, -106); c.lineTo(-16, -106); c.lineTo(-24, -94); c.closePath(); }, fill: '#d8a03c' }], 3.2);
+      paint(g, '#5a1010', [{ path: function (c) { c.beginPath(); c.moveTo(-30, -116); c.quadraticCurveTo(-26, -152, 8, -150); c.quadraticCurveTo(32, -146, 30, -126); c.quadraticCurveTo(4, -140, -16, -116); c.closePath(); }, fill: '#e23b2c' }], 3);
+      // 앞쪽 팔 + 방패
+      if (state !== 'throw') {
+        const sx = state === 'charge' ? 42 : 32;
+        paint(g, O, [{ path: ell(sx, -56, 20, 27), fill: '#c0392b' }], 3.6);
+        g.strokeStyle = '#ffd34d'; g.lineWidth = 3; g.beginPath(); g.ellipse(sx, -56, 14, 20, 0, 0, TAU); g.stroke();
+        circle(g, sx, -56, 7, '#ffd34d', '#8a5a10', 2.4);
+      } else paint(g, O, [{ path: rrect(22, -70, 34, 16, 8), fill: '#e8b088' }], 3);
+      g.restore();
+      // 어질어질 별
+      if (state === 'stun') for (let i = 0; i < 4; i++) {
+        const a = t * 5 + i * TAU / 4;
+        circle(g, Math.cos(a) * 36, -142 + Math.sin(a) * 9, 6, '#ffe04a', '#a8650a', 2);
+      }
+    },
+
     // 심술궂은 비둘기
     pigeon(g, t, anchor, state) {
       g.save();

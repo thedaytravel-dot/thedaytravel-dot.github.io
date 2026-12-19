@@ -38,6 +38,8 @@
     const enemies = [];
     const chests = [];
     const checkpoints = [];
+    const secrets = [];              // 비밀 방 (겉은 벽처럼 보이지만 들어갈 수 있는 곳)
+    let boss = null;
     let startX = 3.5 * TILE, startY = G0 * TILE, finishX = 0, finishY = G0 * TILE;
 
     const idx = (c, r) => r * cols + c;
@@ -69,9 +71,19 @@
     function start(c, row) { startX = (c + 0.5) * TILE; startY = (row == null ? G0 : row) * TILE; }
     function finish(c, row) { finishX = (c + 0.5) * TILE - 10; finishY = (row == null ? G0 : row) * TILE; }
 
+    // 지면 덩어리 안을 비워 비밀 방을 만든다. side: 들어가는 쪽 'L' | 'R' (ground 를 먼저 깔고 부를 것)
+    function secret(c0, r0, c1, r1, side) {
+      for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) set(c, r, T.EMPTY);
+      secrets.push({ c0: c0, r0: r0, c1: c1, r1: r1, side: side, found: false, cover: 1 });
+    }
+    // 보스 방: cL·cR 칸에 철문이 서고, 안으로 들어가면 왼쪽 문이 닫힌다
+    function bossRoom(cL, cR) {
+      boss = { cL: cL, cR: cR, maxHp: 15 };
+    }
+
     chapter.build({
       G0, ground, plat, brick, coinbrick, qblock, hard, tileCoin, pxCoin, gelato,
-      soldier, pigeon, stone, chest, checkpoint, start, finish
+      soldier, pigeon, stone, chest, checkpoint, start, finish, secret, bossRoom
     });
 
     function tileAt(c, r) {
@@ -81,7 +93,7 @@
     function isSolid(t) { return t !== T.EMPTY; }
 
     return {
-      cols, rows, grid, grid0: grid.slice(), contents, coins, items, enemies, chests, checkpoints,
+      cols, rows, grid, grid0: grid.slice(), contents, coins, items, enemies, chests, checkpoints, secrets, boss,
       startX, startY, finishX, finishY, groundY: G0 * TILE, tileAt, isSolid,
       idx, width: cols * TILE, height: rows * TILE,
       totalCoins: coins.length, totalChests: chests.length

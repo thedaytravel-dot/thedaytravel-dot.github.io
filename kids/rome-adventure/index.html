@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="로마 탐험" />
-<link rel="stylesheet" href="style.css?v=5" />
+<link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 <div id="app" data-layout="landscape">
@@ -32,6 +32,7 @@
         <button id="soundBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리">🔊</button>
       </div>
       <div id="powerBadge" class="power-badge hidden">🔥 불꽃 파워!</div>
+      <div id="bossBar" class="boss-bar hidden"><b id="bossName"></b><div class="boss-track"><i id="bossFill"></i></div></div>
       <div id="toast" class="toast"></div>
     </div>
 
@@ -111,6 +112,7 @@
         <div class="stats">
           <div class="stat"><span>🪙</span><b id="stCoins">0</b><small>동전</small></div>
           <div class="stat"><span>📦</span><b id="stTreasure">0/3</b><small>보물상자</small></div>
+          <div class="stat"><span>🤫</span><b id="stSecret">0/0</b><small>비밀 방</small></div>
           <div class="stat"><span>🍦</span><b id="stGelato">0</b><small>젤라또</small></div>
           <div class="stat"><span>⚔️</span><b id="stFoes">0</b><small>물리친 적</small></div>
           <div class="stat"><span>⏱</span><b id="stTime">0:00</b><small>기록</small></div>
@@ -165,10 +167,10 @@
   </div>
 
 </div>
-<script src="sprites.js?v=5"></script>
-<script src="level.js?v=5"></script>
-<script src="story.js?v=5"></script>
-<script src="levels/ch01-colosseum.js?v=5"></script>
-<script src="game.js?v=5"></script>
+<script src="sprites.js?v=6"></script>
+<script src="level.js?v=6"></script>
+<script src="story.js?v=6"></script>
+<script src="levels/ch01-colosseum.js?v=6"></script>
+<script src="game.js?v=6"></script>
 </body>
 </html>

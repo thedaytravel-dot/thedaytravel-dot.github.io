@@ -187,6 +187,14 @@ kbd{
 }
 .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
 
+.boss-bar{
+  position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(34%, 420px);
+  text-align:center;color:#ffe9bc;font-size:clamp(13px, 2.1vh, 18px);text-shadow:0 2px 0 rgba(0,0,0,.6);
+}
+#app[data-layout="portrait"] .boss-bar{width:80%;}
+.boss-track{height:clamp(12px, 2vh, 18px);margin-top:3px;padding:2px;border-radius:999px;background:rgba(26,13,10,.85);border:2px solid #ffd34d;overflow:hidden;}
+.boss-track i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(180deg,#ff8a5a,#d62a1a);transition:width .25s ease;}
+
 /* ---------- 오버레이 공통 ---------- */
 .overlay{
   position:absolute;inset:0;z-index:30;
@@ -311,7 +319,7 @@ kbd{
 .stars .s.on{opacity:1;filter:drop-shadow(0 3px 0 rgba(90,40,5,.65)) drop-shadow(0 0 12px rgba(255,200,70,.85));transform:scale(1);animation:starPop .55s cubic-bezier(.2,1.6,.4,1) both;}
 @keyframes starPop{from{transform:scale(0) rotate(-60deg)}to{transform:scale(1) rotate(0)}}
 .stats{
-  display:grid;grid-template-columns:repeat(5, 1fr);gap:clamp(4px, 1vh, 10px);
+  display:grid;grid-template-columns:repeat(6, 1fr);gap:clamp(4px, 1vh, 10px);
   width:100%;margin-top:2px;
 }
 .stat{
@@ -375,12 +383,15 @@ kbd{
 .chapter-card:active{transform:scale(.97);}
 .chapter-card:disabled{opacity:.5;border-color:rgba(255,201,74,.25);cursor:default;}
 
+#app[data-layout="portrait"] .stats{grid-template-columns:repeat(3, 1fr);}
+#app[data-layout="portrait"] #clearScreen{position:fixed;}   /* 버튼이 안 잘리게 화면 전체를 쓴다 */
+.panel-title{word-break:keep-all;}
+
 /* ---------- 작은 화면 보정 ---------- */
 @media (max-height: 480px){
   .hero-preview{width:clamp(64px, 15vh, 100px);height:clamp(64px, 15vh, 100px);}
   .howto,.pc-hint{display:none;}
   .title-inner{gap:3px;}
-  .stats{grid-template-columns:repeat(5, 1fr);}
 }
 @media (max-width: 560px) and (orientation: landscape){
   .hero-tag{display:none;}

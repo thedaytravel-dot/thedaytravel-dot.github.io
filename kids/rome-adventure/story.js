@@ -1,7 +1,7 @@
 /* =========================================================
    story.js — 스토리 카드 그림 (이야기 글은 levels/ch*.js 의 intro · outro)
    카드: { who: 'hero'|'pal'|'doctor'|'narr', text, scene?: 'night', prop?, cast: [...], sfx? }
-   cast: { who: 'hero'|'pal'|'doctor'|'soldier'|'pigeon'|'stone', x, pose?, flip?, size? }
+   cast: { who: 'hero'|'pal'|'doctor'|'captain'|'soldier'|'pigeon'|'stone', x, pose?, flip?, size? }
    ========================================================= */
 (function (global) {
   'use strict';
@@ -129,6 +129,7 @@
       g.save(); g.translate(c.x, c.who === 'pigeon' ? y - 190 + Math.sin(t * 3) * 10 : y); g.scale(c.flip ? -s : s, s);
       if (isHero) global.Sprites.drawHero(g, c.who === 'hero' ? hero : pal, false, c.pose || 'idle', Math.floor(t * 8 + i * 5), 0, 0, 1);
       else if (c.who === 'doctor') doctor(g, t, c.pose);
+      else if (c.who === 'captain') global.Foes.captain(g, t, 0, 'walk');
       else if (c.who === 'soldier') global.Foes.soldier(g, t, t, 1, 'walk');
       else if (c.who === 'pigeon') global.Foes.pigeon(g, t, 0, 'fly');
       else { g.translate(0, -23); global.Foes.stone(g, t, t * 2); }
@@ -136,5 +137,5 @@
     });
   }
 
-  global.Story = { draw, W, H };
+  global.Story = { draw, key, W, H };
 })(window);

@@ -93,6 +93,8 @@
       fire() { noise(0.24, 1400, 220, 0.22, 0, 1.0); tone(520, 130, 0.2, 'sawtooth', 0.12); },
       stomp() { tone(190, 60, 0.16, 'sine', 0.4); noise(0.09, 500, 150, 0.2, 0, 0.8); },
       bump() { tone(150, 90, 0.08, 'square', 0.16); },
+      roar() { tone(130, 62, 0.6, 'sawtooth', 0.26); tone(98, 50, 0.7, 'square', 0.12, 0.05); noise(0.5, 500, 120, 0.2, 0, 0.7); },
+      gate() { noise(0.35, 700, 160, 0.26, 0, 0.7); tone(90, 46, 0.3, 'square', 0.16, 0.18); },
       boom() { noise(0.32, 1100, 70, 0.3, 0, 0.7); tone(150, 38, 0.28, 'sine', 0.34); },
       brick() { noise(0.2, 900, 200, 0.28, 0, 0.8); tone(120, 60, 0.12, 'square', 0.1); },
       power() {
@@ -152,7 +154,11 @@
   const isTall = () => G.level.rows > ROWS;
   const baseCamY = () => view.camY + G.level.groundY - GROUND_TOP_ROW * TILE;
   function cameraTarget() {
-    const base = baseCamY();
+    const base = baseCamY(), b = G.level.boss;
+    if (b && b.on) {       // 보스 방: 방 전체가 보이면 가운데 고정, 좁은 화면이면 방 안에서만 따라가기
+      const l = b.cL * TILE, r = (b.cR + 1) * TILE;
+      return { x: r - l <= view.viewW ? (l + r - view.viewW) / 2 : clamp(player.x - view.viewW * 0.42, l, r - view.viewW), y: base };
+    }
     return {
       x: clamp(player.x - view.viewW * 0.42, 0, Math.max(0, G.level.width - view.viewW)),
       y: isTall() ? clamp(player.y - view.viewH * 0.6, Math.min(0, base), base) : base
@@ -289,12 +295,20 @@
   /* =========================================================
      게임 시작 / 리셋 / 화면 전환
      ========================================================= */
+  function resumePlay() {
+    G.mode = 'playing';
+    input.left = input.right = input.jump = false;
+    hud.classList.remove('hidden'); controls.classList.remove('hidden');
+  }
+
   function buildFreshLevel(chapter) {
     if (G.chapter !== chapter) {
       G.chapter = chapter;
       G.bg = chapter.layers.map((l) => ({ img: L[l.make](), pf: l.pf, y: l.bottom - l.h, w: l.w, h: l.h }));
     }
     G.level = buildLevel(chapter);
+    G.secrets = 0; G.slow = 0; G.bossSeen = false;
+    if (G.level.boss) { G.level.boss.dead = false; resetBoss(); }
     G.coins = 0; G.gelato = 0; G.treasures = 0; G.foesDefeated = 0;
     G.time = 0; G.checkpointIdx = -1;
     G.bumps = []; G.particles = []; G.fireballs = []; G.spawnItems = []; G.floatCoins = [];
@@ -321,7 +335,7 @@
   function showCard(i) {
     const card = story.cards[i], who = card.who === 'pal' ? (player.char === 'rabbit' ? 'lightning' : 'rabbit') : card.who === 'hero' ? player.char : card.who;
     story.i = i; story.t = 0;
-    $('storyName').textContent = { rabbit: '🐰 토깽이', lightning: '⚡ 번개맨', doctor: '🎩 몰라 박사', narr: '📖 이야기' }[who];
+    $('storyName').textContent = { rabbit: '🐰 토깽이', lightning: '⚡ 번개맨', doctor: '🎩 몰라 박사', captain: '🛡️ 검투사 대장', narr: '📖 이야기' }[who];
     $('storyName').dataset.who = who;
     $('storyText').textContent = card.text;
     $('storyCount').textContent = (i + 1) + ' / ' + story.cards.length;
@@ -357,8 +371,7 @@
     Sfx.unlock(); Sfx.select();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     const go = () => {
-      G.mode = 'playing';
-      hud.classList.remove('hidden'); controls.classList.remove('hidden');
+      resumePlay();
       toast((char === 'rabbit' ? '토깽이 🐰 ' : '번개맨 ⚡ ') + chapter.place + (run ? ' 이어서 출발!' : ' 출발!'), 1800);
     };
     if (chapter.intro && !run && !again) playStory(chapter.intro, go); else go();
@@ -397,6 +410,7 @@
     placePlayer(G.respawnX, G.respawnY);
     player.invuln = 2;
     G.fireballs = [];
+    resetBoss();
     renderHearts(); setPowerBadge();
     snapCamera();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -446,7 +460,7 @@
       chapterId: G.chapter.id, rev: G.chapter.rev, checkpoint: G.checkpointIdx,
       coins: G.coins, gelato: G.gelato, foes: G.foesDefeated, time: G.time,
       coinsTaken: takenIdx(lvl.coins, 'taken'), itemsTaken: takenIdx(lvl.items, 'taken'),
-      chests: takenIdx(lvl.chests, 'opened'), blocks: blocks
+      chests: takenIdx(lvl.chests, 'opened'), secrets: takenIdx(lvl.secrets, 'found'), blocks: blocks
     };
     return writeSave();
   }
@@ -455,6 +469,7 @@
     for (const i of run.coinsTaken) lvl.coins[i].taken = true;
     for (const i of run.itemsTaken) lvl.items[i].taken = true;
     for (const i of run.chests) { lvl.chests[i].opened = true; lvl.chests[i].open = 1; }
+    for (const i of run.secrets || []) { lvl.secrets[i].found = true; lvl.secrets[i].cover = 0; G.secrets++; }
     for (const [i, v] of run.blocks) lvl.grid[i] = v;
     G.coins = run.coins; G.gelato = run.gelato; G.foesDefeated = run.foes; G.time = run.time;
     G.treasures = run.chests.length;
@@ -528,6 +543,7 @@
     const rec = { score: score, coins: G.coins, treasures: G.treasures, gelato: G.gelato, time: G.time, char: player.char };
     G.newBest = !old || score > old.score;
     if (G.newBest) hero.cleared[id] = rec;
+    hero.cleared[id].secrets = Math.max(G.secrets, (old && old.secrets) || 0);      // 비밀 방은 제일 많이 찾은 기록
     hero.run = null;
     writeSave();
     const best = loadBest();
@@ -551,6 +567,7 @@
     $('clearStars').innerHTML = [0, 1, 2].map((i) => '<span class="s' + (i < stars ? ' on' : '') + '" style="animation-delay:' + (i * 0.22) + 's">' + starSvg(i) + '</span>').join('');
     $('stCoins').textContent = String(G.coins);
     $('stTreasure').textContent = G.treasures + '/' + G.level.totalChests;
+    $('stSecret').textContent = G.secrets + '/' + G.level.secrets.length;
     $('stGelato').textContent = String(G.gelato);
     $('stFoes').textContent = String(G.foesDefeated);
     $('stTime').textContent = fmtTime(G.time);
@@ -645,7 +662,9 @@
   /* =========================================================
      레벨 충돌 도우미
      ========================================================= */
-  function solidAt(c, r) { return G.level.isSolid(G.level.tileAt(c, r)); }
+  // 철문은 맵 칸과 따로 둔다 (저장된 칸 기록에 '닫힌 문'이 남아 갇히는 일이 없게)
+  function gateShut(c) { const b = G.level.boss; return !!b && ((c === b.cL && b.on) || (c === b.cR && !b.open)); }
+  function solidAt(c, r) { return G.level.isSolid(G.level.tileAt(c, r)) || gateShut(c); }
   function rectSolidLeftRight(l, r, t, b) {
     const c0 = Math.floor(l / TILE), c1 = Math.floor((r - 0.001) / TILE);
     const r0 = Math.floor(t / TILE), r1 = Math.floor((b - 0.001) / TILE);
@@ -752,6 +771,7 @@
 
   function respawnAtCheckpoint() {
     const p = player;
+    resetBoss();
     placePlayer(G.respawnX, G.respawnY - 2);
     p.invuln = 2.2;
     snapCamera();
@@ -922,6 +942,7 @@
       }
       if (Math.abs(it.x - p.x) < 40 && Math.abs(it.y - (p.y - p.h * 0.5)) < 48) {
         if (it.type === 'pizza') powerUp(it.x, it.y);
+        else if (it.type === 'relic') takeRelic(it.x, it.y);
         else collectGelato(it.x, it.y);
         G.spawnItems.splice(i, 1);
       }
@@ -941,6 +962,18 @@
         for (let k = 1; k <= 3; k++) after(k * 0.16, () => burst(ch.x + (k - 2) * 46, ch.y - 70, 12, ['#ffd34d', '#ff7a59', '#5fc9f3', '#8be07a', '#ff9ec2'], { up: true, spread: 2.2, speed: 340, g: 620, life: 1, size: 7, shape: 'square' }));
       }
     }
+    // ----- 비밀 방 -----
+    for (const q of lvl.secrets) {
+      if (!q.found && p.x > q.c0 * TILE && p.x < (q.c1 + 1) * TILE && p.y > q.r0 * TILE && p.y <= (q.r1 + 1) * TILE + 1) {
+        q.found = true; G.secrets++;
+        Sfx.chest(); saveRun();
+        toast('비밀 방 발견! 🤫 ' + G.secrets + '/' + lvl.secrets.length, 1800);
+        ring(p.x, p.y - 40, 130, '#ffe27a'); flashGlow(p.x, p.y - 40, 190, '#ffe27a', 0.4);
+      }
+    }
+    // ----- 보스 -----
+    touchBoss();
+    if (G.mode !== 'playing') return;
     // ----- 체크포인트 -----
     for (let i = 0; i < lvl.checkpoints.length; i++) {
       const cp = lvl.checkpoints[i];
@@ -1061,6 +1094,223 @@
     }
   }
 
+  /* =========================================================
+     보스 — 검투사 대장
+     돌진(벽에 부딪히면 어질어질) · 쿵 점프(땅 충격파) · 방패 던지기(체력 절반부터)
+     밟기 3, 불꽃 0.5 의 피해. 체력 15 — 질 때마다 3씩(최대 두 번) 줄고, 절반이 되면 젤라또를 준다.
+     ========================================================= */
+  const bossBar = $('bossBar');
+  function resetBoss() {
+    const b = G.level.boss;
+    G.shots = [];
+    bossBar.classList.add('hidden');
+    if (!b || b.dead) return;
+    if (b.on) b.lost = Math.min(2, (b.lost || 0) + 1);
+    Object.assign(b, {
+      on: false, open: false, dead: false, gift: false, hp: b.maxHp - 3 * (b.lost || 0), state: 'intro', t: 0, inv: 0, flash: 0, turn: 0, thrown: 0, walk: 0,
+      x: (b.cL + b.cR + 1) / 2 * TILE + 150, y: -160, vx: 0, vy: 0, dir: -1
+    });
+  }
+  function bossState(b, state) { b.state = state; b.t = 0; }
+  function showBossHp() { $('bossFill').style.width = Math.max(0, G.level.boss.hp / G.level.boss.maxHp * 100) + '%'; }
+  function startBoss() {
+    const b = G.level.boss;
+    if (G.story && !G.bossSeen && G.chapter.bossIntro) {      // 이야기는 처음 만날 때 한 번만
+      G.bossSeen = true;
+      player.vx = 0;
+      playStory(G.chapter.bossIntro, resumePlay);
+      return;
+    }
+    b.on = true;
+    Sfx.gate(); Sfx.roar(); shake(6);
+    $('bossName').textContent = G.chapter.bossName;
+    showBossHp();
+    bossBar.classList.remove('hidden');
+    toast('⚔️ ' + G.chapter.bossName + ' 등장!', 1800);
+  }
+  function bossLand(b, power) {
+    Sfx.boom(); shake(power); smoke(b.x, b.y, 10, 30); ring(b.x, b.y - 8, 110, '#e9d2b0');
+  }
+  function updateBoss(dt) {
+    const b = G.level.boss, p = player;
+    if (!b) return;
+    if (b.dead) { b.t += dt; return; }
+    if (!b.on) { if (p.x > (b.cL + 2) * TILE) startBoss(); return; }
+    const L0 = (b.cL + 1) * TILE + 44, R0 = b.cR * TILE - 44, floor = G.level.groundY;
+    const angry = b.hp <= b.maxHp / 2, toP = p.x < b.x ? -1 : 1;
+    b.t += dt; b.inv -= dt; b.flash -= dt;
+    if (b.state === 'intro') {
+      if (b.y < floor) {
+        b.vy += 2000 * dt; b.y = Math.min(floor, b.y + b.vy * dt);
+        if (b.y === floor) { bossLand(b, 14); b.t = 0; }
+      } else if (b.t > 0.9) bossState(b, 'walk');
+    } else if (b.state === 'walk') {
+      b.dir = toP; b.walk += dt;
+      b.x = clamp(b.x + b.dir * (angry ? 110 : 75) * dt, L0, R0);
+      if (b.t > (angry ? 0.9 : 1.4)) {
+        const plan = angry ? ['charge', 'throw', 'jump'] : ['charge', 'jump'];
+        b.next = plan[b.turn++ % plan.length];
+        bossState(b, 'warn');
+        popText(b.x, b.y - 165, '!', '#ff5a3c');
+      }
+    } else if (b.state === 'warn') {           // 공격 전에 꼭 몸을 떨며 알려 준다
+      if (b.t > (angry ? 0.6 : 0.8)) {
+        bossState(b, b.next);
+        if (b.next === 'jump') { b.vy = -900; b.vx = (clamp(p.x, L0, R0) - b.x) / 0.8; }
+        if (b.next === 'throw') b.thrown = 0;
+        if (b.next === 'charge') Sfx.roar();
+      }
+    } else if (b.state === 'charge') {
+      b.x += b.dir * (angry ? 430 : 350) * dt;
+      if (Math.random() < dt * 30) smoke(b.x - b.dir * 30, floor - 6, 1, 18);
+      if (b.x <= L0 || b.x >= R0) {
+        b.x = clamp(b.x, L0, R0);
+        bossLand(b, 12); explode(b.x + b.dir * 40, floor - 60, 0.7);
+        bossState(b, 'stun');
+      }
+    } else if (b.state === 'jump') {
+      b.vy += 2250 * dt; b.y += b.vy * dt; b.x = clamp(b.x + b.vx * dt, L0, R0);
+      if (b.y >= floor) {
+        b.y = floor;
+        bossLand(b, 13);
+        for (const d of [-1, 1]) G.shots.push({ kind: 'wave', x: b.x + d * 40, y: floor, vx: d * 250, r: 22, life: 1.7, spin: 0 });
+        bossState(b, 'rest');
+      }
+    } else if (b.state === 'throw') {
+      b.dir = toP;
+      if (b.thrown < 2 && b.t > b.thrown * 0.75) {
+        b.thrown++; Sfx.fire();
+        G.shots.push({ kind: 'shield', x: b.x + b.dir * 40, y: floor - 30, vx: b.dir * 340, r: 20, life: 3, spin: 0 });
+      }
+      if (b.t > 1.6) bossState(b, 'rest');
+    } else if (b.t > { stun: 2.1, hurt: 0.6, rest: 0.7 }[b.state]) bossState(b, 'walk');
+
+    for (let i = G.shots.length - 1; i >= 0; i--) {
+      const q = G.shots[i];
+      q.life -= dt; q.x += q.vx * dt; q.spin += dt * 16;
+      if (q.kind === 'wave' && Math.random() < dt * 40) smoke(q.x, q.y - 8, 1, 14);
+      if (q.life <= 0 || solidAt(Math.floor(q.x / TILE), GROUND_TOP_ROW - 1)) { G.shots.splice(i, 1); continue; }
+      if (p.invuln <= 0 && Math.abs(p.x - q.x) < q.r + 14 && p.y > q.y - q.r && p.y - p.h < q.y + q.r) hurtPlayer(q.x);
+      if (G.mode !== 'playing') return;
+    }
+  }
+  const bossBox = (b) => ({ l: b.x - 40, r: b.x + 40, t: b.y - 124, b: b.y });
+  function touchBoss() {
+    const b = G.level.boss, p = player;
+    if (!b || !b.on || b.dead) return;
+    const q = bossBox(b);
+    if (p.x + p.w / 2 < q.l || p.x - p.w / 2 > q.r || p.y < q.t || p.y - p.h > q.b) return;
+    if (p.vy > 60 && p.prevY <= q.t + 34) {
+      p.vy = -760; p.onGround = false; p.jumpHeld = input.jump; p.jumpsLeft = 1; p.squash = 0.2; p.y = q.t;
+      hitBoss(3);
+    } else if (p.invuln <= 0 && !['stun', 'hurt', 'intro'].includes(b.state)) hurtPlayer(b.x);
+  }
+  function hitBoss(dmg) {
+    const b = G.level.boss;
+    if (b.dead || b.state === 'intro' || (dmg > 1 && b.inv > 0)) return;
+    b.hp -= dmg; b.flash = 0.14;
+    showBossHp();
+    if (dmg > 1) {
+      b.inv = 1; Sfx.stomp(); Sfx.boom(); hitStop(0.1); shake(10);
+      flashGlow(b.x, b.y - 120, 130, '#ffffff', 0.14); ring(b.x, b.y - 120, 110, '#fff3c4'); sparks(b.x, b.y - 120, 16, '#ffd34d', 560);
+      if (b.state !== 'jump') bossState(b, 'hurt');
+      popText(b.x, b.y - 160, '콩!', '#ffe27a');
+    } else { Sfx.stomp(); shake(3); }
+    if (b.hp <= 0) killBoss(b);
+    else if (!b.gift && b.hp <= b.maxHp / 2) {
+      b.gift = true;
+      const x = (b.cL + b.cR + 1) / 2 * TILE, y = G.level.groundY - 34;
+      G.spawnItems.push({ type: 'gelato', x: x, y: y, fromY: y - 130, toY: y, state: 'emerge', t: 0 });
+      toast('대장이 화났다! 젤라또 먹고 힘내! 🍦', 1800);
+    }
+  }
+  function killBoss(b) {
+    b.dead = true; b.y = G.level.groundY; bossState(b, 'dead');
+    G.foesDefeated++; G.shots = [];
+    player.invuln = Math.max(player.invuln, 3);
+    bossBar.classList.add('hidden');
+    hitStop(0.2); G.slow = 1.1; shake(16); Sfx.roar();
+    for (let i = 0; i < 11; i++) after(0.1 + i * 0.13, () => {
+      explode(b.x + (Math.random() - 0.5) * 120, b.y - 20 - Math.random() * 110, 0.6 + Math.random() * 0.5);
+      Sfx.boom(); shake(8);
+    });
+    after(1.65, () => {
+      explode(b.x, b.y - 60, 1.8); shake(16); Sfx.clear();
+      const y = G.level.groundY - 70;
+      G.spawnItems.push({ type: 'relic', x: b.x, y: y, fromY: y + 20, toY: y, state: 'emerge', t: 0 });
+      toast('이겼다! 🎉 열쇠 조각을 주워요!', 2400);
+    });
+  }
+  function takeRelic(x, y) {
+    G.level.boss.open = true; G.level.boss.on = false;
+    Sfx.chest(); Sfx.gate();
+    flashGlow(x, y, 260, '#ffe27a', 0.6); ring(x, y, 150, '#fff3b0');
+    burst(x, y, 30, ['#ffd34d', '#fff3b0', '#ffb347', '#fff'], { up: true, spread: Math.PI * 1.8, speed: 380, g: 600, life: 1, size: 7 });
+    toast('황금 열쇠 조각 획득! 🗝️ 문이 열렸어요 ▶', 2600);
+  }
+  const onScreen = (c0, c1) => (c1 + 2) * TILE > G.camX && (c0 - 1) * TILE < G.camX + view.viewW;
+  function drawBossRoom(t) {
+    const b = G.level.boss;
+    if (!b || !onScreen(b.cL, b.cR)) return;
+    const floor = G.level.groundY;
+    // 철문 (열리면 위로 올라간다)
+    for (const [c, shut, side] of [[b.cL, b.on, 'gateL'], [b.cR, !b.open, 'gateR']]) {
+      b[side] = lerp(b[side] == null ? (shut ? 1 : 0) : b[side], shut ? 1 : 0, 0.16);
+      const x = c * TILE, h = 210, y = floor - h * b[side];
+      ctx.save();
+      ctx.fillStyle = '#8a6a48'; ctx.strokeStyle = '#3f2a17'; ctx.lineWidth = 3;
+      for (const px of [x - 16, x + TILE]) { ctx.fillRect(px, floor - 236, 16, 236); ctx.strokeRect(px, floor - 236, 16, 236); }
+      ctx.beginPath(); ctx.rect(x, floor - h, TILE, h); ctx.clip();
+      ctx.lineWidth = 7; ctx.strokeStyle = '#3c4254'; ctx.lineCap = 'butt';
+      ctx.beginPath();
+      for (let k = 8; k < TILE; k += 16) { ctx.moveTo(x + k, y - h); ctx.lineTo(x + k, y + h); }
+      for (let k = 20; k < h; k += 44) { ctx.moveTo(x, y + k); ctx.lineTo(x + TILE, y + k); }
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#b98a5c'; ctx.fillRect(x - 22, floor - 254, TILE + 44, 26);
+      ctx.strokeStyle = '#3f2a17'; ctx.lineWidth = 3; ctx.strokeRect(x - 22, floor - 254, TILE + 44, 26);
+    }
+    for (const q of G.shots) {
+      ctx.save(); ctx.translate(q.x, q.y);
+      if (q.kind === 'wave') {
+        ctx.fillStyle = 'rgba(255,226,160,.92)'; ctx.strokeStyle = '#a8650a'; ctx.lineWidth = 3;
+        const d = Math.sign(q.vx), h = 34 + Math.sin(t * 30) * 4;
+        ctx.beginPath(); ctx.moveTo(-d * 26, 0); ctx.quadraticCurveTo(d * 4, -6, d * 8, -h); ctx.quadraticCurveTo(d * 26, -h * 0.6, d * 22, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.rotate(q.spin);
+        ctx.fillStyle = '#c0392b'; ctx.strokeStyle = '#3a1f14'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(0, 0, 24, 20, 0, 0, TAU); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, 16, 13, 0, 0, TAU); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    if (!b.on || (b.dead && b.t > 1.65)) return;
+    ctx.save();
+    ctx.fillStyle = 'rgba(30,15,8,.3)'; ctx.beginPath(); ctx.ellipse(b.x, floor + 2, 50, 9, 0, 0, TAU); ctx.fill();
+    ctx.translate(b.x + (b.dead ? Math.sin(t * 60) * 4 : 0), b.y);
+    if (b.dir < 0) ctx.scale(-1, 1);
+    Foes.captain(ctx, t, b.walk, b.state === 'intro' ? (b.y < floor ? 'jump' : 'walk') : b.state);
+    if (b.flash > 0) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.8; ctx.drawImage(glowSprite('#ffffff'), -80, -150, 160, 160); }
+    ctx.restore();
+  }
+  // 비밀 방을 벽처럼 덮는 그림. 들어가는 쪽엔 금이 가 있고 가끔 반짝인다
+  function drawSecretCovers(t) {
+    for (const q of G.level.secrets) {
+      if (q.found) q.cover = Math.max(0, q.cover - 0.06);
+      if (q.cover <= 0 || !onScreen(q.c0, q.c1)) continue;
+      ctx.save(); ctx.globalAlpha = q.cover;
+      for (let c = q.c0; c <= q.c1; c++) for (let r = q.r0; r <= q.r1 + 1; r++) {
+        ctx.drawImage(G.tiles.groundFill, c * TILE, r * TILE, TILE, TILE);   // r1 + 1: 방 바닥의 풀까지 가린다
+      }
+      const ex = (q.side === 'L' ? q.c0 : q.c1) * TILE + TILE / 2, ey = q.r1 * TILE;
+      ctx.strokeStyle = 'rgba(45,25,12,.75)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(ex - 8, ey - 34); ctx.lineTo(ex + 4, ey - 14); ctx.lineTo(ex - 7, ey + 4); ctx.lineTo(ex + 8, ey + 30); ctx.moveTo(ex + 4, ey - 14); ctx.lineTo(ex + 16, ey - 20); ctx.stroke();
+      const k = (t * 0.7) % 1;
+      if (k < 0.35) { const r = 16 * Math.sin(k / 0.35 * Math.PI); ctx.drawImage(glowSprite('#ffe27a'), ex - r, ey - 12 - r, r * 2, r * 2); }
+      ctx.restore();
+    }
+  }
+
   function updateFireballs(dt) {
     for (let i = G.fireballs.length - 1; i >= 0; i--) {
       const f = G.fireballs[i];
@@ -1083,7 +1333,12 @@
       if (Math.random() < dt * 40) part({ x: f.x, y: f.y, vx: -f.vx * 0.08, vy: -20, g: -60, life: 0.3, max: 0.3, size: 4, color: Math.random() < 0.5 ? '#ffb347' : '#ffe27a', shape: 'circle' });
       // 적과 충돌
       let hit = false;
-      for (const e of G.level.enemies) {
+      const boss = G.level.boss;
+      if (boss && boss.on && !boss.dead) {
+        const q = bossBox(boss);
+        if (f.x + f.r > q.l && f.x - f.r < q.r && f.y + f.r > q.t && f.y - f.r < q.b) { explode(f.x, f.y, 0.45); hitBoss(0.5); hit = true; }
+      }
+      if (!hit) for (const e of G.level.enemies) {
         if (e.defeated) continue;
         const b = enemyBox(e);
         if (f.x + f.r > b.l && f.x - f.r < b.r && f.y + f.r > b.t && f.y - f.r < b.b) {
@@ -1127,6 +1382,8 @@
       updatePlayer(dt);
       if (G.mode !== 'playing') return;
       updateEnemies(dt);
+      updateBoss(dt);
+      if (G.mode !== 'playing') return;
       updateFireballs(dt);
       updateChests(dt);
       updateParticles(dt);
@@ -1558,6 +1815,12 @@
     for (const b of G.bg) { drawParallax(b.img, b.pf, b.y - bgY, b.w, b.h); bgBottom = Math.max(bgBottom, b.y + b.h - bgY); }
     if (isTall()) { ctx.fillStyle = '#5b4632'; ctx.fillRect(0, bgBottom - 2, view.viewW, view.viewH); }   // 배경 그림 아래 빈틈
 
+    const dusk = G.chapter.dusk;
+    if (dusk) {
+      const k = clamp((camX / TILE - dusk.from) / (dusk.to - dusk.from), 0, 1);
+      if (k > 0) { ctx.fillStyle = 'rgba(' + dusk.color + ',' + dusk.a * k + ')'; ctx.fillRect(0, 0, view.viewW, view.viewH); }
+    }
+
     ctx.save();
     ctx.translate(-Math.round(camX), -Math.round(G.camY));
 
@@ -1599,9 +1862,14 @@
     // 블록에서 나온 아이템
     for (const it of G.spawnItems) {
       if (it.type === 'pizza') Items.pizza(ctx, it.x, it.y, t);
-      else Items.gelato(ctx, it.x, it.y, t);
+      else if (it.type === 'relic') {
+        ctx.drawImage(glowSprite('#ffe27a'), it.x - 70, it.y - 70, 140, 140);
+        window.Story.key(ctx, it.x + 52 * 1.2, it.y + Math.sin(t * 4) * 5, 1.2, 0, 0);
+      } else Items.gelato(ctx, it.x, it.y, t);
     }
 
+    drawSecretCovers(t);
+    drawBossRoom(t);
     drawEnemies(t);
     drawFireballs();
     if (G.mode !== 'title') drawPlayer(t);
@@ -1657,7 +1925,8 @@
     G.t += dt;
 
     if (G.mode === 'playing' || G.mode === 'clearSeq') {
-      acc += dt;
+      if (G.slow > 0) G.slow -= dt;
+      acc += G.slow > 0 ? dt * 0.35 : dt;        // 보스를 이긴 순간은 슬로모션
       const STEP = 1 / 60;
       let n = 0;
       while (acc >= STEP && n < 5) { simulate(STEP); acc -= STEP; n++; }
