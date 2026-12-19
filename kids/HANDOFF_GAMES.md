@@ -135,13 +135,18 @@ kids/
 ## 5. `kids/rome-adventure/` — 토깽이·번개맨의 로마 탐험 (2D 액션 파일럿)
 
 - 주소: `https://thedaytravel.co.kr/kids/rome-adventure/`
-- 현재는 **1스테이지 "콜로세움의 보물" 파일럿 1개**만 있음. → 이를 로마 전역을 무대로 한 장편 다중 챕터 모험으로 확장하는 것이 대장의 핵심 지시 사항이다(아래 **6-1, 6-2** 참고).
+- **1단계(기초 공사) 완료 — 2026-12-19**: 챕터 구조·자동 저장/이어하기/챕터 선택·위아래 카메라·폰 세로 버튼 겹침 수정. 아래 "챕터 추가하는 법" 참고.
+- 플레이 가능한 맵은 아직 챕터 1 "콜로세움의 보물" 1개. → 이를 로마 전역을 무대로 한 장편 다중 챕터 모험으로 확장하는 것이 대장의 핵심 지시 사항이다(아래 **6-1, 6-2** 참고).
 
 ### 파일 역할
 - `index.html` — `<canvas id="game">`, HUD(하트·동전·보물 0/3·타이머·일시정지·소리), 타이틀(캐릭터 선택 카드), 클리어(별점·기록), 게임오버, 일시정지 오버레이, 터치 컨트롤(◀ ▶ / 🔥 FIRE / ⬆ JUMP).
 - `style.css` — `#app[data-layout="landscape|portrait"]` 로 가로/세로 UI 전환. viewport `user-scalable=no, viewport-fit=cover`.
 - `sprites.js` — `window.Sprites = { drawHero, getSprite, drawPreview, SW, SH, BASE }`, `window.Foes`, `window.Items`. 모든 캐릭터·적·아이템을 캔버스 코드로 직접 그림(외곽선 먼저 굵게 → 색 채우기). 외부 이미지 없음.
-- `level.js` — `window.Level`: 상수(`TILE=48`, `ROWS=12`, `VIEW_W=960`, `VIEW_H=540`, `GROUND_TOP_ROW=10`, 타일 타입 `T`), `buildLevel()`(170칸×12행, 지면 구멍 4곳, Zone A~E, 동전·?블록·벽돌·적·보물상자 3개·체크포인트 5곳·결승 아치 165칸), 패럴랙스 배경 캔버스(하늘·콜로세움·로마 지붕·소나무·구름 등 `buildBackground` 계열), `clouds`.
+- `level.js` — `window.Level`: 상수(`TILE=48`, `ROWS=12`, `VIEW_W=960`, `VIEW_H=540`, `GROUND_TOP_ROW=10`, 타일 타입 `T`), 챕터 목록 `chapters`(6개, 맵이 없는 챕터는 "준비 중"), `defineChapter(id, def)`, `buildLevel(chapter)`, 패럴랙스 배경 캔버스(하늘·콜로세움·로마 지붕·소나무·구름 등 `buildBackground` 계열), `clouds`.
+- `levels/ch01-colosseum.js` — 챕터 1 맵 데이터(170칸×12행, 구멍 4곳, Zone A~E, 보물상자 3개·체크포인트 5곳·결승 165칸).
+- **챕터 추가하는 법**: `levels/chNN-이름.js` 에서 `Level.defineChapter('foro', { title, clearTitle, rev, cols, rows, layers, build(b) })` → `index.html` 에 `<script>` 추가(`game.js` 앞). `rows` 가 12보다 크면 위아래로도 움직이는 맵. **이미 배포한 맵을 고치면 `rev` 를 +1** (옛 체크포인트 저장을 무시하게 함). JS·CSS를 고치면 `index.html` 의 `?v=` 도 올릴 것.
+- `story.js` — 스토리 카드 그림(`window.Story.draw`: 배경·몰라 박사·황금 열쇠 등). 글은 챕터 파일의 `intro`/`outro` 카드 배열. 챕터를 새로 시작할 때 intro, 클리어 뒤 outro. 이어하기는 intro, "한 번 더"·"처음부터"는 둘 다 생략.
+  - 큰 줄거리: **몰라 박사**가 로마의 황금 열쇠를 훔치다 여섯 조각으로 깨뜨림 → 챕터마다 한 조각씩 찾는다(챕터 1 끝에서 첫 조각, 다음은 포로 로마노).
 - `game.js` — 엔진.
   - 캐릭터: `rabbit`(토깽이) / `lightning`(번개맨). 둘 다 **2단 점프** 가능(짧게 눌러도 최소 2.8칸 높이 보정), **🔥 불꽃 발사**는 🍕 불꽃 피자(불꽃 파워)를 먹은 동안만 가능(최대 3발 동시, 0.26초 간격). 피격 시 파워 소진+무적, 그 다음은 하트 -1(하트 3개).
   - 적 3종: `soldier`(걷는 병사 — 밟거나 불꽃으로), `pigeon`(날아다니는 비둘기), `stone`(굴러오는 돌). 적은 **머리를 밟아서** 또는 불꽃으로 처치.
@@ -149,6 +154,7 @@ kids/
   - 조작: 터치 버튼은 `pointerdown/up/cancel` + `setPointerCapture`(꾹 누르기 유지), PC 키보드 `←/→` 또는 `A/D`, `Space/↑` 점프, `F` 불꽃, `P` 일시정지. 멀티터치 스크롤 방지.
   - 화면: 캔버스는 `devicePixelRatio` 최대 2, 세로면 최소 보이는 폭 720·가로면 960 기준으로 꽉 채움(레터박스 없음), `orientationchange`·`ResizeObserver` 대응.
   - 사운드: Web Audio API 합성 `Sfx`(jump, doubleJump, coin, fire, stomp, bump, brick, power, chest, gelato, hurt, fall, checkpoint, clear, over, select). `localStorage` 로 켜짐/꺼짐 저장.
+  - 통합 저장 키 `romeAdventure.save.v2`: `{ version, heroes: { rabbit: { run, cleared }, lightning: { run, cleared } } }` — **캐릭터별로 따로 저장**. `run` 은 마지막 체크포인트·동전·상자·블록 상태(체크포인트를 하나 지난 뒤부터 저장), `cleared` 는 챕터별 최고 기록(다음 챕터 해금 기준).
   - 저장 키: `romeAdventure.best.v1`(최고 기록 — 점수·동전·보물·젤라또·시간·캐릭터), `romeAdventure.sound`, `romeAdventure.char`.
   - 결과 화면: 통과 시 별점(⭐3)·기록·신기록 표시, 실패 시 체크포인트부터 재도전.
 

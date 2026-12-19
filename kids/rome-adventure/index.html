@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <title>토깽이 · 번개맨의 로마 탐험 🏛️ | 더데이트래블 키즈 아케이드</title>
 <meta name="robots" content="noindex,nofollow" />
-<meta name="description" content="토깽이(리안)와 번개맨(제이)이 함께 떠나는 2D 아케이드 로마 탐험 — 1스테이지 콜로세움의 보물" />
+<meta name="description" content="토깽이(리안)와 번개맨(제이)이 함께 떠나는 2D 아케이드 로마 탐험 — 로마 곳곳의 보물을 찾아서" />
 <meta name="theme-color" content="#2a1712" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="로마 탐험" />
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 <div id="app" data-layout="landscape">
@@ -43,7 +43,7 @@
           <span class="logo-l1">토깽이<span class="dot">·</span>번개맨의</span>
           <span class="logo-l2">로마 탐험</span>
         </h1>
-        <div class="ribbon">1스테이지 — 콜로세움의 보물</div>
+        <div class="ribbon">챕터 1 — 콜로세움의 보물</div>
 
         <div class="choose-title">누구로 출발할까? <span class="hint">카드를 눌러 골라!</span></div>
         <div class="cards">
@@ -75,11 +75,38 @@
       </div>
     </div>
 
+    <!-- ===== 이어서 하기 / 챕터 선택 ===== -->
+    <div id="heroMenu" class="overlay hidden">
+      <div class="panel">
+        <h2 class="panel-title" id="heroMenuTitle"></h2>
+        <button class="btn primary" id="btnContinue" type="button"></button>
+        <div id="chapterGrid" class="chapter-grid" aria-label="챕터 선택"></div>
+        <div class="btn-row">
+          <button class="btn" id="btnNewGame" type="button">챕터 1부터 새로 시작 🔁</button>
+          <button class="btn ghost" id="btnHeroBack" type="button">뒤로 ◀</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 스토리 카드 ===== -->
+    <div id="storyScreen" class="overlay hidden">
+      <div id="storyCard" class="panel story-card">
+        <canvas id="storyArt" width="960" height="450" aria-hidden="true"></canvas>
+        <div id="storyName" class="story-name"></div>
+        <p id="storyText" class="story-text" aria-live="polite"></p>
+        <div class="story-row">
+          <button class="btn ghost" id="btnStorySkip" type="button">건너뛰기</button>
+          <span id="storyCount"></span>
+          <button class="btn primary" id="btnStoryNext" type="button">다음 ▶</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ===== 클리어 ===== -->
     <div id="clearScreen" class="overlay hidden">
       <div class="panel clear-panel">
         <div class="panel-kicker">STAGE CLEAR!</div>
-        <h2 class="panel-title">콜로세움의 보물을<br/>찾았어요! 🎉</h2>
+        <h2 class="panel-title" id="clearTitle"></h2>
         <div id="clearStars" class="stars">⭐⭐⭐</div>
         <div class="stats">
           <div class="stat"><span>🪙</span><b id="stCoins">0</b><small>동전</small></div>
@@ -90,6 +117,7 @@
         </div>
         <div id="newBest" class="newbest hidden">🏆 신기록!</div>
         <div class="btn-row">
+          <button class="btn primary hidden" id="btnNext" type="button">다음 챕터 ▶</button>
           <button class="btn primary" id="btnAgain" type="button">한 번 더! 🔁</button>
           <button class="btn" id="btnSwitch" type="button">친구 바꾸기 🐰⚡</button>
           <button class="btn ghost" id="btnHome" type="button">타이틀 🏠</button>
@@ -137,8 +165,10 @@
   </div>
 
 </div>
-<script src="sprites.js"></script>
-<script src="level.js"></script>
-<script src="game.js"></script>
+<script src="sprites.js?v=3"></script>
+<script src="level.js?v=3"></script>
+<script src="story.js?v=3"></script>
+<script src="levels/ch01-colosseum.js?v=3"></script>
+<script src="game.js?v=3"></script>
 </body>
 </html>

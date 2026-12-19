@@ -1,5 +1,5 @@
 /* =========================================================
-   토깽이 · 번개맨의 로마 탐험 — 1스테이지: 콜로세움의 보물
+   토깽이 · 번개맨의 로마 탐험
    ========================================================= */
 :root{
   --gold:#ffc94a;
@@ -64,6 +64,7 @@ kbd{
 #app[data-layout="portrait"] .pad-left{left:calc(4vw + var(--safe-l));bottom:calc(18px + var(--safe-b));}
 #app[data-layout="portrait"] .pad-right{right:calc(4vw + var(--safe-r));bottom:calc(18px + var(--safe-b));}
 #app[data-layout="portrait"] .pad{align-items:center;gap:clamp(14px, 4vw, 40px);}
+#app[data-layout="portrait"] .pad-right{flex-direction:column;gap:14px;}   /* 세로로 쌓아야 좁은 폰에서 ▶ 를 안 가려요 */
 
 .tbtn{
   pointer-events:auto;
@@ -116,10 +117,10 @@ kbd{
 }
 .tbtn.fire span{font-size:clamp(10px, 1.35vh, 14px);letter-spacing:2px;opacity:.95;}
 #app[data-layout="portrait"] .tbtn.jump{
-  width:clamp(116px, 30vw, 176px);height:clamp(116px, 30vw, 176px);font-size:clamp(34px, 9vw, 58px);
+  width:clamp(96px, min(30vw, 17vh), 176px);height:clamp(96px, min(30vw, 17vh), 176px);font-size:clamp(34px, 9vw, 58px);
 }
 #app[data-layout="portrait"] .tbtn.fire{
-  width:clamp(92px, 23vw, 138px);height:clamp(92px, 23vw, 138px);font-size:clamp(28px, 7vw, 44px);
+  width:clamp(76px, min(23vw, 12vh), 138px);height:clamp(76px, min(23vw, 12vh), 138px);font-size:clamp(28px, 7vw, 44px);
 }
 .tbtn.fire.dim{filter:grayscale(.55) brightness(.8);opacity:.72;}
 #app[data-layout="landscape"] .tbtn{opacity:.92;}
@@ -301,7 +302,7 @@ kbd{
 }
 .panel-title{
   margin:0;font-size:clamp(22px, 4.6vh, 40px);font-weight:900;line-height:1.2;
-  color:#ffe9b0;text-shadow:0 2px 0 #6e300c, 0 4px 0 rgba(30,10,4,.8);
+  white-space:pre-line;color:#ffe9b0;text-shadow:0 2px 0 #6e300c, 0 4px 0 rgba(30,10,4,.8);
 }
 .panel-sub{margin:0;font-size:clamp(13px, 2vh, 17px);font-weight:700;color:#ffe2bd;}
 .stars{display:flex;justify-content:center;align-items:center;gap:clamp(4px,1vh,10px);line-height:1;margin-top:2px;}
@@ -343,6 +344,36 @@ kbd{
   text-shadow:none;
 }
 .btn.ghost{background:rgba(0,0,0,.28);border-color:rgba(255,201,74,.32);color:#e8cfae;}
+
+/* ---------- 스토리 카드 ---------- */
+#storyScreen{background:rgba(18,8,6,.78);}
+.story-card{width:min(94vw, 760px);padding:clamp(8px, 1.6vh, 16px);gap:clamp(4px, 1vh, 10px);cursor:pointer;}
+#storyArt{display:block;max-width:100%;max-height:50vh;border-radius:16px;border:2px solid rgba(255,201,74,.5);}
+.story-name{
+  margin-top:calc(-1 * clamp(16px, 3.4vh, 30px));position:relative;
+  padding:3px 18px;border-radius:999px;border:2.5px solid #fff0b0;background:#7a4a22;color:#fff;
+  font-size:clamp(14px, 2.4vh, 21px);font-weight:900;
+}
+.story-name[data-who="rabbit"]{background:#d94f83;}
+.story-name[data-who="lightning"]{background:#2159e0;}
+.story-name[data-who="doctor"]{background:#6b3fa0;}
+.story-text{
+  margin:0;min-height:2.9em;display:flex;align-items:center;justify-content:center;
+  white-space:pre-line;word-break:keep-all;line-height:1.45;font-size:clamp(17px, 3.1vh, 27px);font-weight:800;color:#fff3d6;
+}
+.story-row{display:flex;align-items:center;justify-content:space-between;width:100%;color:#d9bfa0;font-weight:800;}
+
+/* ---------- 챕터 선택 ---------- */
+.chapter-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:clamp(5px, 1.2vh, 10px);width:100%;}
+.chapter-card{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 4px;
+  border-radius:16px;background:linear-gradient(180deg,#5a3325,#3a1e15);border:2.5px solid rgba(255,201,74,.65);
+}
+.chapter-card span{font-size:clamp(20px, 3.4vh, 32px);line-height:1.1;}
+.chapter-card b{word-break:keep-all;font-size:clamp(12px, 1.9vh, 17px);color:#fff3cf;}
+.chapter-card small{font-size:clamp(10px, 1.5vh, 13px);font-weight:700;color:#ffd98f;}
+.chapter-card:active{transform:scale(.97);}
+.chapter-card:disabled{opacity:.5;border-color:rgba(255,201,74,.25);cursor:default;}
 
 /* ---------- 작은 화면 보정 ---------- */
 @media (max-height: 480px){

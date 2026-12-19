@@ -5,7 +5,7 @@
   'use strict';
 
   const L = window.Level;
-  const { TILE, ROWS, VIEW_W, VIEW_H, GROUND_TOP_ROW, T, buildLevel, clouds } = L;
+  const { TILE, ROWS, VIEW_W, VIEW_H, GROUND_TOP_ROW, T, buildLevel, chapters, clouds } = L;
   const Sprites = window.Sprites, Foes = window.Foes, Items = window.Items;
 
   const $ = (id) => document.getElementById(id);
@@ -17,10 +17,10 @@
   const btnLeft = $('btnLeft'), btnRight = $('btnRight'), btnJump = $('btnJump'), btnFire = $('btnFire');
   const cardRabbit = $('cardRabbit'), cardLightning = $('cardLightning');
   const prevRabbit = $('prevRabbit'), prevLightning = $('prevLightning');
-  const bestLine = $('bestLine');
+  const bestLine = $('bestLine'), heroMenu = $('heroMenu'), storyScreen = $('storyScreen');
   const soundBtn = $('soundBtn'), soundBtnTitle = $('soundBtnTitle');
 
-  const LS_BEST = 'romeAdventure.best.v1', LS_SOUND = 'romeAdventure.sound', LS_CHAR = 'romeAdventure.char';
+  const LS_BEST = 'romeAdventure.best.v1', LS_SOUND = 'romeAdventure.sound', LS_CHAR = 'romeAdventure.char', LS_SAVE = 'romeAdventure.save.v2';
   const TAU = Math.PI * 2;
   const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
   const lerp = (a, b, k) => a + (b - a) * k;
@@ -143,8 +143,21 @@
     const viewW = cw / scale, viewH = ch / scale;
     const anchor = 0.86;                        // 지면이 화면 아래쪽 어디쯤 오는지
     const camY = GROUND_TOP_ROW * TILE - viewH * anchor;
-    view = { cw, ch, dpr, scale, viewW, viewH, camY };
+    view = { cw, ch, dpr, scale, viewW, viewH, camY };   // camY: 기본 높이(12줄) 맵 기준
+    if (G.level) snapCamera();
   }
+
+  /* ---------- 카메라 ---------- */
+  const isTall = () => G.level.rows > ROWS;
+  const baseCamY = () => view.camY + G.level.groundY - GROUND_TOP_ROW * TILE;
+  function cameraTarget() {
+    const base = baseCamY();
+    return {
+      x: clamp(player.x - view.viewW * 0.42, 0, Math.max(0, G.level.width - view.viewW)),
+      y: isTall() ? clamp(player.y - view.viewH * 0.6, Math.min(0, base), base) : base
+    };
+  }
+  function snapCamera() { const c = cameraTarget(); G.camX = c.x; G.camY = c.y; }
   window.addEventListener('resize', resizeCanvas);
   window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
   if (window.ResizeObserver) { try { new ResizeObserver(resizeCanvas).observe(gameArea); } catch (e) {} }
@@ -155,7 +168,7 @@
   const G = {
     mode: 'title',               // title | playing | paused | clearSeq | clear | over
     t: 0, time: 0,
-    level: null, camX: 0, respawnX: 0, respawnY: GROUND_TOP_ROW * TILE,
+    chapter: null, level: null, camX: 0, camY: 0, respawnX: 0, respawnY: GROUND_TOP_ROW * TILE,
     coins: 0, gelato: 0, treasures: 0, foesDefeated: 0,
     checkpointIdx: -1,
     shake: 0, clearT: 0, flagRaise: 0, confettiT: 0,
@@ -245,15 +258,17 @@
   /* =========================================================
      게임 시작 / 리셋 / 화면 전환
      ========================================================= */
-  function buildFreshLevel() {
-    G.level = buildLevel();
+  function buildFreshLevel(chapter) {
+    if (G.chapter !== chapter) {
+      G.chapter = chapter;
+      G.bg = chapter.layers.map((l) => ({ img: L[l.make](), pf: l.pf, y: l.bottom - l.h, w: l.w, h: l.h }));
+    }
+    G.level = buildLevel(chapter);
     G.coins = 0; G.gelato = 0; G.treasures = 0; G.foesDefeated = 0;
     G.time = 0; G.checkpointIdx = -1;
     G.bumps = []; G.particles = []; G.fireballs = []; G.spawnItems = []; G.floatCoins = [];
     G.shake = 0; G.clearT = 0; G.flagRaise = 0; G.confettiT = 0;
-    for (const c of G.level.chests) { c.open = 0; c.opened = false; c.sparkle = 0; }
-    for (const cp of G.level.checkpoints) cp.active = false;
-    G.respawnX = G.level.startX; G.respawnY = GROUND_TOP_ROW * TILE;
+    G.respawnX = G.level.startX; G.respawnY = G.level.startY;
   }
 
   function placePlayer(x, y) {
@@ -263,27 +278,68 @@
     p.invuln = 0; p.hurtT = 0; p.fireAnim = 0; p.walkT = 0;
   }
 
-  function startGame(char) {
+  /* ---------- 스토리 카드 ---------- */
+  const story = { cards: [], i: 0, t: 0, done: null };
+  function playStory(cards, done) {
+    G.mode = 'story';
+    hud.classList.add('hidden'); controls.classList.add('hidden');
+    storyScreen.classList.remove('hidden');
+    story.cards = cards; story.done = done;
+    showCard(0);
+  }
+  function showCard(i) {
+    const card = story.cards[i], who = card.who === 'pal' ? (player.char === 'rabbit' ? 'lightning' : 'rabbit') : card.who === 'hero' ? player.char : card.who;
+    story.i = i; story.t = 0;
+    $('storyName').textContent = { rabbit: '🐰 토깽이', lightning: '⚡ 번개맨', doctor: '🎩 몰라 박사', narr: '📖 이야기' }[who];
+    $('storyName').dataset.who = who;
+    $('storyText').textContent = card.text;
+    $('storyCount').textContent = (i + 1) + ' / ' + story.cards.length;
+    $('btnStoryNext').textContent = i === story.cards.length - 1 ? '좋아! ▶' : '다음 ▶';
+    if (card.sfx) Sfx[card.sfx](); else Sfx.select();
+  }
+  function nextCard() {
+    if (G.mode !== 'story' || story.t < 0.25) return;      // 연달아 눌러 카드를 놓치지 않게
+    if (story.i < story.cards.length - 1) showCard(story.i + 1); else endStory();
+  }
+  function endStory() {
+    if (G.mode !== 'story') return;
+    storyScreen.classList.add('hidden');
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    story.done();
+  }
+
+  // run 을 주면 그 저장 기록의 체크포인트부터 이어서 시작, again: 바로 다시 하기(이야기 생략)
+  function startGame(char, chapter, run, again) {
+    chapter = chapter || chapters[0];
     G.selectedChar = char; G.lastChar = char; player.char = char;
     try { localStorage.setItem(LS_CHAR, char); } catch (e) {}
-    buildFreshLevel();
-    placePlayer(G.level.startX, GROUND_TOP_ROW * TILE);
+    buildFreshLevel(chapter);
+    if (run) restoreRun(run);
+    placePlayer(G.respawnX, G.respawnY);
     player.hearts = 3; player.powered = false; player.invuln = 1.0;
-    G.mode = 'playing';
-    G.camX = clamp(player.x - view.viewW * 0.42, 0, Math.max(0, G.level.width - view.viewW));
+    G.story = !again;
+    snapCamera();
     input.left = input.right = input.jump = false; jumpBuf = 0; fireBuf = 0; fireCd = 0;
-    titleScreen.classList.add('hidden'); clearScreen.classList.add('hidden');
+    titleScreen.classList.add('hidden'); heroMenu.classList.add('hidden'); clearScreen.classList.add('hidden');
     overScreen.classList.add('hidden'); pauseScreen.classList.add('hidden');
-    hud.classList.remove('hidden'); controls.classList.remove('hidden');
     renderHearts(); updateHud(); setPowerBadge();
     Sfx.unlock(); Sfx.select();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-    toast(char === 'rabbit' ? '토깽이 출발! 🐰 콜로세움으로!' : '번개맨 출발! ⚡ 콜로세움으로!', 1800);
+    const go = () => {
+      G.mode = 'playing';
+      hud.classList.remove('hidden'); controls.classList.remove('hidden');
+      toast((char === 'rabbit' ? '토깽이 🐰 ' : '번개맨 ⚡ ') + chapter.place + (run ? ' 이어서 출발!' : ' 출발!'), 1800);
+    };
+    if (chapter.intro && !run && !again) playStory(chapter.intro, go); else go();
   }
 
   function goTitle() {
+    saveRun();
     G.mode = 'title';
+    buildFreshLevel(chapters[0]);
+    snapCamera();
     clearScreen.classList.add('hidden'); overScreen.classList.add('hidden'); pauseScreen.classList.add('hidden');
+    heroMenu.classList.add('hidden');
     hud.classList.add('hidden'); controls.classList.add('hidden');
     titleScreen.classList.remove('hidden');
     input.left = input.right = input.jump = false;
@@ -293,6 +349,7 @@
 
   function togglePause(force) {
     if (G.mode === 'playing') {
+      saveRun();
       G.mode = 'paused'; pauseScreen.classList.remove('hidden');
       input.left = input.right = input.jump = false;
     } else if (G.mode === 'paused' && force !== 'no') {
@@ -310,18 +367,107 @@
     player.invuln = 2;
     G.fireballs = [];
     renderHearts(); setPowerBadge();
-    G.camX = clamp(player.x - view.viewW * 0.42, 0, Math.max(0, G.level.width - view.viewW));
+    snapCamera();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     toast('체크포인트에서 다시 출발! 💪', 1400);
   }
 
   function gameOver() {
+    saveRun();
     G.mode = 'over';
     Sfx.over();
     overScreen.classList.remove('hidden');
     controls.classList.add('hidden');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
+
+  /* ---------- 진행 저장 (친구마다 따로 — 한 태블릿을 둘이 써도 안 섞이게) ----------
+     { version: 2, heroes: { rabbit: { run, cleared }, lightning: { run, cleared } } }
+     run: 하던 챕터의 마지막 체크포인트 · cleared: { 챕터id: 최고 기록 } */
+  let save = loadSave();
+  function loadSave() {
+    const heroes = { rabbit: { run: null, cleared: {} }, lightning: { run: null, cleared: {} } };
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(LS_SAVE) || 'null'); } catch (e) {}
+    if (raw && raw.version === 2 && raw.heroes) {
+      for (const h in heroes) {
+        const r = raw.heroes[h];
+        if (r) heroes[h] = { run: r.run || null, cleared: r.cleared || {} };
+      }
+    } else {
+      // 예전 버전에서 이미 깬 콜로세움은 깬 것으로 인정
+      const b = loadBest();
+      if (b && heroes[b.char]) heroes[b.char].cleared.colosseum = b;
+    }
+    return { version: 2, heroes: heroes };
+  }
+  function writeSave() {
+    save.updatedAt = Date.now();
+    try { localStorage.setItem(LS_SAVE, JSON.stringify(save)); return true; } catch (e) { return false; }
+  }
+  const takenIdx = (list, key) => list.reduce((a, o, i) => { if (o[key]) a.push(i); return a; }, []);
+  // 체크포인트를 지난 뒤에만 저장 → 실수로 새로 시작해도 예전 기록이 바로 지워지지 않아요
+  function saveRun() {
+    if (!['playing', 'paused', 'over'].includes(G.mode) || G.checkpointIdx < 0) return false;
+    const lvl = G.level, blocks = [];
+    lvl.grid.forEach((v, i) => { if (v !== lvl.grid0[i]) blocks.push([i, v]); });
+    save.heroes[player.char].run = {
+      chapterId: G.chapter.id, rev: G.chapter.rev, checkpoint: G.checkpointIdx,
+      coins: G.coins, gelato: G.gelato, foes: G.foesDefeated, time: G.time,
+      coinsTaken: takenIdx(lvl.coins, 'taken'), itemsTaken: takenIdx(lvl.items, 'taken'),
+      chests: takenIdx(lvl.chests, 'opened'), blocks: blocks
+    };
+    return writeSave();
+  }
+  function restoreRun(run) {
+    const lvl = G.level, cp = lvl.checkpoints[run.checkpoint];
+    for (const i of run.coinsTaken) lvl.coins[i].taken = true;
+    for (const i of run.itemsTaken) lvl.items[i].taken = true;
+    for (const i of run.chests) { lvl.chests[i].opened = true; lvl.chests[i].open = 1; }
+    for (const [i, v] of run.blocks) lvl.grid[i] = v;
+    G.coins = run.coins; G.gelato = run.gelato; G.foesDefeated = run.foes; G.time = run.time;
+    G.treasures = run.chests.length;
+    cp.active = true; G.checkpointIdx = run.checkpoint;
+    G.respawnX = cp.x; G.respawnY = cp.y;
+  }
+  const isUnlocked = (char, i) => i === 0 || !!save.heroes[char].cleared[chapters[i - 1].id];
+  // 이어할 수 있는 기록 (맵이 바뀌었으면 못 씀)
+  function usableRun(char) {
+    const run = save.heroes[char].run;
+    const ch = run && chapters.find((c) => c.id === run.chapterId && c.build);
+    return ch && ch.rev === run.rev ? { run: run, chapter: ch } : null;
+  }
+  window.addEventListener('pagehide', saveRun);
+
+  /* ---------- 친구별 모험 메뉴 (이어서 하기 · 챕터 선택 · 새로 시작) ---------- */
+  function openHero(char) {
+    selectCard(char);
+    const hero = save.heroes[char], cont = usableRun(char);
+    if (!cont && !Object.keys(hero.cleared).length) { startGame(char); return; }   // 처음이면 바로 출발
+    $('heroMenuTitle').textContent = char === 'rabbit' ? '토깽이의 모험 🐰' : '번개맨의 모험 ⚡';
+    const btnC = $('btnContinue');
+    btnC.classList.toggle('hidden', !cont);
+    if (cont) {
+      btnC.textContent = '이어서 하기 ▶ ' + cont.chapter.place + ' 🚩' + (cont.run.checkpoint + 1);
+      btnC.onclick = () => startGame(char, cont.chapter, cont.run);
+    }
+    $('btnNewGame').onclick = () => startGame(char);
+    const grid = $('chapterGrid');
+    grid.innerHTML = '';
+    chapters.forEach((ch, i) => {
+      const open = ch.build && isUnlocked(char, i), rec = hero.cleared[ch.id];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chapter-card'; b.disabled = !open;
+      b.innerHTML = '<span>' + (open ? ch.icon : '🔒') + '</span><b>' + ch.no + '. ' + ch.place + '</b><small>' +
+        (rec ? '⭐'.repeat(starsFor(rec.treasures)) : open ? '도전!' : ch.build ? '앞 챕터를 깨면 열려요' : '준비 중') + '</small>';
+      b.addEventListener('click', () => startGame(char, ch));
+      grid.appendChild(b);
+    });
+    titleScreen.classList.add('hidden');
+    heroMenu.classList.remove('hidden');
+  }
+  function closeHero() { heroMenu.classList.add('hidden'); titleScreen.classList.remove('hidden'); }
+  const starsFor = (treasures) => 1 + (treasures >= 2 ? 1 : 0) + (treasures >= 3 ? 1 : 0);
 
   /* ---------- 기록 ---------- */
   function loadBest() { try { return JSON.parse(localStorage.getItem(LS_BEST) || 'null'); } catch (e) { return null; } }
@@ -335,6 +481,7 @@
 
   /* ---------- 클리어 ---------- */
   function beginClear() {
+    recordClear();
     G.mode = 'clearSeq'; G.clearT = 0; G.flagRaise = 0; G.confettiT = 0;
     player.vx = 0; player.vy = 0;
     input.left = input.right = input.jump = false;
@@ -343,9 +490,28 @@
     burst(player.x, player.y - 50, 26, ['#ffd34d', '#ff7a59', '#5fc9f3', '#8be07a', '#ff9ec2', '#fff'], { up: true, spread: Math.PI * 1.8, speed: 380, g: 800, life: 0.9, size: 7 });
   }
 
+  // 도착하자마자 저장 (축하 화면 도중에 앱을 꺼도 깬 기록이 남게)
+  function recordClear() {
+    const hero = save.heroes[player.char], id = G.chapter.id, old = hero.cleared[id];
+    const score = G.coins + G.treasures * 25 + G.gelato * 10 + Math.max(0, 300 - Math.floor(G.time)) * 0.2;
+    const rec = { score: score, coins: G.coins, treasures: G.treasures, gelato: G.gelato, time: G.time, char: player.char };
+    G.newBest = !old || score > old.score;
+    if (G.newBest) hero.cleared[id] = rec;
+    hero.run = null;
+    writeSave();
+    const best = loadBest();
+    if (id === 'colosseum' && (!best || score > best.score)) {
+      try { localStorage.setItem(LS_BEST, JSON.stringify(rec)); } catch (e) {}
+    }
+  }
+
   function showClear() {
     G.mode = 'clear';
-    const stars = 1 + (G.treasures >= 2 ? 1 : 0) + (G.treasures >= 3 ? 1 : 0);
+    const stars = starsFor(G.treasures);
+    const next = chapters[chapters.indexOf(G.chapter) + 1];
+    $('clearTitle').textContent = G.chapter.clearTitle;
+    $('btnNext').classList.toggle('hidden', !(next && next.build));
+    $('btnNext').onclick = () => startGame(player.char, next);
     const starSvg = (i) => '<svg viewBox="0 0 24 24"><defs><linearGradient id="sg' + i + '" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#fff6b8"/><stop offset="0.5" stop-color="#ffd23f"/><stop offset="1" stop-color="#ef8a1a"/>' +
       '</linearGradient></defs><path d="M12 1.6l3.15 6.6 7.25.95-5.3 5 1.35 7.15L12 17.75l-6.45 3.55 1.35-7.15-5.3-5 7.25-.95z" ' +
@@ -353,17 +519,11 @@
       '<path d="M12 4.6l2.05 4.3 1.2-3.6z" fill="rgba(255,255,255,.55)"/></svg>';
     $('clearStars').innerHTML = [0, 1, 2].map((i) => '<span class="s' + (i < stars ? ' on' : '') + '" style="animation-delay:' + (i * 0.22) + 's">' + starSvg(i) + '</span>').join('');
     $('stCoins').textContent = String(G.coins);
-    $('stTreasure').textContent = G.treasures + '/3';
+    $('stTreasure').textContent = G.treasures + '/' + G.level.totalChests;
     $('stGelato').textContent = String(G.gelato);
     $('stFoes').textContent = String(G.foesDefeated);
     $('stTime').textContent = fmtTime(G.time);
-    const score = G.coins + G.treasures * 25 + G.gelato * 10 + Math.max(0, 300 - Math.floor(G.time)) * 0.2;
-    const best = loadBest();
-    const nb = $('newBest');
-    if (!best || score > best.score) {
-      try { localStorage.setItem(LS_BEST, JSON.stringify({ score: score, coins: G.coins, treasures: G.treasures, gelato: G.gelato, time: G.time, char: player.char })); } catch (e) {}
-      nb.classList.remove('hidden');
-    } else nb.classList.add('hidden');
+    $('newBest').classList.toggle('hidden', !G.newBest);
     clearScreen.classList.remove('hidden');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
@@ -379,9 +539,15 @@
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(code)) e.preventDefault();
     if (e.repeat) return;
     if (G.mode === 'title') {
-      if (code === 'Enter' || code === 'Space') { startGame(G.selectedChar); return; }
+      if (!heroMenu.classList.contains('hidden')) { if (code === 'Escape') closeHero(); return; }
+      if (code === 'Enter' || code === 'Space') { e.preventDefault(); openHero(G.selectedChar); return; }
       if (code === 'ArrowLeft' || code === 'KeyA') selectCard('rabbit', true);
       if (code === 'ArrowRight' || code === 'KeyD') selectCard('lightning', true);
+      return;
+    }
+    if (G.mode === 'story') {
+      if (['Enter', 'Space', 'ArrowRight'].includes(code)) { e.preventDefault(); nextCard(); }
+      if (code === 'Escape') endStory();
       return;
     }
     if (code === 'KeyP' || code === 'Escape') { togglePause(); return; }
@@ -427,13 +593,16 @@
     cardLightning.classList.toggle('sel', char === 'lightning');
     if (!silent) Sfx.select();
   }
-  cardRabbit.addEventListener('click', () => { selectCard('rabbit'); startGame('rabbit'); });
-  cardLightning.addEventListener('click', () => { selectCard('lightning'); startGame('lightning'); });
+  cardRabbit.addEventListener('click', () => openHero('rabbit'));
+  cardLightning.addEventListener('click', () => openHero('lightning'));
+  $('storyCard').addEventListener('click', nextCard);
+  $('btnStorySkip').addEventListener('click', (e) => { e.stopPropagation(); endStory(); });
+  $('btnHeroBack').addEventListener('click', closeHero);
   $('pauseBtn').addEventListener('click', () => togglePause());
   $('btnResume').addEventListener('click', () => togglePause());
-  $('btnRestart').addEventListener('click', () => { pauseScreen.classList.add('hidden'); startGame(player.char); });
+  $('btnRestart').addEventListener('click', () => { pauseScreen.classList.add('hidden'); startGame(player.char, G.chapter, null, true); });
   $('btnPauseHome').addEventListener('click', goTitle);
-  $('btnAgain').addEventListener('click', () => startGame(player.char));
+  $('btnAgain').addEventListener('click', () => startGame(player.char, G.chapter, null, true));
   $('btnSwitch').addEventListener('click', goTitle);
   $('btnHome').addEventListener('click', goTitle);
   $('btnRetry').addEventListener('click', retryFromCheckpoint);
@@ -463,7 +632,7 @@
   function addBump(c, r) { G.bumps.push({ c: c, r: r, t: 0 }); }
 
   function bumpBlock(c, r) {
-    if (c < 0 || c >= G.level.cols || r < 0 || r >= ROWS) return;
+    if (c < 0 || c >= G.level.cols || r < 0 || r >= G.level.rows) return;
     const lvl = G.level, i = lvl.idx(c, r), tv = lvl.grid[i];
     const cx = (c + 0.5) * TILE, cy = r * TILE;
     if (tv === T.QBLOCK) {
@@ -549,8 +718,13 @@
     const p = player;
     placePlayer(G.respawnX, G.respawnY - 2);
     p.invuln = 2.2;
-    G.camX = clamp(p.x - view.viewW * 0.42, 0, Math.max(0, G.level.width - view.viewW));
+    snapCamera();
     toast('다시 출발! 💪', 1200);
+  }
+
+  // 깃발·도착점에 닿았는지. 위아래로 긴 맵은 다른 층을 지날 때 잘못 눌리지 않게 가까이 있을 때만
+  function reached(x, y) {
+    return isTall() ? Math.abs(player.x - x) < 40 && Math.abs(player.y - y) < 4 * TILE : player.x > x;
   }
 
   function updatePlayer(dt) {
@@ -650,7 +824,7 @@
     if (p.onGround && !wasGround && p.vy === 0) puff(p.x, p.y, '#e9d2b0', 3);
 
     // 낙하
-    if (p.y > 640) {
+    if (p.y > lvl.height + 64) {
       Sfx.fall();
       p.hearts--; renderHearts(true);
       if (p.hearts <= 0) { gameOver(); return; }
@@ -706,6 +880,7 @@
         ch.opened = true; ch.sparkle = 1; G.treasures++; updateHud();
         Sfx.chest();
         toast('보물상자 발견! 📦 ' + G.treasures + '/' + lvl.totalChests, 1600);
+        saveRun();
         burst(ch.x, ch.y - 30, 24, ['#ffd34d', '#fff3b0', '#ffb347', '#fff'], { up: true, spread: Math.PI * 1.7, speed: 320, g: 600, life: 0.9, size: 6 });
         popText(ch.x, ch.y - 64, '보물 +1', '#ffe27a');
       }
@@ -713,11 +888,11 @@
     // ----- 체크포인트 -----
     for (let i = 0; i < lvl.checkpoints.length; i++) {
       const cp = lvl.checkpoints[i];
-      if (!cp.active && p.x > cp.x) {
+      if (i > G.checkpointIdx && reached(cp.x, cp.y)) {
         for (const o of lvl.checkpoints) o.active = false;
         cp.active = true; G.checkpointIdx = i;
-        G.respawnX = cp.x; G.respawnY = GROUND_TOP_ROW * TILE;
-        Sfx.checkpoint(); toast('체크포인트! 🚩', 1100);
+        G.respawnX = cp.x; G.respawnY = cp.y;
+        Sfx.checkpoint(); toast(saveRun() ? '체크포인트! 🚩 저장했어요' : '체크포인트! 🚩', 1100);
         burst(cp.x, cp.y - 90, 12, ['#5fc9f3', '#ffd34d', '#fff'], { speed: 200, life: 0.6, g: 400, size: 5 });
       }
     }
@@ -740,7 +915,9 @@
     }
 
     // ----- 끝 지점 -----
-    if (p.x >= lvl.finishX) beginClear();
+    if (reached(lvl.finishX, lvl.finishY)) beginClear();
+
+    if (p.onGround && Math.abs(p.vx) > 30) p.walkT += dt * (0.7 + Math.abs(p.vx) / 300 * 0.7);
 
     // 발밑 먼지
     if (p.onGround && Math.abs(p.vx) > 150 && Math.random() < dt * 18) {
@@ -806,7 +983,6 @@
         // 벽을 만나면 돌기
         const aheadC = Math.floor((e.x + e.dir * 22) / TILE);
         if (solidAt(aheadC, Math.floor((e.y - 20) / TILE))) e.dir *= -1;
-        e.y = GROUND_TOP_ROW * TILE;
       } else if (e.type === 'pigeon') {
         const tt = G.time * 0.9 + e.phase;
         const nx = e.ax + Math.sin(tt) * e.range;
@@ -817,7 +993,6 @@
         const nx = e.x + e.dir * e.vx * dt;
         if (nx < e.minX) { e.x = e.minX; e.dir = 1; } else if (nx > e.maxX) { e.x = e.maxX; e.dir = -1; } else e.x = nx;
         e.roll += (e.dir * e.vx * dt) / 23;
-        e.y = GROUND_TOP_ROW * TILE;
         if (Math.random() < dt * 10) part({ x: e.x - e.dir * 16, y: e.y - 4, vx: -e.dir * 60, vy: -30 - Math.random() * 40, g: 200, life: 0.35, max: 0.4, size: 3.5, color: '#d9c4a4', shape: 'circle' });
       }
     }
@@ -887,8 +1062,9 @@
       updateChests(dt);
       updateParticles(dt);
       // 카메라
-      const target = clamp(player.x - view.viewW * 0.42, 0, Math.max(0, G.level.width - view.viewW));
-      G.camX += (target - G.camX) * Math.min(1, dt * 9);
+      const target = cameraTarget();
+      G.camX += (target.x - G.camX) * Math.min(1, dt * 9);
+      G.camY += (target.y - G.camY) * Math.min(1, dt * 7);
       if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 30);
       updateHud();
     } else if (G.mode === 'clearSeq') {
@@ -905,15 +1081,17 @@
         const cx = G.camX + Math.random() * view.viewW;
         burst(cx, -10, 8, ['#ffd34d', '#ff7a59', '#5fc9f3', '#8be07a', '#ff9ec2', '#ffffff'], { speed: 120, g: 140, life: 2.2, size: 6, shape: 'square' });
       }
-      if (G.clearT > 2.1) showClear();
+      if (G.clearT > 2.1) {
+        if (G.chapter.outro && G.story) playStory(G.chapter.outro, showClear); else showClear();
+      }
     }
   }
 
   /* =========================================================
      렌더링
      ========================================================= */
-  function drawSky(t) {
-    const vw = view.viewW, vh = view.viewH, cy0 = view.camY;
+  function drawSky(t, cy0) {
+    const vw = view.viewW, vh = view.viewH;
     const fr = (wy) => clamp((wy - cy0) / vh, 0, 1);
     const g1 = ctx.createLinearGradient(0, 0, 0, vh);
     g1.addColorStop(0, '#2e84c9');
@@ -983,11 +1161,11 @@
     const c0 = Math.max(0, Math.floor(camX / TILE) - 1);
     const c1 = Math.min(lvl.cols - 1, Math.ceil((camX + view.viewW) / TILE) + 1);
     for (let c = c0; c <= c1; c++) {
-      for (let r = 0; r < ROWS; r++) {
+      for (let r = 0; r < lvl.rows; r++) {
         const tv = lvl.grid[r * lvl.cols + c];
         if (!tv) continue;
         let img;
-        if (tv === T.GROUND) img = (r === GROUND_TOP_ROW) ? G.tiles.groundTop : G.tiles.groundFill;
+        if (tv === T.GROUND) img = (lvl.tileAt(c, r - 1) !== T.GROUND) ? G.tiles.groundTop : G.tiles.groundFill;
         else if (tv === T.PLAT) img = G.tiles.plat;
         else if (tv === T.BRICK) img = G.tiles.brick;
         else if (tv === T.COINBRICK) img = G.tiles.coinbrick;
@@ -1020,9 +1198,9 @@
         }
       }
       // 지면 단면 연장 (화면 아래까지 흙·석재를 이어 그린다)
-      if (lvl.grid[(ROWS - 1) * lvl.cols + c] === T.GROUND) {
-        const extraRow = Math.ceil((view.camY + view.viewH) / TILE);
-        for (let r = ROWS; r <= extraRow; r++) ctx.drawImage(G.tiles.groundFill, c * TILE, r * TILE, TILE, TILE);
+      if (lvl.grid[(lvl.rows - 1) * lvl.cols + c] === T.GROUND) {
+        const extraRow = Math.ceil((G.camY + view.viewH) / TILE);
+        for (let r = lvl.rows; r <= extraRow; r++) ctx.drawImage(G.tiles.groundFill, c * TILE, r * TILE, TILE, TILE);
       }
     }
   }
@@ -1060,7 +1238,7 @@
     }
 
     // ---- 결승 트라이엄프 아치 + 체커 깃발 ----
-    const fx = lvl.finishX, base = GROUND_TOP_ROW * TILE;
+    const fx = lvl.finishX, base = lvl.finishY;
     const ax = fx + 104;
     ctx.save();
     // 아치
@@ -1194,7 +1372,6 @@
     else if (p.fireAnim > 0) { pose = 'fire'; f = 0; }
     else if (!p.onGround) { pose = p.vy < 0 ? 'jump' : 'fall'; f = 0; }
     else if (Math.abs(p.vx) > 30) {
-      p.walkT += (1 / 60) * (0.7 + Math.abs(p.vx) / 300 * 0.7);
       pose = 'walk'; f = Math.floor(p.walkT * 10) % 6;
     } else pose = 'idle';
 
@@ -1261,20 +1438,22 @@
     const sy = G.shake > 0 ? (Math.random() - 0.5) * G.shake : 0;
     ctx.translate(sx, sy);
 
-    drawSky(t);
-    drawParallax(G.bg.colosseum, 0.17, 470 - 420 - view.camY, 1920, 420);
-    drawParallax(G.bg.pines, 0.36, 488 - 460 - view.camY, 1920, 460);
-    drawParallax(G.bg.near, 0.62, 496 - 280 - view.camY, 1440, 280);
+    // 배경은 위아래로 1/4 만 따라 움직인다 (기본 높이 맵에서는 bgY === view.camY)
+    const bgY = view.camY + (G.camY - baseCamY()) * 0.25;
+    drawSky(t, bgY);
+    let bgBottom = 0;
+    for (const b of G.bg) { drawParallax(b.img, b.pf, b.y - bgY, b.w, b.h); bgBottom = Math.max(bgBottom, b.y + b.h - bgY); }
+    if (isTall()) { ctx.fillStyle = '#5b4632'; ctx.fillRect(0, bgBottom - 2, view.viewW, view.viewH); }   // 배경 그림 아래 빈틈
 
     ctx.save();
-    ctx.translate(-Math.round(camX), -Math.round(view.camY));
+    ctx.translate(-Math.round(camX), -Math.round(G.camY));
 
     // 구덩이 어두운 속 (화면 맨 아래까지)
-    const bottomWorld = view.camY + view.viewH + 8;
-    const pitG = ctx.createLinearGradient(0, 480, 0, 600);
+    const bottomWorld = G.camY + view.viewH + 8, pitY = lvl.groundY;
+    const pitG = ctx.createLinearGradient(0, pitY, 0, pitY + 120);
     pitG.addColorStop(0, '#3a2116'); pitG.addColorStop(0.5, '#22130d'); pitG.addColorStop(1, '#120a07');
     ctx.fillStyle = pitG;
-    ctx.fillRect(Math.max(0, camX - 20), 480, view.viewW + 40, Math.max(40, bottomWorld - 480));
+    ctx.fillRect(Math.max(0, camX - 20), pitY, view.viewW + 40, Math.max(40, bottomWorld - pitY));
 
     drawCheckpointsAndFinish(t);
     drawTiles(camX);
@@ -1379,6 +1558,10 @@
     }
     if (G.mode === 'title') drawPreviews(dt);
     render();
+    if (G.mode === 'story') {
+      story.t += dt;
+      window.Story.draw($('storyArt'), story.cards[story.i], story.t, player.char, G.bg[0].img);
+    }
   }
 
   /* =========================================================
@@ -1388,8 +1571,7 @@
     applyLayout();
     // 배경·타일 프리렌더
     G.tiles = L.makeTiles();
-    G.bg = { colosseum: L.makeColosseum(), pines: L.makePines(), near: L.makeNear() };
-    buildFreshLevel();
+    buildFreshLevel(chapters[0]);
     resizeCanvas();
 
     let savedChar = 'rabbit';
@@ -1406,7 +1588,7 @@
   }
 
   // 디버그/테스트용 훅
-  window.__rome = { G, player, input, startGame, goTitle, togglePause, Sfx, bumpBlock, tryFire, get view() { return view; } };
+  window.__rome = { G, player, input, startGame, goTitle, togglePause, openHero, simulate, render, reload() { save = loadSave(); }, Sfx, bumpBlock, tryFire, get view() { return view; } };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

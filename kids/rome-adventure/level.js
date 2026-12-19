@@ -1,5 +1,6 @@
 /* =========================================================
-   level.js — 1스테이지 '콜로세움의 보물' 맵 + 배경 레이어 + 타일
+   level.js — 챕터 목록 + 맵 만들기 도구 + 배경 레이어 + 타일
+   (챕터별 맵은 levels/ch*.js 에 있어요)
    ========================================================= */
 (function (global) {
   'use strict';
@@ -9,22 +10,39 @@
   const T = { EMPTY: 0, GROUND: 1, PLAT: 2, BRICK: 3, QBLOCK: 4, USED: 5, HARD: 6, COINBRICK: 7 };
 
   /* =========================================================
-     맵 만들기
+     챕터 목록 — 맵(build)이 등록된 챕터만 플레이할 수 있어요
      ========================================================= */
-  function buildLevel() {
-    const cols = 170;
-    const grid = new Uint8Array(cols * ROWS);
+  const chapters = [
+    { id: 'colosseum', no: 1, icon: '🏛️', place: '콜로세움' },
+    { id: 'foro', no: 2, icon: '🏺', place: '포로 로마노' },
+    { id: 'trevi', no: 3, icon: '⛲', place: '트레비 분수' },
+    { id: 'pantheon', no: 4, icon: '🌞', place: '판테온' },
+    { id: 'spagna', no: 5, icon: '🌸', place: '스페인 광장' },
+    { id: 'vaticano', no: 6, icon: '🕯️', place: '바티칸 · 카타콤' }
+  ];
+  // def: { title, clearTitle, rev, cols, rows, layers, build(b) } — 예시는 levels/ch01-colosseum.js
+  function defineChapter(id, def) {
+    Object.assign(chapters.find((c) => c.id === id), def);
+  }
+
+  /* =========================================================
+     맵 만들기 (rows 가 12보다 크면 위아래로도 움직이는 맵)
+     ========================================================= */
+  function buildLevel(chapter) {
+    const cols = chapter.cols, rows = chapter.rows || ROWS;
+    const G0 = rows - 2;             // 기본 지면 윗면 줄
+    const grid = new Uint8Array(cols * rows);
     const contents = new Map();      // qblock 타일 인덱스 -> 'coin' | 'fire' | 'gelato'
     const coins = [];
     const items = [];                // 별도 아이템 (젤라또 등)
     const enemies = [];
     const chests = [];
     const checkpoints = [];
-    let startX = 3.5 * TILE;
+    let startX = 3.5 * TILE, startY = G0 * TILE, finishX = 0, finishY = G0 * TILE;
 
     const idx = (c, r) => r * cols + c;
-    function set(c, r, v) { if (c >= 0 && c < cols && r >= 0 && r < ROWS) grid[idx(c, r)] = v; }
-    function ground(c0, c1) { for (let c = c0; c <= c1; c++) { set(c, GROUND_TOP_ROW, T.GROUND); set(c, GROUND_TOP_ROW + 1, T.GROUND); } }
+    function set(c, r, v) { if (c >= 0 && c < cols && r >= 0 && r < rows) grid[idx(c, r)] = v; }
+    function ground(c0, c1, r0) { for (let c = c0; c <= c1; c++) for (let r = r0 == null ? G0 : r0; r < rows; r++) set(c, r, T.GROUND); }
     function plat(c0, c1, r) { for (let c = c0; c <= c1; c++) set(c, r, T.PLAT); }
     function brick(c, r) { set(c, r, T.BRICK); }
     function coinbrick(c, r) { set(c, r, T.COINBRICK); }
@@ -33,114 +51,39 @@
     function tileCoin(c, r) { coins.push({ x: (c + 0.5) * TILE, y: (r + 0.5) * TILE, taken: false }); }
     function pxCoin(x, y) { coins.push({ x: x, y: y, taken: false }); }
     function gelato(c, rTop) { items.push({ type: 'gelato', x: (c + 0.5) * TILE, y: rTop * TILE - 30, taken: false, baseY: rTop * TILE - 30 }); }
-    function soldier(c, cMin, cMax) {
-      enemies.push({ type: 'soldier', x: (c + 0.5) * TILE, y: GROUND_TOP_ROW * TILE, w: 38, h: 58, vx: 62, dir: 1, minX: cMin * TILE + 14, maxX: cMax * TILE - 14, defeated: false, state: 'walk', stateT: 0, walk: Math.random() * 6 });
+    // 아래 row: 서 있을 바닥 줄 (안 적으면 기본 지면)
+    function soldier(c, cMin, cMax, row) {
+      enemies.push({ type: 'soldier', x: (c + 0.5) * TILE, y: (row == null ? G0 : row) * TILE, w: 38, h: 58, vx: 62, dir: 1, minX: cMin * TILE + 14, maxX: cMax * TILE - 14, defeated: false, state: 'walk', stateT: 0, walk: Math.random() * 6 });
     }
     function pigeon(c, r, rangeT, amp) {
       const ax = (c + 0.5) * TILE, ay = (r + 0.5) * TILE;
       enemies.push({ type: 'pigeon', ax: ax, ay: ay, x: ax, y: ay, w: 34, h: 30, range: rangeT * TILE, amp: amp, phase: Math.random() * 6.28, dir: 1, defeated: false, state: 'fly', stateT: 0 });
     }
-    function stone(c, cMin, cMax) {
-      enemies.push({ type: 'stone', x: (c + 0.5) * TILE, y: GROUND_TOP_ROW * TILE, w: 44, h: 44, vx: 150, dir: 1, minX: cMin * TILE + 22, maxX: cMax * TILE - 22, roll: 0, defeated: false, state: 'roll', stateT: 0 });
+    function stone(c, cMin, cMax, row) {
+      enemies.push({ type: 'stone', x: (c + 0.5) * TILE, y: (row == null ? G0 : row) * TILE, w: 44, h: 44, vx: 150, dir: 1, minX: cMin * TILE + 22, maxX: cMax * TILE - 22, roll: 0, defeated: false, state: 'roll', stateT: 0 });
     }
     function chest(c, rTop) {
       chests.push({ x: (c + 0.5) * TILE, y: rTop * TILE, w: 56, h: 46, open: 0, opened: false, sparkle: 0 });
     }
-    function checkpoint(c) { checkpoints.push({ x: (c + 0.5) * TILE, y: GROUND_TOP_ROW * TILE, active: false }); }
+    function checkpoint(c, row) { checkpoints.push({ x: (c + 0.5) * TILE, y: (row == null ? G0 : row) * TILE, active: false }); }
+    function start(c, row) { startX = (c + 0.5) * TILE; startY = (row == null ? G0 : row) * TILE; }
+    function finish(c, row) { finishX = (c + 0.5) * TILE - 10; finishY = (row == null ? G0 : row) * TILE; }
 
-    /* ---------- 지면 (구멍 4개: 31–32, 59–61, 97–99, 131–133) ---------- */
-    ground(0, 30);
-    ground(33, 58);
-    ground(62, 96);
-    ground(100, 130);
-    ground(134, 169);
-    // 구멍 속 디딤돌
-    plat(60, 60, 8);
-    plat(98, 98, 8);
-    plat(132, 132, 8);
-
-    /* ---------- Zone A (0–30): 시작 광장 ---------- */
-    tileCoin(4, 8); tileCoin(5, 8); tileCoin(6, 8);
-    qblock(9, 6, 'coin'); qblock(10, 6, 'fire'); qblock(11, 6, 'coin');
-    tileCoin(9, 4); tileCoin(10, 4); tileCoin(11, 4);
-    brick(12, 6); coinbrick(13, 6);
-    soldier(17, 14, 21);
-    plat(19, 22, 7);
-    gelato(20, 7);
-    tileCoin(19, 6); tileCoin(21, 6); tileCoin(22, 6);
-    tileCoin(24, 8); tileCoin(25, 8);
-    checkpoint(27);
-    // 시작 표지 깃발 (장식)
-    hard(1, 9); hard(1, 8);
-
-    /* ---------- Zone B (33–58): 첫 구멍 너머 ---------- */
-    plat(35, 37, 8);
-    tileCoin(35, 7); tileCoin(36, 7); tileCoin(37, 7);
-    pigeon(42, 6, 3, 55);
-    qblock(45, 6, 'coin'); qblock(46, 6, 'gelato');
-    tileCoin(44, 4); tileCoin(45, 4); tileCoin(46, 4); tileCoin(47, 4);
-    brick(48, 6); coinbrick(49, 6);
-    soldier(51, 48, 56);
-    plat(52, 55, 7);
-    tileCoin(52, 6); tileCoin(53, 6); tileCoin(54, 6); tileCoin(55, 6);
-    checkpoint(57);
-
-    /* ---------- Zone C (62–96): 굴러오는 돌 + 보물상자 1 ---------- */
-    stone(68, 63, 73);
-    brick(66, 6); coinbrick(67, 6); brick(68, 6); brick(69, 6);
-    tileCoin(66, 5); tileCoin(67, 5); tileCoin(68, 5); tileCoin(69, 5);
-    plat(72, 74, 7);
-    tileCoin(73, 6); tileCoin(74, 6);
-    plat(76, 78, 5);
-    tileCoin(76, 4); tileCoin(77, 4); tileCoin(78, 4);
-    plat(80, 83, 4);
-    chest(81, 4);                                 // 🧰 보물상자 ①
-    tileCoin(80, 3); tileCoin(82, 3); tileCoin(83, 3);
-    tileCoin(84, 8); tileCoin(85, 8); tileCoin(86, 8);
-    pigeon(87, 6, 2.5, 50);
-    soldier(90, 88, 95);
-    qblock(91, 6, 'coin'); qblock(92, 6, 'fire'); qblock(93, 6, 'coin');
-    checkpoint(95);
-
-    /* ---------- Zone D (100–130): 콜로세움 회랑 ---------- */
-    plat(103, 106, 7);
-    tileCoin(103, 6); tileCoin(104, 6); tileCoin(105, 6); tileCoin(106, 6);
-    pigeon(108, 6, 2.5, 50);
-    stone(113, 110, 119);
-    brick(115, 6); brick(116, 6); coinbrick(117, 6); brick(118, 6);
-    tileCoin(115, 5); tileCoin(116, 5); tileCoin(117, 5); tileCoin(118, 5);
-    plat(121, 124, 6);
-    chest(122, GROUND_TOP_ROW);                   // 🧰 보물상자 ② (플랫폼 밑 아늑한 자리)
-    soldier(120, 118, 123);
-    soldier(126, 124, 128);
-    qblock(127, 6, 'gelato');
-    tileCoin(131, 7); tileCoin(132, 7); tileCoin(133, 7);
-
-    /* ---------- Zone E (134–169): 마지막 질주 + 보물상자 3 ---------- */
-    checkpoint(136);
-    stone(141, 137, 146);
-    soldier(148, 146, 151);
-    pigeon(152, 5, 2.5, 55);
-    plat(154, 156, 7);
-    tileCoin(154, 6); tileCoin(155, 6); tileCoin(156, 6);
-    plat(158, 161, 5);
-    chest(159, 5);                                // 🧰 보물상자 ③
-    tileCoin(158, 4); tileCoin(161, 4);
-    tileCoin(162, 8); tileCoin(163, 8); tileCoin(164, 8);
-
-    const finishCol = 165;
-    const finishX = (finishCol + 0.5) * TILE - 10;
+    chapter.build({
+      G0, ground, plat, brick, coinbrick, qblock, hard, tileCoin, pxCoin, gelato,
+      soldier, pigeon, stone, chest, checkpoint, start, finish
+    });
 
     function tileAt(c, r) {
-      if (c < 0 || c >= cols || r < 0 || r >= ROWS) return c < 0 || c >= cols ? T.HARD : T.EMPTY;
+      if (c < 0 || c >= cols || r < 0 || r >= rows) return c < 0 || c >= cols ? T.HARD : T.EMPTY;
       return grid[idx(c, r)];
     }
     function isSolid(t) { return t !== T.EMPTY; }
 
     return {
-      cols, rows: ROWS, grid, contents, coins, items, enemies, chests, checkpoints,
-      startX, finishX, finishCol, tileAt, isSolid,
-      idx, width: cols * TILE, height: ROWS * TILE,
+      cols, rows, grid, grid0: grid.slice(), contents, coins, items, enemies, chests, checkpoints,
+      startX, startY, finishX, finishY, groundY: G0 * TILE, tileAt, isSolid,
+      idx, width: cols * TILE, height: rows * TILE,
       totalCoins: coins.length, totalChests: chests.length
     };
   }
@@ -689,7 +632,7 @@
   ];
 
   global.Level = {
-    TILE, ROWS, VIEW_W, VIEW_H, GROUND_TOP_ROW, T, buildLevel,
+    TILE, ROWS, VIEW_W, VIEW_H, GROUND_TOP_ROW, T, buildLevel, chapters, defineChapter,
     makeColosseum, makePines, makeNear, makeTiles, clouds
   };
 })(window);
