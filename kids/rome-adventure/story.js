@@ -127,7 +127,7 @@
       const talking = c.who === card.who, y = FLOOR + 22 - (talking ? Math.abs(Math.sin(t * 6)) * 7 * Math.max(0, 1 - t / 1.6) : 0);
       g.fillStyle = 'rgba(20,10,20,.28)'; g.beginPath(); g.ellipse(c.x, FLOOR + 24, 34 * s, 7 * s, 0, 0, TAU); g.fill();
       g.save(); g.translate(c.x, c.who === 'pigeon' ? y - 190 + Math.sin(t * 3) * 10 : y); g.scale(c.flip ? -s : s, s);
-      if (isHero) global.Sprites.drawHero(g, c.who === 'hero' ? hero : pal, false, c.pose || 'idle', Math.floor(t * 3 + i), 0, 0, 1);
+      if (isHero) global.Sprites.drawHero(g, c.who === 'hero' ? hero : pal, false, c.pose || 'idle', Math.floor(t * 8 + i * 5), 0, 0, 1);
       else if (c.who === 'doctor') doctor(g, t, c.pose);
       else if (c.who === 'soldier') global.Foes.soldier(g, t, t, 1, 'walk');
       else if (c.who === 'pigeon') global.Foes.pigeon(g, t, 0, 'fly');

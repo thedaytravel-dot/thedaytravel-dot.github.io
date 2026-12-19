@@ -42,6 +42,10 @@
   }
 
   const TAU = Math.PI * 2;
+  const mix = (p, q, k) => p + (q - p) * k;
+  // 동작별 그림 수 (많을수록 부드러움). jump: 박차기→정점, fire: 반동→제자리, 나머지는 반복
+  const POSES = { idle: 12, walk: 12, jump: 5, fall: 4, fire: 4, hurt: 4, win: 8 };
+  const wave = (pose, f) => Math.sin((f / POSES[pose]) * TAU);
 
   /* =========================================================
      토깽이 (리안) — 하얗고 복슬복슬한 토끼 (앱 프로필 hero-rian.jpg 모습: 큰 머리 · 통통한 볼 · 벌어진 귀)
@@ -56,42 +60,42 @@
     let armL = { x: -10, y: -31, a: -0.95 }, armR = { x: 10, y: -31, a: 0.95 };   // 앞으로 모은 손
     let footL = { x: -12, y: -7, lift: 0 }, footR = { x: 12, y: -7, lift: 0 };
 
+    const w = wave(pose, f), k = f / (POSES[pose] - 1);
     if (pose === 'idle') {
-      const k = f % 4;
-      bob = [0, -2, -2, -1][k];
-      earL += [0, 0.03, 0.02, 0.05][k]; earR -= [0, 0.02, 0.05, 0.02][k];
-      if (k === 2) eyeK = 0.14;
-      armL.y += [0, 1, 1, 1][k]; armR.y += [0, 1, 1, 1][k];
+      bob = -1 - w;
+      earL += w * 0.05; earR -= wave(pose, f + 2) * 0.05;
+      if (f === 9) eyeK = 0.14;
+      armL.y += 0.8 + w; armR.y += 0.8 + w;
     } else if (pose === 'walk') {
-      const ph = (f / 6) * TAU, s = Math.sin(ph), c = Math.cos(ph);
-      bob = -Math.abs(s) * 4 - 1;
-      lean = 0.07;
-      footL.x = -12 + s * 10; footL.lift = Math.max(0, s) * 8;
-      footR.x = 12 - s * 10; footR.lift = Math.max(0, -s) * 8;
-      armL = { x: -21 - s * 4, y: -31 - Math.abs(s) * 2, a: 0.5 };
-      armR = { x: 21 - s * 4, y: -31 - Math.abs(c) * 3, a: -0.5 };
-      earL = -0.34 + Math.sin(ph * 2) * 0.09;
-      earR = 0.20 + Math.sin(ph * 2 + 0.7) * 0.09;
+      const ph = (f / POSES.walk) * TAU, c = Math.cos(ph);
+      bob = -Math.abs(w) * 5 - 1;
+      lean = 0.09;
+      footL.x = -12 + c * 12; footL.lift = Math.max(0, -w) * 10;
+      footR.x = 12 - c * 12; footR.lift = Math.max(0, w) * 10;
+      armL = { x: -21 - c * 6, y: -31 - Math.abs(w) * 3, a: 0.5 + c * 0.35 };
+      armR = { x: 21 - c * 6, y: -31 - Math.abs(c) * 3, a: -0.5 + c * 0.35 };
+      earL = -0.36 + Math.sin(ph * 2) * 0.12;
+      earR = 0.16 + Math.sin(ph * 2 + 0.7) * 0.12;
     } else if (pose === 'jump') {
-      footL = { x: -13, y: -13, lift: 0 }; footR = { x: 13, y: -10, lift: 0 };
-      armL = { x: -33, y: -45, a: -0.9 }; armR = { x: 33, y: -45, a: 0.9 };
-      earL = -0.55; earR = -0.05; mouth = 'o';
+      footL = { x: -12, y: mix(-3, -14, k), lift: 0 }; footR = { x: 12, y: mix(-5, -11, k), lift: 0 };
+      armL = { x: -33, y: mix(-34, -47, k), a: mix(0.5, -1, k) }; armR = { x: 33, y: mix(-34, -47, k), a: mix(-0.5, 1, k) };
+      earL = mix(-0.75, -0.3, k); earR = mix(-0.2, 0.2, k); mouth = 'o';
     } else if (pose === 'fall') {
-      footL = { x: -15, y: -7, lift: 0 }; footR = { x: 15, y: -7, lift: 0 };
-      armL = { x: -33, y: -41, a: -1.15 }; armR = { x: 33, y: -41, a: 1.15 };
-      earL = -0.12; earR = 0.42; mouth = 'o';
+      footL = { x: -15, y: -7 + w * 2, lift: 0 }; footR = { x: 15, y: -7 - w * 2, lift: 0 };
+      armL = { x: -33, y: -43 + w * 4, a: -1.15 + w * 0.2 }; armR = { x: 33, y: -43 + w * 4, a: 1.15 - w * 0.2 };
+      earL = -0.12 + w * 0.1; earR = 0.4 - w * 0.1; mouth = 'o';
     } else if (pose === 'fire') {
-      armR = { x: 34, y: -38, a: 1.35 }; armL = { x: -21, y: -31, a: 0.5 };
-      lean = 0.05; mouth = 'open'; earL = -0.30; earR = 0.12;
+      armR = { x: mix(27, 35, k), y: -38, a: 1.35 }; armL = { x: -21, y: -31, a: 0.5 };
+      lean = mix(-0.12, 0.05, k); mouth = 'open'; earL = mix(-0.1, -0.35, k); earR = mix(0.45, 0.12, k);
     } else if (pose === 'hurt') {
-      eyeMode = 'x'; mouth = 'o'; lean = -0.1;
-      earL = -0.42; earR = 0.34;
-      armL = { x: -33, y: -42, a: -1.0 }; armR = { x: 33, y: -42, a: 1.0 };
+      eyeMode = 'x'; mouth = 'o'; lean = -0.1 + w * 0.07;
+      earL = -0.42 + w * 0.12; earR = 0.34 + w * 0.12;
+      armL = { x: -33, y: -42 + w * 4, a: -1.0 }; armR = { x: 33, y: -42 - w * 4, a: 1.0 };
     } else if (pose === 'win') {
       bob = -3;
-      armL = { x: -37, y: -50, a: -0.7 }; armR = { x: 37, y: -50, a: 0.7 };
+      armL = { x: -37, y: -50 + w * 5, a: -0.7 + w * 0.25 }; armR = { x: 37, y: -50 - w * 5, a: 0.7 + w * 0.25 };
       eyeMode = 'happy'; mouth = 'open';
-      earL = -0.2; earR = 0.2;
+      earL = -0.2 + w * 0.1; earR = 0.2 + w * 0.1;
       footL = { x: -13, y: -10, lift: 0 }; footR = { x: 13, y: -10, lift: 0 };
     }
 
@@ -265,39 +269,41 @@
     let legL = { x: -11, y: -8, lift: 0 }, legR = { x: 11, y: -8, lift: 0 };
     let capeW = 0, boltGlow = 0;
 
+    const w = wave(pose, f), k = f / (POSES[pose] - 1);
     if (pose === 'idle') {
-      const k = f % 4;
-      bob = [0, -1.5, -1.5, -1][k];
-      if (k === 2) eyeMode = 'blink';
-      capeW = Math.sin(k * 0.8) * 3;
+      bob = -0.8 - w * 0.8;
+      if (f === 9) eyeMode = 'blink';
+      capeW = wave(pose, f + 2) * 4;
+      armL.hy += w; armR.hy += w;
     } else if (pose === 'walk') {
-      const ph = (f / 6) * TAU, s = Math.sin(ph), c = Math.cos(ph);
-      bob = -Math.abs(s) * 3.5 - 1;
-      lean = 0.07;
-      legL.x = -11 + s * 9; legL.lift = Math.max(0, s) * 7;
-      legR.x = 11 - s * 9; legR.lift = Math.max(0, -s) * 7;
-      armL.hx = -28 - s * 8; armL.hy = -32 - Math.abs(s) * 4;
-      armR.hx = 28 - s * 8; armR.hy = -32 - Math.abs(c) * 5;
-      capeW = Math.sin(ph * 2) * 6;
+      const ph = (f / POSES.walk) * TAU, c = Math.cos(ph);
+      bob = -Math.abs(w) * 4.5 - 1;
+      lean = 0.1;
+      legL.x = -11 + c * 12; legL.lift = Math.max(0, -w) * 9;
+      legR.x = 11 - c * 12; legR.lift = Math.max(0, w) * 9;
+      armL.hx = -27 - c * 10; armL.hy = -33 - Math.abs(c) * 5;
+      armR.hx = 27 - c * 10; armR.hy = -33 - Math.abs(c) * 5;
+      capeW = -7 + Math.sin(ph * 2) * 6;
     } else if (pose === 'jump') {
-      legL = { x: -12, y: -14, lift: 0 }; legR = { x: 12, y: -10, lift: 0 };
-      armL = { x: -20, y: -50, hx: -30, hy: -62 }; armR = { x: 20, y: -50, hx: 30, hy: -62 };
-      capeW = -8; mouth = 'open';
+      legL = { x: -12, y: mix(-4, -15, k), lift: 0 }; legR = { x: 12, y: mix(-7, -11, k), lift: 0 };
+      // 한 손을 번쩍 드는 히어로 점프
+      armL = { x: -20, y: -50, hx: mix(-30, -31, k), hy: mix(-30, -44, k) }; armR = { x: 20, y: -50, hx: mix(28, 31, k), hy: mix(-58, -66, k) };
+      capeW = mix(12, -4, k); mouth = 'open';
     } else if (pose === 'fall') {
-      legL = { x: -14, y: -8, lift: 0 }; legR = { x: 14, y: -8, lift: 0 };
-      armL = { x: -22, y: -48, hx: -36, hy: -50 }; armR = { x: 22, y: -48, hx: 36, hy: -50 };
-      capeW = 10; mouth = 'o';
+      legL = { x: -14, y: -8 + w * 2, lift: 0 }; legR = { x: 14, y: -8 - w * 2, lift: 0 };
+      armL = { x: -22, y: -48, hx: -36, hy: -52 + w * 4 }; armR = { x: 22, y: -48, hx: 36, hy: -52 - w * 4 };
+      capeW = -14 + w * 5; mouth = 'o';
     } else if (pose === 'fire') {
-      armR = { x: 18, y: -46, hx: 40, hy: -46 }; armL = { x: -22, y: -48, hx: -30, hy: -34 };
-      lean = 0.04; mouth = 'open'; capeW = 5; boltGlow = 1;
+      armR = { x: 18, y: -46, hx: mix(32, 41, k), hy: -46 }; armL = { x: -22, y: -48, hx: -30, hy: -34 };
+      lean = mix(-0.12, 0.04, k); mouth = 'open'; capeW = mix(-12, 4, k); boltGlow = 1;
     } else if (pose === 'hurt') {
-      eyeMode = 'x'; mouth = 'o'; lean = -0.1;
-      armL = { x: -22, y: -50, hx: -34, hy: -58 }; armR = { x: 22, y: -50, hx: 34, hy: -58 };
-      capeW = -6;
+      eyeMode = 'x'; mouth = 'o'; lean = -0.1 + w * 0.07;
+      armL = { x: -22, y: -50, hx: -34, hy: -58 + w * 4 }; armR = { x: 22, y: -50, hx: 34, hy: -58 - w * 4 };
+      capeW = -6 + w * 5;
     } else if (pose === 'win') {
       bob = -3;
-      armL = { x: -20, y: -52, hx: -28, hy: -68 }; armR = { x: 20, y: -52, hx: 28, hy: -68 };
-      eyeMode = 'happy'; mouth = 'open'; capeW = Math.sin(f * 1.4) * 5;
+      armL = { x: -20, y: -52, hx: -28, hy: -67 + w * 4 }; armR = { x: 20, y: -52, hx: 28, hy: -67 - w * 4 };
+      eyeMode = 'happy'; mouth = 'open'; capeW = w * 6;
       legL = { x: -12, y: -11, lift: 0 }; legR = { x: 12, y: -11, lift: 0 };
     }
 
@@ -533,10 +539,7 @@
   /* =========================================================
      스프라이트 캐시
      ========================================================= */
-  const SW = 220, SH = 220, BASE = 190, SS = 2;
-  const POSES = {
-    idle: 4, walk: 6, jump: 1, fall: 1, fire: 1, hurt: 1, win: 1
-  };
+  const SW = 164, SH = 188, BASE = 166, SS = 2;   // 그림이 꽉 차는 크기 (장 수가 많아서 메모리 절약)
   const cache = new Map();
 
   function makeSprite(char, powered, pose, f) {
@@ -561,12 +564,13 @@
   }
 
   // 게임 좌표 (x = 발 중심, y = 발 바닥) 에 스프라이트를 그린다.
-  function drawHero(ctx, char, powered, pose, f, x, y, facing, alpha) {
+  // squash: 0 보다 크면 납작하게, 작으면 길쭉하게
+  function drawHero(ctx, char, powered, pose, f, x, y, facing, alpha, squash) {
     const img = getSprite(char, powered, pose, f);
     ctx.save();
     if (alpha != null && alpha < 1) ctx.globalAlpha = alpha;
     ctx.translate(x, y);
-    if (facing < 0) ctx.scale(-1, 1);
+    ctx.scale((facing < 0 ? -1 : 1) * (1 + (squash || 0)), 1 - (squash || 0));
     ctx.drawImage(img, -SW / 2, -BASE, SW, SH);
     ctx.restore();
   }
@@ -578,7 +582,7 @@
     g.clearRect(0, 0, w, h);
     const walkCycle = (t * 1.1) % 1;
     const pose = 'idle';
-    const f = Math.floor(t * 3) % 4;
+    const f = Math.floor(t * 8);
     const img = getSprite(char, false, pose, f);
     const scale = w / 150;
     g.save();
