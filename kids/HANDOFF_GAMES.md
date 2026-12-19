@@ -56,6 +56,13 @@ kids/
 │        ├─ incheon.js   관문 4 · 인천국제공항 도착
 │        └─ osan.js      관문 5 · 오산 세마 할머니 집
 │
+├─ rome-drive/           토깽이·번개맨의 로마 드라이브 (3D 운전, 2026-12-19 추가. 라이브러리 없이 WebGL)
+│  ├─ engine.js          3D 도구: Mesh(모양 만들기)·GL3(그리기)
+│  ├─ map.js             지도 데이터: 길 NODES·EDGES, 랜드마크 LANDMARKS, 레이스 COURSES, 충돌·길 찾기
+│  ├─ city.js            건물·랜드마크 12곳·자동차·캐릭터 모양
+│  ├─ game.js            운전·도장·레이스·화면·소리. 저장 키 romeDrive.save.v1
+│  └─ check.js           지도를 고친 뒤 꼭 실행: node check.js (길이 막혔는지 확인)
+│
 └─ rome-adventure/       토깽이·번개맨의 로마 탐험 (2D 액션)
    ├─ index.html         캔버스 + HUD + 타이틀/클리어/게임오버/일시정지 + 터치 버튼
    ├─ style.css          레이아웃(가로/세로 data-layout), 오버레이, 터치 패드
