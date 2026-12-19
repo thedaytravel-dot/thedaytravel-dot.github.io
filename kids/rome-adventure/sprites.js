@@ -44,16 +44,16 @@
   const TAU = Math.PI * 2;
 
   /* =========================================================
-     토깽이 (리안) — 하얗고 복슬복슬한 토끼
+     토깽이 (리안) — 하얗고 복슬복슬한 토끼 (앱 프로필 hero-rian.jpg 모습: 큰 머리 · 통통한 볼 · 벌어진 귀)
      ========================================================= */
   function drawRabbit(g, pose, f, powered) {
-    const OUT = '#4a3a55';
+    const OUT = '#6a5272';
     const PINK = '#ffb3c9', PINK_D = '#f58cb0';
     const EYE = '#2a1e33';
 
-    let bob = 0, lean = 0, earL = -0.16, earR = 0.16;
+    let bob = 0, lean = 0, earL = -0.27, earR = 0.27;
     let eyeK = 1, eyeMode = 'open', mouth = 'smile';
-    let armL = { x: -24, y: -37, a: -0.35 }, armR = { x: 24, y: -37, a: 0.35 };
+    let armL = { x: -10, y: -31, a: -0.95 }, armR = { x: 10, y: -31, a: 0.95 };   // 앞으로 모은 손
     let footL = { x: -12, y: -7, lift: 0 }, footR = { x: 12, y: -7, lift: 0 };
 
     if (pose === 'idle') {
@@ -68,30 +68,30 @@
       lean = 0.07;
       footL.x = -12 + s * 10; footL.lift = Math.max(0, s) * 8;
       footR.x = 12 - s * 10; footR.lift = Math.max(0, -s) * 8;
-      armL.x = -25 - s * 4; armL.y = -37 - Math.abs(s) * 2;
-      armR.x = 25 - s * 4; armR.y = -37 - Math.abs(c) * 3;
-      earL = -0.20 + Math.sin(ph * 2) * 0.07;
-      earR = 0.20 + Math.sin(ph * 2 + 0.7) * 0.07;
+      armL = { x: -21 - s * 4, y: -31 - Math.abs(s) * 2, a: 0.5 };
+      armR = { x: 21 - s * 4, y: -31 - Math.abs(c) * 3, a: -0.5 };
+      earL = -0.34 + Math.sin(ph * 2) * 0.09;
+      earR = 0.20 + Math.sin(ph * 2 + 0.7) * 0.09;
     } else if (pose === 'jump') {
       footL = { x: -13, y: -13, lift: 0 }; footR = { x: 13, y: -10, lift: 0 };
-      armL = { x: -27, y: -54, a: -0.8 }; armR = { x: 27, y: -54, a: 0.8 };
-      earL = -0.52; earR = -0.22; mouth = 'o';
+      armL = { x: -33, y: -45, a: -0.9 }; armR = { x: 33, y: -45, a: 0.9 };
+      earL = -0.55; earR = -0.05; mouth = 'o';
     } else if (pose === 'fall') {
       footL = { x: -15, y: -7, lift: 0 }; footR = { x: 15, y: -7, lift: 0 };
-      armL = { x: -31, y: -48, a: -1.15 }; armR = { x: 31, y: -48, a: 1.15 };
-      earL = -0.02; earR = 0.34; mouth = 'o';
+      armL = { x: -33, y: -41, a: -1.15 }; armR = { x: 33, y: -41, a: 1.15 };
+      earL = -0.12; earR = 0.42; mouth = 'o';
     } else if (pose === 'fire') {
-      armR = { x: 31, y: -47, a: 1.35 }; armL = { x: -25, y: -37, a: -0.5 };
+      armR = { x: 34, y: -38, a: 1.35 }; armL = { x: -21, y: -31, a: 0.5 };
       lean = 0.05; mouth = 'open'; earL = -0.30; earR = 0.12;
     } else if (pose === 'hurt') {
       eyeMode = 'x'; mouth = 'o'; lean = -0.1;
       earL = -0.42; earR = 0.34;
-      armL = { x: -29, y: -50, a: -1.0 }; armR = { x: 29, y: -50, a: 1.0 };
+      armL = { x: -33, y: -42, a: -1.0 }; armR = { x: 33, y: -42, a: 1.0 };
     } else if (pose === 'win') {
       bob = -3;
-      armL = { x: -27, y: -60, a: -1.0 }; armR = { x: 27, y: -60, a: 1.0 };
+      armL = { x: -37, y: -50, a: -0.7 }; armR = { x: 37, y: -50, a: 0.7 };
       eyeMode = 'happy'; mouth = 'open';
-      earL = -0.06; earR = 0.06;
+      earL = -0.2; earR = 0.2;
       footL = { x: -13, y: -10, lift: 0 }; footR = { x: 13, y: -10, lift: 0 };
     }
 
@@ -106,7 +106,7 @@
     };
 
     // 꼬리
-    paint(g, OUT, [{ path: ell(-24, -20, 9, 8.5), fill: '#ffffff' }], 3);
+    paint(g, OUT, [{ path: ell(-23, -17, 9.5, 9), fill: '#ffffff' }], 3);
 
     // 발
     paint(g, OUT, [
@@ -119,63 +119,63 @@
       g.beginPath(); g.ellipse(ft.x + 2.5, ft.y - ft.lift + 1.5, 4.2, 2.6, 0, 0, TAU); g.fill();
     }
 
-    // 몸통
-    paint(g, OUT, [{ path: ell(0, -31, 25, 27), fill: furGrad }], 3.2);
-    // 배 (복슬)
-    g.fillStyle = 'rgba(255,246,252,.95)';
-    g.beginPath(); g.ellipse(0, -28, 15, 17, 0, 0, TAU); g.fill();
-    // 배 주머니 느낌의 옅은 선
-    g.strokeStyle = 'rgba(120,100,140,.22)'; g.lineWidth = 2;
-    g.beginPath(); g.arc(0, -22, 11, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+    // 몸통 (작고 동글)
+    paint(g, OUT, [{ path: ell(0, -27, 23, 23), fill: furGrad }], 3);
+    g.fillStyle = 'rgba(255,240,247,.95)';
+    g.beginPath(); g.ellipse(0, -22, 14, 14, 0, 0, TAU); g.fill();
 
     // 팔(앞발)
     function arm(a) {
       g.save();
       g.translate(a.x, a.y);
       g.rotate(a.a);
-      paint(g, OUT, [{ path: ell(0, 0, 7.5, 11), fill: '#ffffff' }], 2.8);
+      paint(g, OUT, [{ path: ell(0, 0, 7.2, 10), fill: '#ffffff' }], 2.6);
       g.restore();
     }
     arm(armL); arm(armR);
 
-    // 귀 (머리 뒤에 그려서 뿌리가 자연스럽게)
+    // 귀 (끝이 둥근 잎 모양, 머리 뒤에 그려서 뿌리가 자연스럽게)
+    function leaf(w, top, bottom) {
+      return function (c2) {
+        c2.beginPath(); c2.moveTo(0, bottom);
+        c2.bezierCurveTo(-w * 1.25, bottom - 14, -w * 1.2, top, 0, top);
+        c2.bezierCurveTo(w * 1.2, top, w * 1.25, bottom - 14, 0, bottom);
+        c2.closePath();
+      };
+    }
     function ear(bx, by, ang) {
       g.save();
       g.translate(bx, by); g.rotate(ang);
-      paint(g, OUT, [{ path: rrect(-8.5, -56, 17, 60, 8.5), fill: '#ffffff' }], 3);
-      g.fillStyle = PINK;
-      g.beginPath(); g.roundRect(-4.5, -49, 9, 44, 4.5); g.fill();
-      g.fillStyle = 'rgba(255,255,255,.55)';
-      g.beginPath(); g.roundRect(-2.5, -45, 2.2, 20, 1.1); g.fill();
+      paint(g, OUT, [{ path: leaf(14, -54, 12), fill: '#ffffff' }], 3);
+      g.fillStyle = PINK; leaf(8, -46, 4)(g); g.fill();
       g.restore();
     }
-    ear(-12, -86, earL); ear(12, -86, earR);
+    ear(-15, -88, earL); ear(15, -88, earR);
 
-    // 머리 (복슬 볼 포함)
+    // 머리 (크고 납작한 찹쌀떡 모양 + 통통한 볼)
     paint(g, OUT, [
-      { path: ell(0, -66, 28, 27), fill: furGrad },
-      { path: ell(-24, -60, 8, 7), fill: furGrad },
-      { path: ell(24, -60, 8, 7), fill: furGrad },
-      { path: ell(-5, -92, 8, 6, -0.3), fill: '#ffffff' },
-      { path: ell(4, -93, 7, 5.5, 0.25), fill: '#ffffff' }
-    ], 3.2);
+      { path: ell(0, -68, 33, 28), fill: furGrad },
+      { path: ell(-24, -57, 13, 12), fill: furGrad },
+      { path: ell(24, -57, 13, 12), fill: furGrad },
+      { path: ell(-3, -95, 6, 4.5, -0.4), fill: '#ffffff' },
+      { path: ell(4, -95, 5, 4, 0.3), fill: '#ffffff' }
+    ], 3);
 
     // 볼터치
-    g.fillStyle = 'rgba(255,150,185,.55)';
-    g.beginPath(); g.ellipse(-21, -58, 7.2, 4.4, 0, 0, TAU); g.fill();
-    g.beginPath(); g.ellipse(21, -58, 7.2, 4.4, 0, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,150,180,.6)';
+    for (const bx of [-26, 26]) { g.beginPath(); g.ellipse(bx, -55, 7, 4.8, 0, 0, TAU); g.fill(); }
 
     // 눈
     function eye(ex, ey) {
       if (eyeMode === 'open') {
         g.save(); g.translate(ex, ey); g.scale(1, eyeK);
-        g.fillStyle = EYE; g.beginPath(); g.ellipse(0, 0, 6.2, 7.6, 0, 0, TAU); g.fill();
+        g.fillStyle = EYE; g.beginPath(); g.ellipse(0, 0, 6.8, 8.4, 0, 0, TAU); g.fill();
         g.restore();
         if (eyeK > 0.5) {
           g.fillStyle = '#ffffff';
-          g.beginPath(); g.arc(ex - 2.2, ey - 2.6, 2.3, 0, TAU); g.fill();
+          g.beginPath(); g.arc(ex - 2.2, ey - 3, 2.9, 0, TAU); g.fill();
           g.fillStyle = 'rgba(255,255,255,.85)';
-          g.beginPath(); g.arc(ex + 2, ey + 3, 1.2, 0, TAU); g.fill();
+          g.beginPath(); g.arc(ex + 2.2, ey + 3.4, 1.5, 0, TAU); g.fill();
         } else {
           g.strokeStyle = EYE; g.lineWidth = 2.6; g.lineCap = 'round';
           g.beginPath(); g.moveTo(ex - 5, ey + 0.5); g.quadraticCurveTo(ex, ey + 2.4, ex + 5, ey + 0.5); g.stroke();
@@ -189,8 +189,10 @@
         g.moveTo(ex + 4.5, ey - 4.5); g.lineTo(ex - 4.5, ey + 4.5); g.stroke();
       }
     }
-    eye(-11, -70); eye(11, -70);
+    eye(-15.5, -66); eye(15.5, -66);
 
+    g.save();
+    g.translate(0, -58); g.scale(0.85, 0.85); g.translate(0, 59);   // 코·입은 작게
     // 코
     g.fillStyle = PINK_D;
     g.beginPath(); g.ellipse(0, -59, 3.8, 3, 0, 0, TAU); g.fill();
@@ -213,9 +215,11 @@
       g.fillStyle = '#c9425c';
       g.beginPath(); g.ellipse(0, -52.5, 3.2, 4, 0, 0, TAU); g.fill();
     }
+    g.restore();
 
     // ----- 불꽃 파워 장식: 월계관 + 빨간 스카프 -----
     if (powered) {
+      g.save(); g.translate(0, 15);
       // 스카프 (목)
       paint(g, '#7d1a24', [{ path: rrect(-21, -58, 42, 11, 5.5), fill: '#e63946' }], 2.2);
       // 스카프 자락
@@ -230,11 +234,12 @@
           c.closePath();
         }, fill: '#f14b57'
       }], 2.2);
+      g.restore();
       // 월계관
       for (let i = 0; i < 9; i++) {
         const a = Math.PI * (1.12 + (i / 8) * 0.76) * -1 + Math.PI * 0.0;
         const ang = -Math.PI * 1.02 + (i / 8) * Math.PI * 1.04;
-        const px = Math.cos(ang) * 30, py = -68 + Math.sin(ang) * 30;
+        const px = Math.cos(ang) * 33, py = -70 + Math.sin(ang) * 27;
         g.save(); g.translate(px, py); g.rotate(ang + Math.PI / 2 + (i % 2 ? 0.5 : -0.5));
         paint(g, '#a8650a', [{ path: ell(0, 0, 5.4, 3.1), fill: i % 2 ? '#ffd23f' : '#ffb81f' }], 1.7);
         g.restore();
