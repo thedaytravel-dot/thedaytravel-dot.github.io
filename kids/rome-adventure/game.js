@@ -166,7 +166,7 @@
 
   const player = {
     char: 'rabbit', x: 0, y: 0, prevY: 0, vx: 0, vy: 0, w: 38, h: 74, facing: 1,
-    onGround: false, jumpsLeft: 1, coyote: 0, jumpHeld: false,
+    onGround: false, jumpsLeft: 1, coyote: 0, jumpHeld: false, minJump: 0,
     powered: false, invuln: 0, hearts: 3, hurtT: 0, fireAnim: 0,
     walkT: 0
   };
@@ -259,7 +259,7 @@
   function placePlayer(x, y) {
     const p = player;
     p.x = x; p.y = y; p.prevY = y; p.vx = 0; p.vy = 0; p.facing = 1;
-    p.onGround = true; p.jumpsLeft = 1; p.coyote = 0; p.jumpHeld = false;
+    p.onGround = true; p.jumpsLeft = 1; p.coyote = 0; p.jumpHeld = false; p.minJump = 0;
     p.invuln = 0; p.hurtT = 0; p.fireAnim = 0; p.walkT = 0;
   }
 
@@ -559,6 +559,7 @@
     if (p.invuln > 0) p.invuln -= dt;
     if (p.hurtT > 0) p.hurtT -= dt;
     if (p.fireAnim > 0) p.fireAnim -= dt;
+    if (p.minJump > 0) p.minJump -= dt;
     fireCd -= dt;
     if (jumpBuf > 0) jumpBuf -= dt;
     if (fireBuf > 0) { fireBuf -= dt; tryFire(); fireBuf = 0; }
@@ -589,14 +590,14 @@
     if (jumpBuf > 0) {
       if (p.onGround || p.coyote > 0) {
         p.vy = -960; p.onGround = false; p.coyote = 0; p.jumpBuf = 0; jumpBuf = 0;
-        p.jumpHeld = true; Sfx.jump();
+        p.jumpHeld = true; p.minJump = 0.18; Sfx.jump();
         puff(p.x, p.y, '#e9d2b0', 5);
       } else if (p.jumpsLeft > 0) {
-        p.vy = -800; p.jumpsLeft--; jumpBuf = 0; p.jumpHeld = true; Sfx.doubleJump();
+        p.vy = -800; p.jumpsLeft--; jumpBuf = 0; p.jumpHeld = true; p.minJump = 0.18; Sfx.doubleJump();
         puff(p.x, p.y - 6, p.char === 'rabbit' ? '#ffd3e2' : '#ffe06a', 9);
       }
     }
-    if (!input.jump) {
+    if (!input.jump && p.minJump <= 0) {
       if (p.jumpHeld && p.vy < -300) p.vy = -300;
       p.jumpHeld = false;
     }
