@@ -376,6 +376,17 @@
 
     .cmd-input:focus { border-color: var(--gold); }
 
+    textarea.cmd-input {
+      display: block;
+      resize: none;
+      line-height: 1.45;
+      min-height: 44px;
+      max-height: 132px;
+      overflow-y: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
     .send-btn {
       background: #231d07;
       color: var(--gold);
@@ -953,12 +964,12 @@
           <span class="img-preview-meta" id="imgPreviewName"></span>
           <button type="button" class="img-preview-cancel" id="imgPreviewCancel" aria-label="첨부 사진 취소">✕</button>
         </div>
-        <form class="input-row" id="chatForm">
+        <div class="input-row" id="chatInputRow">
           <button type="button" class="attach-btn" id="imgAttachBtn" aria-label="사진 첨부">📷</button>
           <input type="file" id="imgInput" accept="image/*" style="display:none" />
-          <input class="cmd-input" id="chatInput" type="text" placeholder="길드 단톡방에 지시나 말을 남겨..." autocomplete="off" />
-          <button class="send-btn" id="chatSendBtn" type="submit">▶ 전송</button>
-        </form>
+          <textarea class="cmd-input" id="chatInput" rows="1" placeholder="길드 단톡방에 지시나 말을 남겨..." autocomplete="off" autocorrect="off" inputmode="text" enterkeyhint="enter"></textarea>
+          <button class="send-btn" id="chatSendBtn" type="button">▶ 전송</button>
+        </div>
         <div class="direct-row">
           <button type="button" class="direct-btn" id="directGptBtn" style="--agent-color:var(--gpt)">📜 코박사 바로 답장</button>
           <button type="button" class="direct-btn" id="directGeminiBtn" style="--agent-color:var(--gemini)">🎨 코빈치 바로 답장</button>
@@ -1646,8 +1657,25 @@
       }
     }
 
+    // 입력창은 <form> 밖(div)에 있고 Enter 키 핸들러가 없다.
+    // → iOS·안드로이드·PC 모두 Enter는 줄바꿈만 되고, 전송은 ▶ 전송 버튼 클릭으로만 된다.
+    // enterkeyhint="enter"는 HTML 마크업에 그대로 둔다 (iOS·안드로이드 키보드가 '이동/전송'이 아닌 줄바꿈(Enter) 키를 띄우게).
+    const CHAT_INPUT_MIN_HEIGHT = 44;
+    const CHAT_INPUT_MAX_HEIGHT = 132;
+    function autoResizeChatInput() {
+      const el = document.getElementById("chatInput");
+      if (!el) return;
+      el.style.height = "auto";
+      const cs = getComputedStyle(el);
+      const borderY = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+      const scrollH = el.scrollHeight + borderY;
+      const next = Math.min(Math.max(scrollH, CHAT_INPUT_MIN_HEIGHT), CHAT_INPUT_MAX_HEIGHT);
+      el.style.height = next + "px";
+      el.style.overflowY = scrollH > CHAT_INPUT_MAX_HEIGHT ? "auto" : "hidden";
+    }
+
     async function submitChat(e) {
-      e.preventDefault();
+      if (e && e.preventDefault) e.preventDefault();
       const input = document.getElementById("chatInput");
       const sendBtn = document.getElementById("chatSendBtn");
       const errEl = document.getElementById("errorBanner");
@@ -1671,6 +1699,7 @@
         await sbPost("messages", payload);
         errEl.style.display = "none";
         input.value = "";
+        autoResizeChatInput();
         clearPendingImage();
         await refreshAll();
         // 코박사/코빈치에게 보냈으면 저장 직후 바로 직통 답장을 건다(입력은 막지 않는다)
@@ -1859,7 +1888,10 @@
     });
 
     document.getElementById("refreshBtn").addEventListener("click", refreshAll);
-    document.getElementById("chatForm").addEventListener("submit", submitChat);
+    // ▶ 전송 버튼을 눌렀을 때만 전송한다. Enter로 보내는 키 핸들러·form submit은 없다.
+    // (Enter는 어느 기기에서도 textarea 줄바꿈으로만 동작)
+    document.getElementById("chatSendBtn").addEventListener("click", (e) => submitChat(e));
+    document.getElementById("chatInput").addEventListener("input", autoResizeChatInput);
     document.getElementById("imgAttachBtn").addEventListener("click", () => {
       document.getElementById("imgInput").click();
     });
@@ -1896,6 +1928,7 @@
       chip.addEventListener("click", () => {
         const input = document.getElementById("chatInput");
         input.value = chip.getAttribute("data-text");
+        autoResizeChatInput();
         input.focus();
       });
     });
@@ -1906,6 +1939,7 @@
     });
 
     formatToday();
+    autoResizeChatInput();
     if (init.error) {
       const errEl = document.getElementById("errorBanner");
       errEl.textContent = `오류: ${init.error}`;
