@@ -1048,6 +1048,17 @@
   .escape-entry.play-entry .pe-tx span{color:#8A5A22;}
   .escape-entry.play-entry .pe-go{background:linear-gradient(180deg,#FFA53D,#F07A1E);box-shadow:0 4px 0 #BC5710;}
   .pl-card.escape{background:linear-gradient(135deg,#FFF3D6 0%,#FFD9A6 100%);border-color:#FFB14E;color:#5C3206;}
+  /* 🏛️ 토깽이·번개맨의 로마 탐험 진입 카드 */
+  .rome-entry.play-entry{background:linear-gradient(120deg,#E6F3FF 0%,#FFF4DA 50%,#FFE0CC 100%);border-color:#7FB8E6;box-shadow:0 14px 30px rgba(35,90,150,.16), inset 0 1px 0 #fff;}
+  .rome-entry.play-entry .pe-ic{font-size:28px;letter-spacing:-6px;line-height:1.15;}
+  .rome-entry.play-entry .pe-tx strong{color:#173E6B;word-break:keep-all;}
+  .rome-entry.play-entry .pe-tx span{color:#41688F;}
+  .rome-entry.play-entry .pe-go{background:linear-gradient(180deg,#F2734A,#D9491F);box-shadow:0 4px 0 #A8320F;}
+  .pl-card.rome{background:linear-gradient(135deg,#E6F3FF 0%,#FFE2C4 100%);border-color:#7FB8E6;color:#173E6B;}
+  .pl-card.rome .ic{font-size:30px;letter-spacing:-8px;line-height:1.15;}
+  .pl-card.rome .tx strong{word-break:keep-all;line-height:1.2;}
+  .pl-card.rome .tx strong br.rome-br{display:none;}
+  @media (max-width:500px){ .pl-card.rome .tx strong br.rome-br{display:inline;} }
   @keyframes ttsPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
   .replay.speaking,.say-btn.speaking,.dc-spk.speaking,.dc-exspk.speaking,.btn-big.speaking{animation:ttsPulse .75s ease-in-out infinite;}
   .say-btn.speaking{background:linear-gradient(180deg,#3B82F6,#1B55D0) !important;border-color:#1B55D0 !important;color:#fff !important;}
@@ -1195,6 +1206,11 @@
     <span class="pe-tx"><strong>수학 방탈출 대모험</strong><span>로마에서 오산 세마 할머니 집까지! 수학 문제로 문을 열어요</span></span>
     <span class="pe-go">출발 ▶</span>
   </a>
+  <a class="play-entry rome-entry" id="romeEntry" href="rome-adventure/" aria-label="토깽이·번개맨의 로마 탐험 열기">
+    <span class="pe-ic">🐰⚡</span>
+    <span class="pe-tx"><strong>토깽이·번개맨의 로마 탐험</strong><span>콜로세움의 보물을 찾아서! 점프하고 불꽃을 쏘며 로마를 달려요</span></span>
+    <span class="pe-go">모험 ▶</span>
+  </a>
   <button class="play-entry dict-entry" id="dictEntry" aria-label="3개국어 사전 열기">
     <span class="pe-ic">📖</span>
     <span class="pe-tx"><strong>3개국어 사전</strong><span>이탈리아어 · 한국어 · 영어 단어를 🔊 소리로 배워요</span></span>
@@ -1295,6 +1311,12 @@
     <a class="pl-card escape" id="modeEscape" href="math-escape/">
       <span class="ic">🧳</span>
       <span class="tx"><strong>수학 방탈출 대모험</strong><span>로마에서 오산 세마 할머니 집까지! 수학 문제로 문을 열어요!</span></span>
+      <span class="arrow">▶</span>
+      <span class="pastille"></span>
+    </a>
+    <a class="pl-card rome" id="modeRome" href="rome-adventure/">
+      <span class="ic">🐰⚡</span>
+      <span class="tx"><strong>토깽이·번개맨의<br class="rome-br">로마 탐험</strong><span>콜로세움의 보물을 찾아서! 점프하고 불꽃을 쏘며 로마를 달려요!</span></span>
       <span class="arrow">▶</span>
       <span class="pastille"></span>
     </a>
