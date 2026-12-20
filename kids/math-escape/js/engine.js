@@ -3,10 +3,10 @@
 //  화면(홈/게임/엔딩), 모달(문제·비밀번호·단서 수첩·관문 클리어),
 //  저장(localStorage) 을 모두 여기서 관리한다.
 // ─────────────────────────────────────────────────────────────
-import { AudioFx } from './audio.js';
-import { paintScene } from './art.js';
-import { HEROES, LEVELS, TRIPS, UPCOMING_TRIPS, DEFAULT_TRIP_ID } from './stages/index.js';
-import { SLOT_NAMES } from './stages/helpers.js';
+import { AudioFx } from './audio.js?v=2';
+import { paintScene } from './art.js?v=2';
+import { HEROES, LEVELS, TRIPS, UPCOMING_TRIPS, DEFAULT_TRIP_ID } from './stages/index.js?v=2';
+import { SLOT_NAMES, ask } from './stages/helpers.js?v=2';
 
 const SAVE_KEY = 'mathEscape.save.v1';
 const PREF_KEY = 'mathEscape.prefs.v1';
@@ -56,7 +56,7 @@ function save() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       hero: state.hero, level: state.level, tripId: state.tripId,
-      stageIndex: state.stageIndex, stageStates: state.stageStates,
+      stageIndex: state.stageIndex, stageId: currentStage().id, stageStates: state.stageStates,
       items: state.items, stats: state.stats, finished: state.finished
     }));
   } catch { /* ignore */ }
@@ -67,6 +67,9 @@ function loadSave() {
     if (!raw) return null;
     const s = JSON.parse(raw);
     if (!s || typeof s !== 'object') return null;
+    // 관문이 늘어나도 하던 곳에서 이어지게 번호 대신 이름으로 찾는다 (예전 기록에는 이름이 없고 관문이 5개였다)
+    const id = s.stageId || ['rome', 'fiumicino', 'airplane', 'incheon', 'osan'][s.stageIndex || 0];
+    s.stageIndex = Math.max(0, currentStagesOf(s).findIndex((x) => x.id === id));
     return s;
   } catch { return null; }
 }
@@ -114,6 +117,10 @@ function stageState(id) {
   return st;
 }
 function lockOf(stage) { return stage.hotspots.find((h) => h.kind === 'lock'); }
+// 걸어가는 관문: 다음에 풀 발판 (다 풀었으면 도착 지점)
+const isWalk = (stage) => stage.kind === 'walk';
+const walkDone = (stage) => stage.hotspots.filter((h) => h.kind === 'step' && stageState(stage.id).solved[h.id]).length;
+const nextStep = (stage) => stage.hotspots[walkDone(stage)];
 function missingSlots(stage, lock) {
   const st = stageState(stage.id);
   const out = [];
@@ -422,7 +429,6 @@ function enterStage(opts = {}) {
 function renderGame() {
   const game = $('#screen-game');
   const stage = currentStage();
-  const st = stageState(stage.id);
   const lock = lockOf(stage);
 
   game.innerHTML = `
@@ -432,14 +438,16 @@ function renderGame() {
         <span class="gt-step">관문 ${stage.order}/${currentStages().length}</span>
         <strong>${esc(stage.name)}</strong>
       </div>
-      <button class="gt-btn gt-notes" id="btnNotes" aria-label="단서 수첩 열기">💡<span class="gt-notes-t">단서</span> <b id="notesCount">0/${lock.digits}</b></button>
+      <button class="gt-btn gt-notes" id="btnNotes" aria-label="${lock ? '단서 수첩 열기' : '몇 칸 왔는지 보기'}">${lock ? '💡' : '👣'}<span class="gt-notes-t">${lock ? '단서' : '걸음'}</span> <b id="notesCount"></b></button>
       <button class="gt-btn" id="btnSound" aria-label="소리 켜기 끄기">${AudioFx.enabled ? '🔊' : '🔇'}</button>
     </header>
     <ol class="route" id="route" aria-label="여행 경로"></ol>
     <div class="scene-wrap" id="sceneWrap">
       <div class="scene" id="scene">
         <div class="scene-art" id="sceneArt">${paintScene(stage.scene)}</div>
+        ${lock ? '' : `<svg class="walk-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${[stage.start, ...stage.hotspots.map((h) => [h.x, h.y])].join(' ')}"/></svg>`}
         <div class="hotspots" id="hotspots"></div>
+        ${lock ? '' : `<div class="walker" id="walker" aria-hidden="true">${guideAvaHtml()}</div>`}
       </div>
     </div>
     <footer class="game-bottom">
@@ -462,7 +470,7 @@ function renderGame() {
     b.style.left = hs.x + '%';
     b.style.top = hs.y + '%';
     b.dataset.id = hs.id;
-    b.setAttribute('aria-label', `${hs.label} ${hs.kind === 'lock' ? '열기' : hs.kind === 'puzzle' ? '살펴보기' : '눌러보기'}`);
+    b.setAttribute('aria-label', `${hs.label} ${hs.kind === 'lock' ? '열기' : hs.kind === 'step' ? '풀기' : hs.kind === 'puzzle' ? '살펴보기' : '눌러보기'}`);
     b.innerHTML = `
       <span class="hs-bubble"><span class="hs-emoji">${hs.icon}</span><span class="hs-check" aria-hidden="true">✓</span></span>
       <span class="hs-label">${esc(hs.label)}</span>`;
@@ -472,7 +480,7 @@ function renderGame() {
 
   // 상단 버튼
   $('#btnHome', game).addEventListener('click', () => { snd('tap'); askLeave(); });
-  $('#btnNotes', game).addEventListener('click', () => { snd('tap'); openNotebook(); });
+  $('#btnNotes', game).addEventListener('click', () => { snd('tap'); lock ? openNotebook() : idleGuide(); });
   $('#btnSound', game).addEventListener('click', (e) => {
     AudioFx.setEnabled(!AudioFx.enabled);
     e.currentTarget.textContent = AudioFx.enabled ? '🔊' : '🔇';
@@ -493,13 +501,17 @@ function syncGameUi() {
     const hs = stage.hotspots.find((h) => h.id === btn.dataset.id);
     if (!hs) return;
     const done = !!st.solved[hs.id] || (hs.kind === 'lock' && st.completed);
+    btn.classList.toggle('now', !lock && !st.completed && hs === nextStep(stage));
     btn.classList.toggle('solved', done && hs.kind !== 'flavor');
     btn.classList.toggle('opened', hs.kind === 'lock' && !!st.completed);
   });
 
-  const missing = missingSlots(stage, lock);
   const cnt = $('#notesCount');
-  if (cnt) cnt.textContent = `${lock.digits - missing.length}/${lock.digits}`;
+  if (cnt) cnt.textContent = lock ? `${lock.digits - missingSlots(stage, lock).length}/${lock.digits}` : `${walkDone(stage)}/${stage.asks.length}`;
+  if (!lock) {
+    const n = walkDone(stage), at = st.completed ? stage.hotspots[n] : n ? stage.hotspots[n - 1] : { x: stage.start[0], y: stage.start[1] };
+    Object.assign($('#walker').style, { left: `${at.x}%`, top: `${at.y}%` });
+  }
 
   renderRoute();
   renderInventory();
@@ -564,6 +576,11 @@ function idleGuide() {
   const stage = currentStage();
   if (!stage) return;
   const st = stageState(stage.id);
+  if (isWalk(stage)) {
+    const n = walkDone(stage);
+    say(n === stage.asks.length ? '다 풀었어! 반짝이는 도착 지점을 눌러 봐!' : n ? `${stage.asks.length - n}문제만 더 풀면 도착이야! 반짝이는 ${n + 1}번을 눌러 봐.` : '반짝이는 1번을 눌러 봐! 맞히면 한 칸 앞으로 가.');
+    return;
+  }
   const lock = lockOf(stage);
   const missReq = missingRequires(stage, lock);
   const missSlots = missingSlots(stage, lock);
@@ -685,6 +702,14 @@ function onHotspot(hs, el) {
   void el.offsetWidth;
   el.classList.add('wiggle');
 
+  if (isWalk(stage)) {
+    if (st.completed || walkBusy) return;
+    const now = nextStep(stage);
+    if (hs === now) hs.kind === 'goal' ? finishWalk(stage) : openQuiz(hs);
+    else say(st.solved[hs.id] ? '여기는 벌써 지나왔어!' : `${now.label}부터 풀어야 갈 수 있어!`);
+    return;
+  }
+
   if (hs.kind === 'flavor') {
     say(pickRand(hs.lines));
     return;
@@ -732,8 +757,23 @@ function onHotspot(hs, el) {
   }
 }
 
+let walkBusy = false;   // 도착 지점으로 걸어가는 동안은 눌러도 반응하지 않는다
+function finishWalk(stage) {
+  if (stageState(stage.id).completed) return;
+  if (nextStep(stage).floor) { openElevator(nextStep(stage)); return; }
+  arrive(stage);
+}
+function arrive(stage) {
+  if (stage.item) addItem(stage.item);
+  snd(stage.sfx);
+  completeStage(nextStep(stage));
+}
+
 // ── 문제 풀기 ────────────────────────────────────────────────
+const FLOORS = [17, 18, 19, 20, 13, 14, 15, 16, 9, 10, 11, 12, 5, 6, 7, 8, 1, 2, 3, 4];   // 진짜 엘리베이터처럼 아래가 1층
+
 function pickQuestion(hs, level, rng = Math.random) {
+  if (hs.ask) return ask(state.stageIndex / (currentStages().length - 1), level, hs.ask, rng);
   const pools = hs.questions || {};
   let list;
   if (level === 'together') list = [...(pools.g1 || []), ...(pools.g2 || [])];
@@ -817,7 +857,7 @@ function openQuiz(hs) {
       if (hintBtn) hintBtn.disabled = true;
       setTimeout(() => {
         if (activeModal && activeModal.wrap === wrap) closeModal();
-        applySolve(hs, question.answer);
+        applySolve(hs, question.answer, question.eq);
       }, 950);
     } else {
       tries++;
@@ -857,11 +897,12 @@ function openQuiz(hs) {
   fm.opts.onClose = () => { currentQuestion = null; };
 }
 
-function applySolve(hs, answer) {
+function applySolve(hs, answer, eq) {
   currentQuestion = null;
   const stage = currentStage();
   const st = stageState(stage.id);
   st.solved[hs.id] = true;
+  if (eq) st.made = [...(st.made || []), eq];
   if (hs.slot != null) st.slots[hs.slot] = answer;
   if (hs.item) addItem(hs.item);
   state.stats.correct++;
@@ -869,6 +910,15 @@ function applySolve(hs, answer) {
   syncGameUi();
   const el = $(`#hotspots .hotspot[data-id="${hs.id}"]`);
   if (el) burstAt(el, 12);
+  if (isWalk(stage)) {
+    say(`${hs.rewardSays} ${eq ? `${eq}!` : '한 칸 앞으로!'}`);
+    snd('star');
+    if (nextStep(stage).kind === 'goal') {                        // 다섯 칸을 다 왔으면 저절로 도착
+      walkBusy = true;
+      setTimeout(() => { walkBusy = false; if (currentStage() === stage && state.screen === 'game') finishWalk(stage); }, 1500);
+    }
+    return;
+  }
   let msg = hs.rewardSays || '정답!';
   if (hs.slot != null) msg += ` ${slotName(hs.slot)} 자리 숫자는 ${answer}!`;
   const lock = lockOf(stage);
@@ -975,6 +1025,60 @@ function openLock(hs) {
   fm.opts.onClose = () => { activeLock = null; };
 }
 
+// ── 엘리베이터: 층 버튼을 누르면 그 층으로 움직인다 ──────────
+function openElevator(hs) {
+  const stage = currentStage();
+  const { wrap } = openModal(`
+    <div class="qm-left">
+      <button class="modal-x" data-close aria-label="닫기">✕</button>
+      <div class="qm-head">
+        <span class="qm-ic">${hs.icon}</span>
+        <div class="qm-titles"><small>${esc(hs.label)}</small><strong>할머니 집은 몇 층?</strong></div>
+      </div>
+      <div class="ev-screen"><span id="evArrow">·</span> <b id="evFloor">1</b>층</div>
+      <p class="qm-fb" id="evFb" aria-live="polite">할머니 집 층 버튼을 눌러 줘!</p>
+      <div class="lock-clues"><span class="lc-title">🔑 19 만드는 법</span>${(stageState(stage.id).made || []).map((eq) => `<span class="clue-chip">${esc(eq)}</span>`).join('')}</div>
+    </div>
+    <div class="qm-right"><div class="ev-pad">${FLOORS.map((n) => `<button class="ev-key" type="button" data-floor="${n}" aria-label="${n}층">${n}</button>`).join('')}</div></div>
+  `, { className: 'lock-modal', dismissible: true });
+  const floorEl = $('#evFloor', wrap), arrowEl = $('#evArrow', wrap), fbEl = $('#evFb', wrap), keys = $$('.ev-key', wrap);
+  let floor = 1;
+  const open = () => activeModal && activeModal.wrap === wrap;
+
+  const ride = (to) => {
+    if (!open()) return;                       // 타고 가다 창을 닫으면 멈춘다 (다시 누르면 1층부터)
+    if (floor !== to) {
+      floor += Math.sign(to - floor);
+      floorEl.textContent = floor;
+      snd('tick');
+      setTimeout(ride, 130, to);
+      return;
+    }
+    arrowEl.textContent = '·';
+    if (to === hs.floor) {
+      fbEl.textContent = `띵동! ${to}층이야!`;
+      fbEl.className = 'qm-fb ok';
+      snd('correct');
+      setTimeout(() => { if (open()) { closeModal(); arrive(stage); } }, 1100);
+      return;
+    }
+    const gap = Math.abs(hs.floor - to);
+    fbEl.textContent = `여기는 ${to}층이야. ${to} ${to < hs.floor ? '+' : '−'} ${gap} = ${hs.floor}! ${gap}층 더 ${to < hs.floor ? '올라가자' : '내려가자'}!`;
+    fbEl.className = 'qm-fb bad';
+    keys.forEach((b) => { b.disabled = false; b.classList.remove('on'); });
+  };
+  keys.forEach((b) => b.addEventListener('click', () => {
+    const to = Number(b.dataset.floor);
+    keys.forEach((k) => { k.disabled = true; });
+    b.classList.add('on');
+    arrowEl.textContent = to > floor ? '▲' : to < floor ? '▼' : '·';
+    fbEl.textContent = '슈우웅~';
+    fbEl.className = 'qm-fb';
+    snd('pop');
+    ride(to);
+  }));
+}
+
 function completeStage(hs) {
   const stage = currentStage();
   const st = stageState(stage.id);
@@ -1068,10 +1172,10 @@ function openNotebook() {
 //  엔딩
 // ════════════════════════════════════════════════════════════
 function computeStars() {
-  const { wrong = 0, hints = 0 } = state.stats;
+  const { wrong = 0, hints = 0, correct = 0 } = state.stats, slips = Math.max(wrong, hints) / Math.max(1, correct);   // 문제 수에 견줘서
   let s = 3;
-  if (wrong >= 5 || hints >= 4) s -= 1;
-  if (wrong >= 10 || hints >= 8) s -= 1;
+  if (slips >= 0.3) s -= 1;
+  if (slips >= 0.6) s -= 1;
   return Math.max(1, s);
 }
 
@@ -1132,7 +1236,7 @@ function renderEnding() {
 
       <div class="ending-meta">
         <span class="em-chip">${level.icon} ${esc(level.grade)} · ${esc(level.name)}</span>
-        <span class="em-chip">🧭 로마 → 오산 세마 · 5개 관문 완주</span>
+        <span class="em-chip">🧭 로마 → 오산 세마 · ${currentStages().length}개 관문 완주</span>
       </div>
 
       <div class="ending-items"><span class="ei-title">🎒 모은 물건</span>${itemsHtml}</div>

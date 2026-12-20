@@ -7,7 +7,7 @@
 
   const TILE = 48, ROWS = 12, VIEW_W = 960, VIEW_H = 540;
   const GROUND_TOP_ROW = 10;                     // 지면 윗면 y = 480
-  const T = { EMPTY: 0, GROUND: 1, PLAT: 2, BRICK: 3, QBLOCK: 4, USED: 5, HARD: 6, COINBRICK: 7 };
+  const T = { EMPTY: 0, GROUND: 1, PLAT: 2, BRICK: 3, QBLOCK: 4, USED: 5, HARD: 6, COINBRICK: 7, CRUMBLE: 8 };
 
   /* =========================================================
      챕터 목록 — 맵(build)이 등록된 챕터만 플레이할 수 있어요
@@ -39,6 +39,7 @@
     const chests = [];
     const checkpoints = [];
     const secrets = [];              // 비밀 방 (겉은 벽처럼 보이지만 들어갈 수 있는 곳)
+    const springs = [], lamps = [];   // 튀어 오르는 곳, 횃불 (어두운 챕터)
     let boss = null;
     let startX = 3.5 * TILE, startY = G0 * TILE, finishX = 0, finishY = G0 * TILE;
 
@@ -46,6 +47,10 @@
     function set(c, r, v) { if (c >= 0 && c < cols && r >= 0 && r < rows) grid[idx(c, r)] = v; }
     function ground(c0, c1, r0) { for (let c = c0; c <= c1; c++) for (let r = r0 == null ? G0 : r0; r < rows; r++) set(c, r, T.GROUND); }
     function plat(c0, c1, r) { for (let c = c0; c <= c1; c++) set(c, r, T.PLAT); }
+    function crumble(c0, c1, r) { for (let c = c0; c <= c1; c++) set(c, r, T.CRUMBLE); }   // 밟으면 무너졌다가 다시 생긴다
+    function fill(c0, c1, r0, r1) { for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) set(c, r, T.GROUND); }
+    function spring(c, row) { springs.push({ x: (c + 0.5) * TILE, y: row * TILE, t: 9 }); }
+    function lamp(c, r) { lamps.push({ x: (c + 0.5) * TILE, y: r * TILE }); }
     function brick(c, r) { set(c, r, T.BRICK); }
     function coinbrick(c, r) { set(c, r, T.COINBRICK); }
     function qblock(c, r, content) { set(c, r, T.QBLOCK); contents.set(idx(c, r), content || 'coin'); }
@@ -54,12 +59,12 @@
     function pxCoin(x, y) { coins.push({ x: x, y: y, taken: false }); }
     function gelato(c, rTop) { items.push({ type: 'gelato', x: (c + 0.5) * TILE, y: rTop * TILE - 30, taken: false, baseY: rTop * TILE - 30 }); }
     // 아래 row: 서 있을 바닥 줄 (안 적으면 기본 지면)
-    function soldier(c, cMin, cMax, row) {
-      enemies.push({ type: 'soldier', x: (c + 0.5) * TILE, y: (row == null ? G0 : row) * TILE, w: 38, h: 58, vx: 62, dir: 1, minX: cMin * TILE + 14, maxX: cMax * TILE - 14, defeated: false, state: 'walk', stateT: 0, walk: Math.random() * 6 });
+    function soldier(c, cMin, cMax, row, skin) {
+      enemies.push({ type: 'soldier', skin: skin || 'soldier', x: (c + 0.5) * TILE, y: (row == null ? G0 : row) * TILE, w: 38, h: 58, vx: 62, dir: 1, minX: cMin * TILE + 14, maxX: cMax * TILE - 14, defeated: false, state: 'walk', stateT: 0, walk: Math.random() * 6 });
     }
-    function pigeon(c, r, rangeT, amp) {
+    function pigeon(c, r, rangeT, amp, skin) {
       const ax = (c + 0.5) * TILE, ay = (r + 0.5) * TILE;
-      enemies.push({ type: 'pigeon', ax: ax, ay: ay, x: ax, y: ay, w: 34, h: 30, range: rangeT * TILE, amp: amp, phase: Math.random() * 6.28, dir: 1, defeated: false, state: 'fly', stateT: 0 });
+      enemies.push({ type: 'pigeon', skin: skin || 'pigeon', ax: ax, ay: ay, x: ax, y: ay, w: 34, h: 30, range: rangeT * TILE, amp: amp, phase: Math.random() * 6.28, dir: 1, defeated: false, state: 'fly', stateT: 0 });
     }
     function stone(c, cMin, cMax, row) {
       enemies.push({ type: 'stone', x: (c + 0.5) * TILE, y: (row == null ? G0 : row) * TILE, w: 44, h: 44, vx: 150, dir: 1, minX: cMin * TILE + 22, maxX: cMax * TILE - 22, roll: 0, defeated: false, state: 'roll', stateT: 0 });
@@ -78,12 +83,12 @@
     }
     // 보스 방: cL·cR 칸에 철문이 서고, 안으로 들어가면 왼쪽 문이 닫힌다
     function bossRoom(cL, cR) {
-      boss = { cL: cL, cR: cR, maxHp: 15 };
+      boss = { cL: cL, cR: cR, maxHp: (chapter.boss && chapter.boss.hp) || 15 };
     }
 
     chapter.build({
       G0, ground, plat, brick, coinbrick, qblock, hard, tileCoin, pxCoin, gelato,
-      soldier, pigeon, stone, chest, checkpoint, start, finish, secret, bossRoom
+      soldier, pigeon, stone, chest, checkpoint, start, finish, secret, bossRoom, crumble, fill, spring, lamp
     });
 
     function tileAt(c, r) {
@@ -93,7 +98,7 @@
     function isSolid(t) { return t !== T.EMPTY; }
 
     return {
-      cols, rows, grid, grid0: grid.slice(), contents, coins, items, enemies, chests, checkpoints, secrets, boss,
+      cols, rows, grid, grid0: grid.slice(), contents, coins, items, enemies, chests, checkpoints, secrets, boss, springs, lamps,
       startX, startY, finishX, finishY, groundY: G0 * TILE, tileAt, isSolid,
       idx, width: cols * TILE, height: rows * TILE,
       totalCoins: coins.length, totalChests: chests.length
@@ -469,12 +474,15 @@
   /* =========================================================
      타일 캔버스들
      ========================================================= */
-  function makeTiles() {
+  function makeTiles(tint) {
     const S = 2, T0 = 48;
     const tiles = {};
     function tile(name, draw) {
       const o = mk(T0, T0, S);
       draw(o.g);
+      if (tint && /ground|plat|hard|crumble/.test(name)) {       // 챕터마다 돌 색을 조금씩 다르게
+        o.g.globalCompositeOperation = 'multiply'; o.g.fillStyle = tint; o.g.beginPath(); o.g.roundRect(0, 0, T0, name === 'crumble' ? 27 : T0, name.startsWith('ground') ? 0 : 6); o.g.fill();
+      }
       tiles[name] = o.c;
     }
     const OUT = '#6e4526';
@@ -547,6 +555,13 @@
       // 금 장식 점
       g.fillStyle = '#ffd34d'; g.beginPath(); g.arc(24, 24, 3.4, 0, 7); g.fill();
       g.strokeStyle = '#8a5312'; g.lineWidth = 1.2; g.stroke();
+    });
+
+    // 금이 간 발판
+    tile('crumble', function (g) {
+      g.fillStyle = '#d9b98c'; g.beginPath(); g.roundRect(1, 1, T0 - 2, 26, 6); g.fill(); g.strokeStyle = OUT; g.lineWidth = 2.6; g.stroke();
+      g.fillStyle = 'rgba(255,250,235,.6)'; g.fillRect(5, 4, T0 - 10, 3);
+      g.strokeStyle = '#6e4526'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(14, 2); g.lineTo(20, 11); g.lineTo(13, 18); g.lineTo(18, 26); g.moveTo(34, 2); g.lineTo(29, 12); g.lineTo(36, 26); g.stroke();
     });
 
     // 벽돌 (테라코타)
@@ -645,6 +660,6 @@
 
   global.Level = {
     TILE, ROWS, VIEW_W, VIEW_H, GROUND_TOP_ROW, T, buildLevel, chapters, defineChapter,
-    makeColosseum, makePines, makeNear, makeTiles, clouds
+    makeColosseum, makePines, makeNear, makeTiles, clouds, mk, rnd
   };
 })(window);

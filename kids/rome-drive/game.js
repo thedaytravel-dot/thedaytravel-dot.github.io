@@ -1,13 +1,14 @@
 /* 토깽이 · 번개맨의 로마 드라이브 — 운전, 자유 운전(도장 모으기), 레이스, 화면, 소리 */
 (function () {
   'use strict';
-  const M = window.Rome, { GL3, model, TAU } = window.Engine, City = window.City;
+  const M = window.Town, TOWN = M.spec, { GL3, model, TAU } = window.Engine, City = window.City;
   const $ = (id) => document.getElementById(id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
   const turn = (a, b) => { const d = (b - a) % TAU; return d > Math.PI ? d - TAU : d < -Math.PI ? d + TAU : d; };   // a 에서 b 로 가는 가까운 각도
   const MAX = 12, KMH = 30 / MAX, CAR_R = 1.5;                      // 게임 속 12 = 시속 30km (로마 시내 제한속도)
   const NAME = { rabbit: '토깽이', lightning: '번개맨' }, FACE = { rabbit: '🐰', lightning: '⚡' };
-  const NS = M.LANDMARKS.length;
+  const NS = M.LANDMARKS.length, ALL = Object.values(window.Towns), IDS = ALL.flatMap((t) => t.landmarks.map((l) => l.id)), RACES = ALL.flatMap((t) => t.courses.map((c) => c.id));
+  const tail = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? a : b);   // 받침에 맞는 조사
 
   /* ---------- 저장 ---------- */
   const KEY = 'romeDrive.save.v1';
@@ -18,18 +19,18 @@
     save = { hero: d && d.hero === 'lightning' ? 'lightning' : 'rabbit', mute: !!(d && d.mute), rabbit: blank(), lightning: blank() };
     for (const h of ['rabbit', 'lightning']) {
       const s = d && d[h]; if (!s) continue;
-      if (Array.isArray(s.stamps)) save[h].stamps = M.LANDMARKS.map((l) => l.id).filter((id) => s.stamps.includes(id));
+      if (Array.isArray(s.stamps)) save[h].stamps = IDS.filter((id) => s.stamps.includes(id));   // 다른 도시에서 모은 것도 지킨다
       if (s.coins > 0) save[h].coins = Math.floor(s.coins);
-      for (const c of M.COURSES) if (s.best && s.best[c.id] > 0) save[h].best[c.id] = s.best[c.id];
+      for (const id of RACES) if (s.best && s.best[id] > 0) save[h].best[id] = s.best[id];
     }
   }
   function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* 저장 공간이 없어도 놀 수는 있다 */ } }
-  const mine = () => save[save.hero];
+  const mine = () => save[save.hero], got = () => M.LANDMARKS.filter((l) => mine().stamps.includes(l.id)).length;   // got: 이 도시에서 모은 도장 수
 
   /* ---------- 소리 (Web Audio 합성) ---------- */
   const Snd = (function () {
     let ac, master, eng, engG, musicAt = 0, beat = 0;
-    const MEL = [69, 72, 76, 75, 76, 72, 69, 72, 76, 77, 76, 74, 72, 74, 71, 67, 71, 74, 72, 71, 69, 68, 69, 71, 72, 76, 81, 80, 81, 76, 77, 76, 74, 72, 74, 76, 77, 74, 71, 76, 72, 69, 71, 68, 64, 69, 0, 0], BASS = [45, 45, 43, 45, 45, 41, 43, 45];
+    const [MEL, BASS] = TOWN.music || [[69, 72, 76, 75, 76, 72, 69, 72, 76, 77, 76, 74, 72, 74, 71, 67, 71, 74, 72, 71, 69, 68, 69, 71, 72, 76, 81, 80, 81, 76, 77, 76, 74, 72, 74, 76, 77, 74, 71, 76, 72, 69, 71, 68, 64, 69, 0, 0], [45, 45, 43, 45, 45, 41, 43, 45]];
     const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
     function tone(f0, f1, len, type, vol, when) {
       if (!ac) return; const t = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
@@ -85,10 +86,10 @@
       // 장애물은 가끔만: 길 네 개에 하나쯤, 동전과 반대쪽 차선에
       if (len > 30 && R() < 0.3) {
         const t = len * (0.3 + R() * 0.4), s = side > 0 ? -2.9 : 2.9, kind = ['cone', 'cone', 'crate', 'barrel'][Math.floor(R() * 4)];
-        for (let i = 0; i < (kind === 'cone' ? 3 : 1); i++) { const p = put(t + i * 1.7, s + (i - 1) * 0.5); if (Math.hypot(p.x - 15, p.z + 10) > 34) things.push({ kind: kind, x: p.x, z: p.z, hx: p.x, hz: p.z, y: 0, vx: 0, vy: 0, vz: 0, r: R() * 6, rx: 0, gone: 0 }); }
+        for (let i = 0; i < (kind === 'cone' ? 3 : 1); i++) { const p = put(t + i * 1.7, s + (i - 1) * 0.5); if (Math.hypot(p.x - TOWN.start[0], p.z - TOWN.start[1]) > 24 && Math.hypot(p.x - TOWN.title[0], p.z - TOWN.title[1]) > 20) things.push({ kind: kind, x: p.x, z: p.z, hx: p.x, hz: p.z, y: 0, vx: 0, vy: 0, vz: 0, r: R() * 6, rx: 0, gone: 0 }); }
       }
     });
-    flocks = M.LANDMARKS.filter((l) => l.id !== 'bocca').map((l) => { const q = M.road(l.spot[0], l.spot[1]), dx = l.x - q.x, dz = l.z - q.z, d = Math.hypot(dx, dz); return { x: q.x + dx / d * 8.6, z: q.z + dz / d * 8.6, fly: 0, birds: Array.from({ length: 5 }, () => ({ a: R() * TAU, r: 0.6 + R() * 1.8, h: R() * TAU, k: 0.7 + R() * 0.6 })) }; });
+    flocks = M.LANDMARKS.filter((l) => l.birds !== false).map((l) => { const q = M.road(l.spot[0], l.spot[1]), dx = l.x - q.x, dz = l.z - q.z, d = Math.hypot(dx, dz); return { x: q.x + dx / d * 8.6, z: q.z + dz / d * 8.6, fly: 0, birds: Array.from({ length: 5 }, () => ({ a: R() * TAU, r: 0.6 + R() * 1.8, h: R() * TAU, k: 0.7 + R() * 0.6 })) }; });
   }
   function confetti(x, y, z, n) {
     for (let i = 0; i < n && bits.length < 90; i++) { const a = Math.random() * TAU, s = 2 + Math.random() * 5; bits.push({ x: x, y: y, z: z, vx: Math.cos(a) * s, vy: 6 + Math.random() * 6, vz: Math.sin(a) * s, r: Math.random() * 6, c: Math.floor(Math.random() * 5), t: 2.6 }); }
@@ -101,22 +102,24 @@
   function letGo() { for (const k in input) input[k] = false; document.querySelectorAll('.pad.on').forEach((e) => e.classList.remove('on')); }
   function goTitle() {
     S.mode = 'title'; race = null; goal = null; route = []; scatter();
-    Object.assign(me, newCar(), { x: 11.5, z: 19, h: Math.PI - 0.25 }); Object.assign(pal, newCar(), { x: 18.5, z: 19, h: Math.PI + 0.25 });
+    const [x, z, h] = TOWN.title, sx = Math.cos(h) * 3.5, sz = -Math.sin(h) * 3.5; place(me, x + sx, z + sz, h - 0.25); place(pal, x - sx, z - sz, h + 0.25);
     cam.snap = true; show('title'); drawTitle();
   }
   function drawTitle() {
     document.body.dataset.hero = save.hero;
     document.querySelectorAll('.hero').forEach((e) => { const on = e.dataset.hero === save.hero; e.classList.toggle('on', on); e.setAttribute('aria-pressed', on); });
-    $('freeInfo').textContent = '도장 ' + mine().stamps.length + '/' + NS + ' · 🪙 ' + mine().coins;
+    $('freeInfo').textContent = '도장 ' + got() + '/' + NS + ' · 🪙 ' + mine().coins;
     M.COURSES.forEach((c) => { const b = mine().best[c.id]; $('best-' + c.id).textContent = b ? '🏆 ' + clock(b) : c.level; });
   }
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') + '.' + Math.floor(t * 10 % 10);
   function place(car, x, z, h) { Object.assign(car, newCar(), { x: x, z: z, h: h }); }
   function startFree() {
     Snd.start(); S.kind = 'free'; S.mode = 'play'; S.time = 0; S.coins = 0; race = null; scatter();
-    place(me, 12.5, -34, 0); palLoop = M.loop(M.COURSES[2].path); palS = 45; movePal(0); pickGoal(); cam.snap = true; show(null);
-    toast(mine().stamps.length === NS ? '마음껏 로마를 달려 보자! 🚗' : '노란 화살표를 따라가서 도장을 모아 보자! 🚗', 3.2);
+    place(me, ...TOWN.start); palLoop = M.loop(M.COURSES[2].path); palS = palStart(); movePal(0); pickGoal(); cam.snap = true; show(null);
+    toast(got() === NS ? '마음껏 ' + tail(TOWN.name, '을', '를') + ' 달려 보자! 🚗' : '노란 화살표를 따라가서 도장을 모아 보자! 🚗', 3.2);
   }
+  // 친구는 내 앞 30쯤에서 출발한다
+  function palStart() { let s0 = 0, best = 1e9; for (let s = 0; s < palLoop.len; s += 4) { const q = palLoop.pos(s), d = Math.hypot(q.x - me.x, q.z - me.z); if (d < best) { best = d; s0 = s; } } return s0 + 30; }
   function startRace(id) {
     Snd.start(); const c = M.COURSES.find((q) => q.id === id), L = M.loop(c.path), n = Math.round(L.len / 52);
     S.kind = 'race'; S.mode = 'count'; S.time = 0; S.coins = 0; scatter();
@@ -131,10 +134,10 @@
   }
   function stamp(l) {
     mine().stamps.push(l.id); store(); Snd.win(); card = l; S.mode = 'card'; S.cardT = 0;
-    const n = mine().stamps.length, all = n === NS;
+    const n = got(), all = n === NS;
     $('cardKick').textContent = all ? '🎉 도장 ' + NS + '개를 다 모았어!' : '도장 쾅! ' + n + ' / ' + NS;
     $('cardIcon').textContent = l.icon; $('cardName').textContent = l.name; $('cardFact').textContent = l.fact;
-    $('cardGo').textContent = all ? '나는 로마 박사! 🎓' : '다시 출발! 🚗';
+    $('cardGo').textContent = all ? '나는 ' + TOWN.name + ' 박사! 🎓' : '다시 출발! 🚗';
     show('card');
   }
   function finish() {
@@ -232,8 +235,8 @@
   const inWall = (x, z) => M.solids.some((s) => { if (s.r) return s.r > 5 && Math.hypot(x - s.x, z - s.z) < s.r + 0.8; const dx = x - s.x, dz = z - s.z, c = Math.cos(s.ry), n = Math.sin(s.ry); return s.hd > 2 && Math.abs(dx * c - dz * n) < s.hw + 0.8 && Math.abs(dx * n + dz * c) < s.hd + 0.8; });
   function camera(dt) {
     let e, t, k = cam.snap ? 1 : Math.min(1, dt * 7);
-    if (S.mode === 'title' || S.mode === 'load') { const a = Math.PI + Math.sin(S.t * 0.16) * 0.55; e = [15 + Math.sin(a) * 13, 4.6, 19 + Math.cos(a) * 13]; t = [15, 3.4, 19]; }
-    else if (S.mode === 'card') { const a = card.ry + Math.sin(S.cardT * 0.22) * 0.9, [d, y] = card.look, kx = card.keep[0], kz = card.keep[1]; e = [kx + Math.sin(a) * d, y, kz + Math.cos(a) * d]; t = [card.x, 5, card.z]; k = cam.snap ? 1 : Math.min(1, dt * 3); }
+    if (S.mode === 'title' || S.mode === 'load') { const a = Math.PI + Math.sin(S.t * 0.16) * 0.55; const [x, z, h] = TOWN.title, b = a + h - Math.PI; e = [x + Math.sin(b) * 13, 4.6, z + Math.cos(b) * 13]; t = [x, 3.4, z]; }
+    else if (S.mode === 'card') { const a = (card.view == null ? card.ry : card.view) + Math.sin(S.cardT * 0.22) * 0.9, [d, y] = card.look, kx = card.keep[0], kz = card.keep[1]; e = [kx + Math.sin(a) * d, y, kz + Math.cos(a) * d]; t = [card.x, 5, card.z]; k = cam.snap ? 1 : Math.min(1, dt * 3); }
     else {
       const look = S.mode === 'result' ? me.h + Math.PI + S.t * 0.4 : me.h; cam.h = cam.snap ? look : cam.h + turn(cam.h, look) * Math.min(1, dt * 4.2);
       const s = Math.sin(cam.h), c = Math.cos(cam.h); let d = 8.6; for (let q = 2.5; q <= 8.6; q += 0.6) if (inWall(me.x - s * q, me.z - c * q)) { d = Math.max(2.6, q - 0.6); break; }
@@ -266,6 +269,7 @@
     if (aim) { const a = Math.atan2(aim.x - me.x, aim.z - me.z); G.mesh(P.arrow, model(me.x, 4.55 + Math.sin(S.t * 5) * 0.12, me.z, a, Math.PI / 2 - 0.7, 0, 0.6), true); }
     for (const c of world3.solid) if (G.sees(c.c, c.r)) G.mesh(c);
     for (let i = 0; i < 7; i++) { const a = i * 0.9 + S.t * 0.004; G.mesh(P.cloud, model(-5 + Math.sin(a) * 250, 74 + (i * 17) % 30, -5 + Math.cos(a) * 250, a, 0, 0, 1.1 + (i % 3) * 0.35), true); }
+    if (world3.glow) G.mesh(world3.glow, null, true);
     G.ground(world3.ground, world3.tex, world3.detail, world3.map); G.water(world3.water, S.t); G.sky();
     const B = []; for (const c of [me, pal]) B.push({ x: c.x - 0.25, y: 0.05, z: c.z - 0.25, r: 1.55, rz: 2.4, ry: c.h, c: [0.1, 0.07, 0.14, 0.5 / (1 + c.bob)] });
     for (const t of things) if (near(t.x, t.z, 60)) B.push({ x: t.x, y: 0.04, z: t.z, r: 0.8, c: [0.1, 0.07, 0.14, 0.35] });
@@ -279,10 +283,10 @@
   /* ---------- 계기판 ---------- */
   let mini, hudKey = '';
   function hud() {
-    const k = Math.round(Math.abs(me.v) * KMH), key = [k, S.coins, mine().stamps.length, race ? (palS > progress()) + '|' + Math.floor(S.time * 10) : goal && goal.id + Math.round(left() / 5)].join();
+    const k = Math.round(Math.abs(me.v) * KMH), key = [k, S.coins, got(), race ? (palS > progress()) + '|' + Math.floor(S.time * 10) : goal && goal.id + Math.round(left() / 5)].join();
     if (key !== hudKey) {
       hudKey = key; $('kmh').textContent = k; $('needle').style.transform = 'rotate(' + (-110 + k / 30 * 220) + 'deg)'; $('coins').textContent = S.coins;
-      $('mission').textContent = race ? (palS > progress() ? '2등' : '1등') + ' · ⏱ ' + clock(S.time) : goal ? goal.icon + ' ' + goal.name + ' ' + Math.round(left() / 5) * 5 + 'm' : '🎓 도장 다 모았어! 마음껏 달리자'; $('stamps').textContent = race ? '🚩 ' + race.next + '/' + race.gates.length : '🏅 ' + mine().stamps.length + '/' + NS;
+      $('mission').textContent = race ? (palS > progress() ? '2등' : '1등') + ' · ⏱ ' + clock(S.time) : goal ? goal.icon + ' ' + goal.name + ' ' + Math.round(left() / 5) * 5 + 'm' : '🎓 도장 다 모았어! 마음껏 달리자'; $('stamps').textContent = race ? '🚩 ' + race.next + '/' + race.gates.length : '🏅 ' + got() + '/' + NS;
     }
     const c = $('mini'), g = c.getContext('2d'), n = c.width, f = (x, z) => [(x - world3.map[0]) * world3.map[2] * n, (z - world3.map[1]) * world3.map[2] * n];
     g.drawImage(mini, 0, 0, n, n); g.lineJoin = g.lineCap = 'round';
@@ -298,6 +302,7 @@
 
   /* ---------- 버튼·키보드 ---------- */
   function wire() {
+    document.querySelectorAll('[data-town]').forEach((e) => e.addEventListener('click', () => { if (e.dataset.town === M.id) return; store(); try { localStorage.setItem('romeDrive.town.v1', e.dataset.town); } catch (x) { return; } $('loadText').textContent = making(window.Towns[e.dataset.town]); $('loading').classList.remove('hidden'); setTimeout(() => location.reload(), 60); }));
     document.querySelectorAll('.hero').forEach((e) => e.addEventListener('click', () => { save.hero = e.dataset.hero; store(); Snd.start(); Snd.horn(); drawTitle(); }));
     $('free').addEventListener('click', startFree); document.querySelectorAll('[data-course]').forEach((e) => e.addEventListener('click', () => startRace(e.dataset.course)));
     $('cardGo').addEventListener('click', () => { S.mode = 'play'; cam.snap = true; pickGoal(); show(null); });
@@ -329,16 +334,21 @@
     if (raw < 0.2) { slow += raw; if (++seen === 90) { if (slow / 90 > 0.023 && scale > 0.55) scale -= 0.15; slow = seen = 0; } }
   }
   function init() {
-    load(); wire(); muteIcon(); G = new GL3(canvas);
+    load(); wire(); muteIcon(); G = new GL3(canvas); Object.assign(G.theme, TOWN.theme);
     const c = City.build(), big = G.gl.getParameter(G.gl.MAX_TEXTURE_SIZE) >= 4096 && (navigator.deviceMemory || 4) >= 4 ? 4096 : 2048, art = City.paintGround(big);
     mini = document.createElement('canvas'); mini.width = mini.height = 320; mini.getContext('2d').fillStyle = '#5fb7c4'; mini.getContext('2d').fillRect(0, 0, 320, 320); mini.getContext('2d').imageSmoothingQuality = 'high'; mini.getContext('2d').drawImage(art, 0, 0, 320, 320);
-    world3 = { solid: c.solid.map((m) => G.upload(m)), water: G.raw(c.water), ground: G.raw(c.ground), map: c.map, tex: G.texture(art), detail: G.texture(City.cobbles(), true) };
+    world3 = { solid: c.solid.map((m) => G.upload(m)), glow: c.glow && G.upload(c.glow), water: G.raw(c.water), ground: G.raw(c.ground), map: c.map, tex: G.texture(art), detail: G.texture(City.cobbles(), true) };
     art.width = art.height = 1;                                    // 큰 그림은 그래픽 메모리로 옮겼으니 비운다
     const up = (f) => ({ rabbit: G.upload(f('rabbit')), lightning: G.upload(f('lightning')) }); P = { car: up(City.car), driver: up(City.driver), wheel: up(City.wheel), bit: [0xff5f8f, 0xffd23f, 0x4fb4ff, 0x6fd06a, 0xffffff].map((q) => G.upload(City.props.confetti(q))) };
     for (const k of ['cone', 'crate', 'barrel', 'pigeon', 'coin', 'arrow', 'gate', 'cloud']) P[k] = G.upload(City.props[k]());
     goTitle(); $('loading').classList.add('hidden'); requestAnimationFrame(frame);
   }
   window.__drive = { S, me, pal, cam, input, step, render, hud, startFree, startRace, goTitle, rescue, get G() { return G; }, get race() { return race; }, get route() { return route; }, get goal() { return goal; }, get things() { return things; }, get coins() { return coins; }, get world() { return world3; }, get save() { return save; }, reload() { load(); goTitle(); } };
+  // 도시에 맞는 글과 버튼
+  const making = (t) => t.icon + ' ' + tail(t.name, '을', '를') + ' 만드는 중…';
+  $('town').textContent = TOWN.name; $('loadText').textContent = making(TOWN);
+  $('towns').innerHTML = ALL.map((t) => '<button class="town' + (t.id === M.id ? ' on' : '') + '" data-town="' + t.id + '" aria-pressed="' + (t.id === M.id) + '"><i>' + t.icon + '</i>' + t.name + '</button>').join('');
+  $('courses').innerHTML = M.COURSES.map((c) => '<button class="btn" data-course="' + c.id + '"><b>' + c.icon + ' ' + c.name + '</b><span id="best-' + c.id + '"></span></button>').join('');
   // 첫 화면("로마를 만드는 중")이 먼저 보이게 한 박자 쉬고 만든다
-  setTimeout(() => { try { init(); } catch (e) { console.error(e); $('loading').innerHTML = '<p>이 기기에서는 3D 로마를 열 수 없어요 😢</p><a class="btn" href="../">돌아가기</a>'; } }, 60);
+  setTimeout(() => { try { init(); } catch (e) { console.error(e); $('loading').innerHTML = '<p>이 기기에서는 3D 도시를 열 수 없어요 😢</p><a class="btn" href="../">돌아가기</a>'; } }, 60);
 })();

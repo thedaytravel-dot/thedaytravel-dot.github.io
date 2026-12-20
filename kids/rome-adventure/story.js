@@ -1,7 +1,7 @@
 /* =========================================================
    story.js — 스토리 카드 그림 (이야기 글은 levels/ch*.js 의 intro · outro)
    카드: { who: 'hero'|'pal'|'doctor'|'narr', text, scene?: 'night', prop?, cast: [...], sfx? }
-   cast: { who: 'hero'|'pal'|'doctor'|'captain'|'soldier'|'pigeon'|'stone', x, pose?, flip?, size? }
+   cast: { who: 'hero'|'pal'|'doctor'|대장(bosses.js)|'soldier'|'pigeon'|'stone', x, pose?, flip?, size? }
    ========================================================= */
 (function (global) {
   'use strict';
@@ -68,6 +68,7 @@
     g.restore();
   }
 
+  const pieceX = (n) => 51.5 - (n - 1) * 21;       // n 번째 조각이 가운데 오게
   const props = {
     key(g, t) { glow(g, 480, 190, 190, t); key(g, 480, 190 + Math.sin(t * 2) * 8, 2.6, -0.25); },
     stolenKey(g, t) { glow(g, 650, 165, 120, t); key(g, 650, 165, 1.7, -0.3 + Math.sin(t * 4) * 0.1); },
@@ -79,14 +80,14 @@
         key(g, 480 + Math.cos(a) * 350 * e + (2.5 - i) * 21 * 1.7, 225 + Math.sin(a) * 160 * e + Math.sin(t * 2 + i) * 5, 1.7, 0, i);
       }
     },
-    piece(g, t) { glow(g, 480, 130, 140, t); key(g, 480 + 52 * 2.4, 130 + Math.sin(t * 2.5) * 7, 2.4, 0, 0); },
-    // 찾은 조각 1/6
-    slots(g, t) {
+    piece(g, t, n) { glow(g, 480, 130, 140, t); key(g, 480 + pieceX(n) * 2.4, 130 + Math.sin(t * 2.5) * 7, 2.4, 0, n - 1); },
+    // 지금까지 찾은 조각 n/6
+    slots(g, t, n) {
       for (let i = 0; i < 6; i++) {
         const x = 255 + i * 90;
         g.fillStyle = 'rgba(30,14,10,.72)'; g.beginPath(); g.roundRect(x - 38, 44, 76, 92, 14); g.fill();
-        g.strokeStyle = i === 0 ? '#ffd34d' : 'rgba(255,220,150,.4)'; g.lineWidth = 4; g.stroke();
-        if (i === 0) key(g, x + 52 * 1.5, 90 + Math.sin(t * 3) * 3, 1.5, 0, 0);
+        g.strokeStyle = i < n ? '#ffd34d' : 'rgba(255,220,150,.4)'; g.lineWidth = 4; g.stroke();
+        if (i < n) key(g, x + pieceX(i + 1) * 1.5, 90 + Math.sin(t * 3 + i) * 3, 1.5, 0, i);
         else { g.fillStyle = 'rgba(255,230,180,.55)'; g.font = '900 38px "Malgun Gothic",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', x, 91); }
       }
     },
@@ -103,7 +104,7 @@
     }
   };
 
-  function draw(canvas, card, t, hero, backdrop) {
+  function draw(canvas, card, t, hero, backdrop, n) {
     const g = canvas.getContext('2d'), night = card.scene === 'night';
     const pal = hero === 'rabbit' ? 'lightning' : 'rabbit';
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -121,7 +122,7 @@
     g.fillStyle = night ? '#3c3157' : '#a9794d'; g.fillRect(0, FLOOR - 8, W, H);
     g.fillStyle = night ? '#51456f' : '#7fb05a'; g.fillRect(0, FLOOR - 12, W, 10);
 
-    if (card.prop) props[card.prop](g, t);
+    if (card.prop) props[card.prop](g, t, n);
     card.cast.forEach((c, i) => {
       const s = c.size || 1.7, isHero = c.who === 'hero' || c.who === 'pal';
       const talking = c.who === card.who, y = FLOOR + 22 - (talking ? Math.abs(Math.sin(t * 6)) * 7 * Math.max(0, 1 - t / 1.6) : 0);
@@ -129,7 +130,7 @@
       g.save(); g.translate(c.x, c.who === 'pigeon' ? y - 190 + Math.sin(t * 3) * 10 : y); g.scale(c.flip ? -s : s, s);
       if (isHero) global.Sprites.drawHero(g, c.who === 'hero' ? hero : pal, false, c.pose || 'idle', Math.floor(t * 8 + i * 5), 0, 0, 1);
       else if (c.who === 'doctor') doctor(g, t, c.pose);
-      else if (c.who === 'captain') global.Foes.captain(g, t, 0, 'walk');
+      else if (c.who !== 'soldier' && c.who !== 'pigeon' && c.who !== 'stone') global.Foes[c.who](g, t, 0, 'walk');
       else if (c.who === 'soldier') global.Foes.soldier(g, t, t, 1, 'walk');
       else if (c.who === 'pigeon') global.Foes.pigeon(g, t, 0, 'fly');
       else { g.translate(0, -23); global.Foes.stone(g, t, t * 2); }
@@ -137,5 +138,5 @@
     });
   }
 
-  global.Story = { draw, key, W, H };
+  global.Story = { draw, key, pieceX, W, H };
 })(window);

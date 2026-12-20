@@ -5,10 +5,13 @@
 //  새 장면을 추가할 때는 SCENES 에 key: () => `svg` 를 하나 더 넣으면 된다.
 // ─────────────────────────────────────────────────────────────
 
+import { WALK_SCENES } from './art-walks.js?v=2';
+
 const sparkles = (pts, color = '#FFE08A') =>
   pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity=".8"/>`).join('');
 
 const SCENES = {
+  ...WALK_SCENES,
   // ── 관문 1 · 로마 아이 방 (창밖 콜로세움) ────────────────────
   romeRoom() {
     return `
@@ -283,95 +286,6 @@ const SCENES = {
   <path d="M96 158 h60 l-5 9 h-50 z" fill="#5AC37F"/>
   <rect x="108" y="170" width="36" height="16" rx="3" fill="#FFF8EC"/>
   ${sparkles([[60, 20, 1.4], [284, 30, 1.5], [10, 96, 1.3]], '#FFFFFF')}
-</svg>`;
-  },
-
-  // ── 관문 5 · 오산 세마 할머니 집 (저녁, 눈) ──────────────────
-  osan(opts = {}) {
-    const open = !!opts.doorOpen;
-    return `
-<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="o-sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1F2A5C"/><stop offset=".55" stop-color="#4B3F86"/><stop offset="1" stop-color="#B9788E"/>
-    </linearGradient>
-    <radialGradient id="o-glow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#FFF2A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFF2A8" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="o-door" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9A5638"/><stop offset="1" stop-color="#7C3F27"/>
-    </linearGradient>
-  </defs>
-  <rect width="300" height="200" fill="url(#o-sky)"/>
-  <!-- 별 -->
-  <g fill="#FFFFFF" opacity=".85">
-    <circle cx="24" cy="22" r="1.2"/><circle cx="70" cy="14" r="1"/><circle cx="120" cy="20" r="1.2"/>
-    <circle cx="184" cy="12" r="1"/><circle cx="222" cy="30" r="1.2"/><circle cx="288" cy="18" r="1"/>
-    <circle cx="16" cy="56" r="1"/><circle cx="236" cy="54" r="1"/>
-  </g>
-  <!-- 달 -->
-  <circle cx="258" cy="28" r="13" fill="#FFF1B8"/>
-  <circle cx="264" cy="24" r="11" fill="#2B3270" opacity=".95"/>
-  <!-- 눈 쌓인 마당 -->
-  <rect y="168" width="300" height="32" fill="#EAF1FF"/>
-  <ellipse cx="150" cy="170" rx="160" ry="10" fill="#FFFFFF"/>
-  <!-- 지붕 -->
-  <path d="M54 62 L150 12 L246 62 Z" fill="#A8493F"/>
-  <path d="M54 62 L150 12 L246 62" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".9"/>
-  <!-- 집 벽 -->
-  <rect x="68" y="60" width="164" height="112" fill="#FFE6BF"/>
-  <rect x="68" y="60" width="164" height="10" fill="#F2CD9C"/>
-  <!-- 왼쪽 창문 -->
-  <rect x="82" y="74" width="36" height="32" rx="4" fill="#FFF3B0"/>
-  <rect x="82" y="74" width="36" height="32" rx="4" fill="none" stroke="#C98B5A" stroke-width="4"/>
-  <line x1="100" y1="74" x2="100" y2="106" stroke="#C98B5A" stroke-width="3"/>
-  <line x1="82" y1="90" x2="118" y2="90" stroke="#C98B5A" stroke-width="3"/>
-  <circle cx="100" cy="90" r="26" fill="url(#o-glow)"/>
-  <!-- 오른쪽 창문 -->
-  <rect x="182" y="74" width="36" height="32" rx="4" fill="#FFF3B0"/>
-  <rect x="182" y="74" width="36" height="32" rx="4" fill="none" stroke="#C98B5A" stroke-width="4"/>
-  <line x1="200" y1="74" x2="200" y2="106" stroke="#C98B5A" stroke-width="3"/>
-  <line x1="182" y1="90" x2="218" y2="90" stroke="#C98B5A" stroke-width="3"/>
-  <circle cx="200" cy="90" r="26" fill="url(#o-glow)"/>
-  <!-- 현관문 -->
-  ${
-    open
-      ? `<rect x="122" y="72" width="56" height="100" rx="6" fill="#FFF4B8"/>
-         <rect x="122" y="72" width="56" height="100" rx="6" fill="url(#o-glow)" opacity=".9"/>
-         <circle cx="150" cy="122" r="46" fill="url(#o-glow)"/>`
-      : `<rect x="122" y="72" width="56" height="100" rx="6" fill="url(#o-door)"/>
-         <rect x="128" y="78" width="44" height="38" rx="4" fill="#8B4B2F"/>
-         <rect x="128" y="122" width="44" height="44" rx="4" fill="#8B4B2F"/>
-         <circle cx="172" cy="124" r="3" fill="#FFD34D"/>`
-  }
-  <rect x="122" y="72" width="56" height="100" rx="6" fill="none" stroke="#5E2E1B" stroke-width="3"/>
-  <!-- 도어락 (문이 닫혀 있을 때만) -->
-  ${open ? '' : `
-  <rect x="138" y="88" width="24" height="18" rx="5" fill="#3B3F52"/>
-  <g fill="#8FE3A8"><circle cx="144" cy="94" r="1.6"/><circle cx="150" cy="94" r="1.6"/><circle cx="156" cy="94" r="1.6"/><circle cx="144" cy="100" r="1.6"/><circle cx="150" cy="100" r="1.6"/><circle cx="156" cy="100" r="1.6"/></g>`}
-  <!-- 현관 등 -->
-  <circle cx="204" cy="62" r="18" fill="url(#o-glow)"/>
-  <rect x="199" y="54" width="10" height="14" rx="3" fill="#FFE27A"/>
-  <rect x="197" y="52" width="14" height="4" rx="2" fill="#8A5A2B"/>
-  <!-- 우체통 -->
-  <line x1="42" y1="102" x2="42" y2="168" stroke="#7A5A44" stroke-width="4"/>
-  <rect x="26" y="98" width="32" height="22" rx="6" fill="#E0574E"/>
-  <rect x="32" y="104" width="20" height="4" rx="2" fill="#FFDBD6"/>
-  <!-- 화분 자리 -->
-  <rect x="40" y="158" width="28" height="12" rx="4" fill="#B5673C"/>
-  <g fill="#5AC37F"><circle cx="48" cy="150" r="6"/><circle cx="60" cy="152" r="5"/></g>
-  <circle cx="50" cy="145" r="3.5" fill="#F27BA6"/><circle cx="60" cy="146" r="3" fill="#FFD34D"/>
-  <!-- 택배 상자 -->
-  <rect x="238" y="128" width="32" height="26" rx="4" fill="#D9A76B"/>
-  <rect x="238" y="136" width="32" height="4" fill="#F2D49E"/>
-  <rect x="250" y="128" width="6" height="26" fill="#F2D49E"/>
-  <!-- 눈송이 -->
-  <g fill="#FFFFFF" opacity=".9">
-    <circle cx="30" cy="80" r="1.8"/><circle cx="120" cy="40" r="1.6"/><circle cx="210" cy="110" r="1.8"/>
-    <circle cx="280" cy="96" r="1.6"/><circle cx="66" cy="130" r="1.6"/><circle cx="160" cy="150" r="1.4"/>
-    <circle cx="92" cy="184" r="1.8"/><circle cx="228" cy="180" r="1.6"/><circle cx="284" cy="152" r="1.5"/>
-  </g>
-  ${sparkles([[20, 40, 1.2], [230, 8, 1.2], [124, 6, 1.2]], '#FFE08A')}
 </svg>`;
   }
 };

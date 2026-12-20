@@ -143,9 +143,9 @@
 
   /* ---------- 그리기 ---------- */
   const SUN = 'const vec3 SUN=vec3(.449,.749,.487);';
-  const HEAD = 'precision highp float; uniform vec3 uEye; ' + SUN;
+  const HEAD = 'precision highp float; uniform vec3 uEye, uHaze; ' + SUN;
   const FOG = `
-    vec3 sky(vec3 d){ float h=clamp(d.y,0.,1.); vec3 c=mix(vec3(1.,.90,.74),vec3(.36,.66,.93),pow(h,.45));
+    vec3 sky(vec3 d){ float h=clamp(d.y,0.,1.); vec3 c=mix(uHaze,vec3(.36,.66,.93),pow(h,.45));
       float s=max(dot(d,SUN),0.); return c+vec3(1.,.85,.5)*(pow(s,12.)*.22+pow(s,400.)*1.2); }
     vec3 fog(vec3 c, vec3 w){ vec3 v=w-uEye; float d=length(v); float k=1.-exp(-pow(d*.0052,2.2));
       return mix(c, sky(normalize(vec3(v.x,max(v.y,0.)+d*.02,v.z))), k*.92); }`;
@@ -160,9 +160,9 @@
         vec4 t=texture2D(uT,(vW.xz-uMap.xy)*uMap.z); if(t.a<.5) discard;
         vec3 d=texture2D(uD,vW.xz*.42).rgb; float k=clamp(1.-length(vW-uEye)/48.,0.,1.);
         gl_FragColor=vec4(fog(t.rgb*mix(vec3(1.),d*1.9,k*.42),vW),1.); }`],
-    water: [FLATVS, HEAD + FOG + `varying vec3 vW; uniform float uTime; void main(){ vec2 p=vW.xz;
+    water: [FLATVS, HEAD + FOG + `varying vec3 vW; uniform float uTime; uniform vec3 uSea0, uSea1; void main(){ vec2 p=vW.xz;
         float a=sin(p.x*.9+uTime*1.1+sin(p.y*.7+uTime*.6)*1.4)+sin(p.y*1.3-uTime*1.4+sin(p.x*.5)*1.7);
-        vec3 c=mix(vec3(.16,.47,.52),vec3(.34,.70,.70),smoothstep(-1.6,1.8,a)); c+=vec3(.75)*smoothstep(1.72,1.95,a);
+        vec3 c=mix(uSea0,uSea1,smoothstep(-1.6,1.8,a)); c+=vec3(.75)*smoothstep(1.72,1.95,a);
         gl_FragColor=vec4(fog(c,vW),1.); }`],
     sky: ['attribute vec3 aP; varying vec2 vP; void main(){ vP=aP.xy; gl_Position=vec4(aP.xy,.99999,1.); }',
       HEAD + FOG + 'varying vec2 vP; uniform vec3 uR, uU, uB; void main(){ gl_FragColor=vec4(sky(normalize(uR*vP.x+uU*vP.y-uB)),1.); }'],
@@ -176,7 +176,7 @@
     constructor(canvas) {
       const gl = this.gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
       if (!gl) throw new Error('WebGL 없음');
-      this.canvas = canvas; this.prog = {}; this.draws = 0; this.tris = 0;
+      this.canvas = canvas; this.prog = {}; this.theme = { uHaze: [1, 0.9, 0.74], uSea0: [0.16, 0.47, 0.52], uSea1: [0.34, 0.7, 0.7] };   // 하늘 아래쪽·물 색 this.draws = 0; this.tris = 0;
       for (const k in SRC) this.prog[k] = this.program(SRC[k][0], SRC[k][1]);
       gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.enableVertexAttribArray(0);
@@ -216,6 +216,7 @@
       gl.useProgram(P.p);
       if (P.u.uVP) gl.uniformMatrix4fv(P.u.uVP, false, c.vp);
       if (P.u.uEye) gl.uniform3fv(P.u.uEye, c.eye);
+      for (const k in this.theme) if (P.u[k]) gl.uniform3fv(P.u[k], this.theme[k]);
       for (const i of [1, 2]) name === 'mesh' ? gl.enableVertexAttribArray(i) : gl.disableVertexAttribArray(i);
       return P.u;
     }

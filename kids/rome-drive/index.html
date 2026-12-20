@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>토깽이 · 번개맨의 로마 드라이브 🚗 | 더데이트래블 키즈 아케이드</title>
+<title>토깽이 · 번개맨의 세계 드라이브 🚗 | 더데이트래블 키즈 아케이드</title>
 <meta name="robots" content="noindex,nofollow" />
-<meta name="description" content="토깽이(리안)와 번개맨(제이)이 자동차를 타고 로마 시내를 달리는 3D 레이싱 게임" />
+<meta name="description" content="토깽이(리안)와 번개맨(제이)이 자동차를 타고 로마·피렌체·폼페이·오키나와를 달리는 3D 레이싱 게임" />
 <meta name="theme-color" content="#ffe3b8" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로마 드라이브" />
-<link rel="stylesheet" href="style.css?v=1" />
+<link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body data-hero="rabbit">
 <canvas id="view" aria-label="게임 화면"></canvas>
@@ -51,17 +51,14 @@
   <a class="back" href="../" aria-label="키즈 앱으로 돌아가기">← 놀이방</a>
   <button class="round mute corner" aria-label="소리 켜기/끄기">🔊</button>
   <div class="panel">
-    <h1><small>토깽이·번개맨의</small>로마 드라이브 🚗</h1>
+    <h1><small>토깽이·번개맨의</small><span id="town">로마</span> 드라이브 🚗</h1>
+    <div class="towns" id="towns" aria-label="도시 고르기"></div>
     <div class="heroes">
       <button class="hero rabbit" data-hero="rabbit"><img src="../hero-rian-avatar.jpg" alt="" /><span><b>토깽이</b>리안</span></button>
       <button class="hero lightning" data-hero="lightning"><img src="../hero-jay-avatar.jpg" alt="" /><span><b>번개맨</b>제이</span></button>
     </div>
     <button class="btn free" id="free"><b>🗺️ 자유 운전</b><span id="freeInfo"></span></button>
-    <div class="courses">
-      <button class="btn" data-course="colosseo"><b>🏟️ 콜로세움 코스</b><span id="best-colosseo"></span></button>
-      <button class="btn" data-course="vatican"><b>⛪ 바티칸 코스</b><span id="best-vatican"></span></button>
-      <button class="btn" data-course="roma"><b>🏁 로마 한 바퀴</b><span id="best-roma"></span></button>
-    </div>
+    <div class="courses" id="courses"></div>
     <p class="keys">키보드: 방향키로 운전 · 스페이스 빵빵 · R 길 위로</p>
   </div>
 </section>
@@ -90,11 +87,13 @@
   </div>
 </section>
 
-<div id="loading"><div class="wheel">🛞</div><p>로마를 만드는 중…</p></div>
+<div id="loading"><div class="wheel">🛞</div><p id="loadText">도시를 만드는 중…</p></div>
 
-<script src="engine.js?v=1"></script>
-<script src="map.js?v=1"></script>
-<script src="city.js?v=1"></script>
-<script src="game.js?v=1"></script>
+<script src="engine.js?v=2"></script>
+<script src="map.js?v=2"></script>
+<script src="towns.js?v=2"></script>
+<script src="city.js?v=2"></script>
+<script src="places.js?v=2"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>

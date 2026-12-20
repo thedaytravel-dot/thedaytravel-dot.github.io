@@ -1,7 +1,10 @@
-/* 도시 모양 만들기: 땅 그림, 건물, 랜드마크 12곳, 자동차와 토깽이·번개맨 */
+/* 도시 모양 만들기: 땅 그림, 건물, 로마 랜드마크 12곳, 자동차와 토깽이·번개맨 (다른 도시의 랜드마크는 places.js) */
 (function () {
   'use strict';
-  const M = window.Rome, { Mesh, TAU } = window.Engine, PI = Math.PI;
+  // 고른 도시 하나만 만든다 (태블릿 메모리를 아끼려고, 도시를 바꾸면 새로 연다)
+  let pick = 'rome'; try { pick = localStorage.getItem('romeDrive.town.v1'); } catch (e) { /* 저장이 막혀 있으면 로마 */ }
+  const T = window.Towns, M = window.Town = window.makeTown(Object.prototype.hasOwnProperty.call(T, pick) ? T[pick] : T.rome), { Mesh, TAU } = window.Engine, PI = Math.PI;
+  const DRESS = { rome: {} }, dress = () => DRESS[M.id];            // 도시마다 다른 꾸밈: house·tones·flower·wall(성벽 색, null 이면 없음)·far·glow
   const C = { trav: 0xeadfc6, travD: 0xcdbd9c, white: 0xf7f3e8, brick: 0xc07a50, roof: 0xc8643c, dark: 0x4a3b34, shade: 0x6d5a4c, water: 0x6fd0e0, grass: 0x8fbf5a, gold: 0xf3c34a, stone: 0xbcae94, green: 0x3f7d4a, bronze: 0x7fa08c };
 
   /* ---------- 자주 쓰는 조각 ---------- */
@@ -24,7 +27,8 @@
   /* ---------- 보통 건물: 로마의 알록달록한 집 ---------- */
   const TONES = [0xe9b872, 0xe08e5f, 0xf0cf98, 0xd9785a, 0xf2ddb8, 0xe5a36b, 0xefc0a0, 0xdcae6a], SHUT = [0x4f7d5b, 0x6b4f3c, 0x3f6f7d, 0x8a4f3a], AWN = [0xd9483b, 0x2f8f5b, 0xe9a12e, 0x3d7fc4];
   function house(m, b) {
-    const w = b.hw * 2, d = b.hd * 2, h = b.h, wall = TONES[b.tone], R = M.rng(Math.floor(b.seed * 1e9)), shut = SHUT[Math.floor(R() * 4)], floors = Math.max(2, Math.round((h - 3.4) / 2.7) + 1), fh = (h - 3.4) / (floors - 1);
+    const w = b.hw * 2, d = b.hd * 2, h = b.h, R = M.rng(Math.floor(b.seed * 1e9)); if (dress().house) { dress().house(m, b, R); return; }
+    const wall = (dress().tones || TONES)[b.tone], shut = SHUT[Math.floor(R() * 4)], floors = Math.max(2, Math.round((h - 3.4) / 2.7) + 1), fh = (h - 3.4) / (floors - 1);
     m.at(b.x, 0, b.z, b.ry, () => {
       m.box(0, 0, 0, w, h, d, wall).box(0, 0, 0, w + 0.14, 0.7, d + 0.14, C.travD).box(0, 3.1, 0, w + 0.2, 0.26, d + 0.2, C.trav).box(0, h - 0.3, 0, w + 0.7, 0.36, d + 0.7, C.trav);
       if (R() < 0.78) m.hip(0, h + 0.05, 0, w + 1, 1.5 + R(), d + 1, R() < 0.5 ? C.roof : 0xb9583a);
@@ -38,7 +42,7 @@
             m.quad([x - 0.55, y - 0.1, z], [x + 0.55, y - 0.1, z], [x + 0.55, y + 1.6, z], [x - 0.55, y + 1.6, z], [0, 0, 1], C.white);
             m.quad([x - 0.42, y, z + 0.04], [x + 0.42, y, z + 0.04], [x + 0.42, y + 1.48, z + 0.04], [x - 0.42, y + 1.48, z + 0.04], [0, 0, 1], 0x5f7f94);
             for (const s of [-1, 1]) m.quad([x + s * 0.8 - 0.24, y - 0.04, z + 0.05], [x + s * 0.8 + 0.24, y - 0.04, z + 0.05], [x + s * 0.8 + 0.24, y + 1.52, z + 0.05], [x + s * 0.8 - 0.24, y + 1.52, z + 0.05], [0, 0, 1], shut);
-            if (side === 0 && f === 1 && R() < 0.35) { m.box(x, y - 0.5, z + 0.3, 1.5, 0.35, 0.5, C.travD); for (const q of [-0.45, 0, 0.45]) m.ball(x + q, y - 0.05, z + 0.32, 0.22, 0.2, 0.2, R() < 0.5 ? 0xe8517a : 0xf2c53d, 5); }
+            if (side === 0 && f === 1 && R() < (dress().flower || 0.35)) { m.box(x, y - 0.5, z + 0.3, 1.5, 0.35, 0.5, C.travD); for (const q of [-0.45, 0, 0.45]) m.ball(x + q, y - 0.05, z + 0.32, 0.22, 0.2, 0.2, R() < 0.5 ? 0xe8517a : 0xf2c53d, 5); }
           }
           if (side < 2) m.arch(x, 0, z + 0.03, shop ? 1.9 : 1.2, 2.5, side === 0 && i === Math.floor(n / 2) ? 0x6b432c : C.shade);
         }
@@ -49,7 +53,11 @@
   function tree(m, t) {
     m.at(t.x, 0, t.z, t.x, () => {
       if (t.kind === 'pine') { m.cyl(0, 0, 0, 0.34, 0.2, 5.6, 6, 0x8a6142); for (const [x, y, z, r] of [[0, 6.1, 0, 2.7], [1.3, 5.8, 0.8, 1.8], [-1.2, 5.8, -0.9, 1.9]]) m.ball(x, y, z, r, r * 0.42, r, r > 2 ? 0x4c8c4a : 0x43803f, 9); }
-      else if (t.kind === 'cypress') m.cyl(0, 0, 0, 0.22, 0.2, 0.8, 5, 0x7a5638).cyl(0, 0.6, 0, 0.55, 1, 1.6, 7, 0x2f6a43, { open: true }).cyl(0, 2.2, 0, 1, 0, 5.8, 7, 0x2f6a43);
+      else if (t.kind === 'palm') {
+        for (let i = 0; i < 5; i++) m.cyl(i * i * 0.05, i * 1.15, 0, 0.3 - i * 0.02, 0.24 - i * 0.02, 1.2, 6, i % 2 ? 0xa9825a : 0x97714b);
+        for (let i = 0; i < 7; i++) m.at(1, 5.8, 0, i * TAU / 7, () => { const c = i % 2 ? 0x4ea653 : 0x3f9350, L = [[0.1, 0, 0], [0.75, 0.5, 1.3], [0.6, 0.15, 2.5], [0.06, -0.9, 3.4]]; for (let k = 0; k < 3; k++) for (const u of [1, -1]) { const [a, y, z] = L[k], [b, v, w] = L[k + 1], P = [[-a, y, z], [a, y, z], [b, v, w], [-b, v, w]]; m.quad(...(u > 0 ? P : P.reverse()), [0, u, 0.3], c); } });
+        for (const q of [0, 2, 4]) m.ball(1 + Math.cos(q) * 0.3, 5.5, Math.sin(q) * 0.3, 0.24, 0.26, 0.24, 0x8a5a34, 6);
+      } else if (t.kind === 'cypress') m.cyl(0, 0, 0, 0.22, 0.2, 0.8, 5, 0x7a5638).cyl(0, 0.6, 0, 0.55, 1, 1.6, 7, 0x2f6a43, { open: true }).cyl(0, 2.2, 0, 1, 0, 5.8, 7, 0x2f6a43);
       else m.ball(0, 0.5, 0, 1.1, 0.8, 1, 0x5da04f, 7).ball(0.8, 0.4, 0.5, 0.7, 0.6, 0.7, 0x6cb05a, 6);
     }, { s: t.s });
   }
@@ -194,22 +202,27 @@
     const path = (pts) => { g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); };
     const disc = (x, z, r, col, sz) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, z, r, r * (sz || 1), 0, 0, TAU); g.fill(); };
     const rect = (x, z, w, d, col) => { g.fillStyle = col; g.fillRect(x - w / 2, z - d / 2, w, d); };
-    g.fillStyle = '#93bd62'; g.fillRect(ORG[0], ORG[1], HALF * 2, HALF * 2);
+    const [walk, kerb, tar] = M.spec.road || ['#e3d6bb', '#b9aa92', '#9a918a'], shape = (P) => { path(P); g.closePath(); };
+    // 섬이면 바다는 비워 두고 모래밭 → 잔디, 아니면 온통 잔디. 강 자리는 뚫는다
+    const dig = () => { if (!M.riverPts) return; g.globalCompositeOperation = 'destination-out'; path(M.riverPts); g.lineWidth = M.RIVER * 2; g.stroke(); g.globalCompositeOperation = 'source-over'; };
+    const beach = () => { if (!M.land) return; g.globalCompositeOperation = 'destination-in'; g.beginPath(); M.land.forEach((P) => { P.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); }); g.fill(); g.globalCompositeOperation = 'source-over'; };
+    g.fillStyle = M.spec.grass || '#93bd62'; g.fillRect(ORG[0], ORG[1], HALF * 2, HALF * 2);
     for (let i = 0; i < 900; i++) disc(ORG[0] + R() * HALF * 2, ORG[1] + R() * HALF * 2, 2 + R() * 7, R() < 0.5 ? 'rgba(120,170,80,.35)' : 'rgba(190,205,120,.3)', 0.6);
+    if (M.land) for (const [w, col] of [[17, '#e9dcae'], [13, '#f6ebc6'], [4, '#e6d9b0']]) { g.strokeStyle = col; g.lineWidth = w; M.land.forEach((P) => { shape(P); g.stroke(); }); }
     // 건물 둘레는 돌바닥 마당
     g.fillStyle = '#dccbab'; M.buildings.forEach((b) => { path(M.corners(b, 2.6)); g.fill(); });
-    M.LANDMARKS.forEach((l) => { if (l.id !== 'circo' && l.id !== 'foro') rect(l.keep[0], l.keep[1], l.keep[2] * 2, l.keep[3] * 2, '#e2d3b4'); });
+    M.LANDMARKS.forEach((l) => { if (!(M.spec.bare || []).includes(l.id)) rect(l.keep[0], l.keep[1], l.keep[2] * 2, l.keep[3] * 2, '#e2d3b4'); });
+    if (M.id === 'rome') {
     disc(40, 127, 42, '#d9b57a', 0.3); rect(60, 70, 42, 36, '#d3c193'); g.strokeStyle = '#c3ad7d'; g.lineWidth = 5; path([[42, 56], [60, 68], [78, 86]]); g.stroke(); disc(127, 70, 28, '#dccba6');
     disc(-158, -75, 20, '#e9dcc0'); g.strokeStyle = '#cbb892'; g.lineWidth = 0.5; for (let i = 0; i < 8; i++) { const a = i * PI / 4; path([[-158, -75], [-158 + Math.cos(a) * 19, -75 + Math.sin(a) * 19]]); g.stroke(); } for (const r of [7, 13, 19]) { g.beginPath(); g.arc(-158, -75, r, 0, TAU); g.stroke(); }
     disc(15, -162, 24, '#e2d3b4'); g.strokeStyle = '#c9b48c'; for (const r of [8, 15, 22]) { g.beginPath(); g.arc(15, -164, r, 0, TAU); g.stroke(); }
-    // 강 자리는 투명하게 뚫는다 (아래로 물이 보인다)
-    g.globalCompositeOperation = 'destination-out'; path(M.riverPts); g.lineWidth = M.RIVER * 2; g.stroke(); g.globalCompositeOperation = 'source-over';
+    }
+    dig(); beach();                                                // 아래로 물이 보인다
     // 길: 인도 → 돌길
     const roads = (w, col) => { g.strokeStyle = col; g.lineWidth = w; for (const [a, b] of M.ROADS) { path([a, b]); g.stroke(); } };
-    g.save(); roads(M.ROAD * 2 + 4.6, '#e3d6bb'); g.restore();
-    g.globalCompositeOperation = 'destination-out'; g.lineCap = 'butt'; g.lineWidth = M.RIVER * 2; path(M.riverPts); g.stroke(); g.globalCompositeOperation = 'source-over'; g.lineCap = 'round';
-    roads(M.ROAD * 2 + 0.8, '#b9aa92'); roads(M.ROAD * 2, '#9a918a');
-    disc(15, 18, 15, '#9a918a', 0.62);
+    roads(M.ROAD * 2 + 4.6, walk); g.lineCap = 'butt'; dig(); beach(); g.lineCap = 'round';
+    roads(M.ROAD * 2 + 0.8, kerb); roads(M.ROAD * 2, tar);
+    const Z = M.spec.plaza; if (Z) disc(Z[0], Z[1], Z[2], tar, Z[3] / Z[2]);
     g.globalAlpha = 0.16; for (const [a, b] of M.ROADS) for (const s of [-3.2, 3.2]) { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / d * s, nz = (b[0] - a[0]) / d * s; path([[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz]]); g.strokeStyle = '#5a5350'; g.lineWidth = 2.2; g.stroke(); } g.globalAlpha = 1;
     // 햇빛 그림자: 한 장에 모아서 한 번에 얹으면 겹쳐도 더 어두워지지 않는다
     const s = document.createElement('canvas'); s.width = s.height = N / 2; const h = s.getContext('2d'); h.scale(k / 2, k / 2); h.translate(-ORG[0], -ORG[1]); h.fillStyle = '#2b2440';
@@ -217,7 +230,7 @@
     const cast = (P, H) => { const Q = P.map((p) => [p[0] + SX * H * 0.75, p[1] + SZ * H * 0.75]); poly(P); poly(Q); P.forEach((p, i) => { const j = (i + 1) % P.length; poly([p, P[j], Q[j], Q[i]]); }); };
     const ring = (x, z, r, sz) => Array.from({ length: 16 }, (_, i) => [x + Math.cos(i / 16 * TAU) * r, z + Math.sin(i / 16 * TAU) * r * (sz || 1)]), sq = (x, z, w, d) => [[x - w, z - d], [x + w, z - d], [x + w, z + d], [x - w, z + d]];
     M.buildings.forEach((b) => cast(M.corners(b), b.h));
-    M.trees.forEach((t) => { const r = (t.kind === 'pine' ? 2.8 : 1.1) * t.s, H = (t.kind === 'pine' ? 6 : t.kind === 'cypress' ? 4 : 0.6) * t.s; t.kind === 'cypress' ? cast(ring(t.x, t.z, r), H) : poly(ring(t.x + SX * H * 0.75, t.z + SZ * H * 0.75, r)); });
+    M.trees.forEach((t) => { const r = (t.kind === 'pine' || t.kind === 'palm' ? 2.8 : 1.1) * t.s, H = (t.kind === 'pine' || t.kind === 'palm' ? 6 : t.kind === 'cypress' ? 4 : 0.6) * t.s; t.kind === 'cypress' ? cast(ring(t.x, t.z, r), H) : poly(ring(t.x + SX * H * 0.75, t.z + SZ * H * 0.75, r)); });
     cast(sq(15, 54, 18, 8), 13); cast(ring(127, 70, 22, 0.86), 14); cast(sq(5, 84, 6, 7.5), 7); cast(ring(-10, -22, 10), 11); cast(sq(-10, -34, 8, 5), 9); cast(sq(-68, -36, 3, 15), 9); cast(sq(81, -33, 4, 13), 12); cast(sq(92, -98, 6, 15), 10); cast(sq(-1, -177, 5, 5), 10); cast(sq(31, -177, 5, 5), 10); cast(ring(-108, -121, 10), 16); cast(sq(-108, -121, 12, 12), 5); cast(sq(-186, -75, 9, 19), 12); cast(ring(15, -164, 1), 11); cast(ring(-158, -75, 1), 10);
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = 0.27; g.drawImage(s, 0, 0, N, N);
     return c;
@@ -232,7 +245,7 @@
 
   /* ---------- 도시 전체를 덩어리로 ---------- */
   function build() {
-    const CELL = 66, chunks = new Map();
+    const CELL = 66, D = dress(), Z = M.spec.plaza, chunks = new Map();
     const at = (x, z) => { const k = Math.floor(x / CELL) + ',' + Math.floor(z / CELL); if (!chunks.has(k)) chunks.set(k, new Mesh()); return chunks.get(k); };
     M.buildings.forEach((b) => house(at(b.x, b.z), b));
     M.trees.forEach((t) => tree(at(t.x, t.z), t));
@@ -241,37 +254,44 @@
     M.ROADS.forEach(([a, b], e) => {
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / len, uz = (b[1] - a[1]) / len, n = Math.round(len / 2), st = len / n, ry = Math.atan2(ux, uz);
       for (let i = 0; i < n; i++) {
-        const t = (i + 0.5) * st, cx = a[0] + ux * t, cz = a[1] + uz * t, m = at(cx, cz), wet = M.river(cx, cz).d < M.RIVER + 1.4;
+        const t = (i + 0.5) * st, cx = a[0] + ux * t, cz = a[1] + uz * t, m = at(cx, cz), wet = M.wet(cx, cz).d < 1.4;
         if (i % 3 === 1 && t > 8 && t < len - 8) m.at(cx, 0.03, cz, ry, () => m.quad([-0.13, 0, 1.2], [0.13, 0, 1.2], [0.13, 0, -1.2], [-0.13, 0, -1.2], [0, 1, 0], 0xf6f0de));
         for (const s of [-1, 1]) {
           const x = cx - uz * s * M.ROAD, z = cz + ux * s * M.ROAD;
-          if (M.road(x, z, e).d < M.ROAD + 0.2 || Math.hypot((x - 15) / 15, (z - 18) / 9.3) < 1) continue;
-          if (wet) m.at(x, 0, z, ry, () => { m.box(s * -0.1, 0, 0, 0.6, 1.05, st + 0.05, C.trav).box(s * -0.1, 1.05, 0, 0.8, 0.2, st + 0.05, C.white).box(s * 0.3, -2.6, 0, 0.5, 2.6, st + 0.05, C.travD); if (i % 4 === 0) { m.box(s * -0.1, 1.2, 0, 1, 0.9, 1, C.white); statue(m, s * -0.1, 2.1, 0, 1.1, C.white); } });
+          if (M.road(x, z, e).d < M.ROAD + 0.2 || (Z && Math.hypot((x - Z[0]) / Z[2], (z - Z[1]) / Z[3]) < 1)) continue;
+          if (wet) m.at(x, 0, z, ry, () => { m.box(s * -0.1, 0, 0, 0.6, 1.05, st + 0.05, C.trav).box(s * -0.1, 1.05, 0, 0.8, 0.2, st + 0.05, C.white).box(s * 0.3, -2.6, 0, 0.5, 2.6, st + 0.05, C.travD); if (i % 4 === 0 && M.spec.rail === 'statue') { m.box(s * -0.1, 1.2, 0, 1, 0.9, 1, C.white); statue(m, s * -0.1, 2.1, 0, 1.1, C.white); } });
           else m.at(x, 0, z, ry, () => m.box(0, 0, 0, 0.36, 0.14, st, i % 2 ? 0xf1e8d6 : 0xd8cbb2));
         }
       }
     });
     // 강둑 돌담
-    for (let i = 1; i < M.riverPts.length; i++) {
-      const a = M.riverPts[i - 1], b = M.riverPts[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(b[0] - a[0], b[1] - a[1]), n = Math.ceil(len / 2);
+    const RP = M.riverPts || [];
+    for (let i = 1; i < RP.length; i++) {
+      const a = RP[i - 1], b = RP[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]), ry = Math.atan2(b[0] - a[0], b[1] - a[1]), n = Math.ceil(len / 2);
       for (let k = 0; k < n; k++) for (const s of [-1, 1]) {
         const t = (k + 0.5) / n, x = a[0] + (b[0] - a[0]) * t + Math.cos(ry) * s * (M.RIVER + 0.2), z = a[1] + (b[1] - a[1]) * t - Math.sin(ry) * s * (M.RIVER + 0.2);
         if (Math.abs(x - M.BOUND.cx) > 206 || Math.abs(z - M.BOUND.cz) > 206 || M.road(x, z).d < M.ROAD + 0.6) continue;
         const m = at(x, z); m.at(x, 0, z, ry, () => m.box(0, -2.6, 0, 0.7, 3.4, len / n + 0.5, 0xd6c49f).box(0, 0.8, 0, 0.9, 0.18, len / n + 0.5, C.trav));
       }
     }
-    // 아우렐리아누스 성벽
-    const B = M.BOUND;
-    for (let side = 0; side < 4; side++) for (let i = 0; i < 28; i++) {
-      const t = -196 + 7 + i * 14, a = side * PI / 2, x = B.cx + Math.cos(a) * t + Math.sin(a) * 197, z = B.cz - Math.sin(a) * t + Math.cos(a) * 197; if (M.river(x, z).d < M.RIVER + 5) continue;
-      const m = at(x, z); m.at(x, 0, z, a, () => { m.box(0, 0, 0, 14.1, 6, 1.8, C.brick).box(0, 6, 0, 14.1, 0.4, 2.2, 0xd39468); for (let k = 0; k < 7; k++) m.box(-6 + k * 2, 6.4, 0, 1, 0.9, 1.8, C.brick); if (i % 3 === 1) { m.box(0, 0, 0, 5, 8.6, 4.4, 0xb87049).box(0, 8.6, 0, 5.4, 0.5, 4.8, 0xd39468).arch(0, 4, -2.23, 1, 2, C.dark); m.at(0, 0, 0, PI, () => m.arch(0, 4.4, 2.23, 1, 2, C.dark)); } });
+    // 바닷가 모래 비탈과 하얀 물거품
+    for (const L of M.land || []) { let area = 0; L.forEach((a, i) => { const b = L[(i + 1) % L.length]; area += a[0] * b[1] - b[0] * a[1]; }); const s = area > 0 ? 1 : -1, n = L.map((_, i) => { const a = L[(i + L.length - 1) % L.length], b = L[(i + 1) % L.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[1] - a[1]) / l * s, -(b[0] - a[0]) / l * s]; });
+      const row = (i, j, d0, y0, d1, y1, c) => { const p = (k, d, y) => [L[k][0] + n[k][0] * d, y, L[k][1] + n[k][1] * d]; at(L[i][0], L[i][1]).quad(p(i, d0, y0), p(j, d0, y0), p(j, d1, y1), p(i, d1, y1), [0, 1, 0], c); };
+      L.forEach((_, i) => { const j = (i + 1) % L.length; row(i, j, -0.3, 0, 5, -2.6, 0xf0e2b8); row(i, j, 4, -2.12, 4.9, -2.12, 0xffffff); row(i, j, 5.6, -2.14, 5.9, -2.14, 0xd9f6fb); }); }
+    // 도시를 두른 성벽 (로마는 아우렐리아누스 성벽)
+    const B = M.BOUND, [w0, w1, w2] = D.wall || [C.brick, 0xd39468, 0xb87049];
+    if (D.wall !== null) for (let side = 0; side < 4; side++) for (let i = 0; i < 28; i++) {
+      const t = -196 + 7 + i * 14, a = side * PI / 2, x = B.cx + Math.cos(a) * t + Math.sin(a) * 197, z = B.cz - Math.sin(a) * t + Math.cos(a) * 197; if (M.wet(x, z).d < 5) continue;
+      const m = at(x, z); m.at(x, 0, z, a, () => { m.box(0, 0, 0, 14.1, 6, 1.8, w0).box(0, 6, 0, 14.1, 0.4, 2.2, w1); for (let k = 0; k < 7; k++) m.box(-6 + k * 2, 6.4, 0, 1, 0.9, 1.8, w0); if (i % 3 === 1) { m.box(0, 0, 0, 5, 8.6, 4.4, w2).box(0, 8.6, 0, 5.4, 0.5, 4.8, w1).arch(0, 4, -2.23, 1, 2, C.dark); m.at(0, 0, 0, PI, () => m.arch(0, 4.4, 2.23, 1, 2, C.dark)); } });
     }
     // 성벽 너머 언덕과 바깥 잔디
-    const far = new Mesh(); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, r = 305 + (i * 37) % 40; far.ball(B.cx + Math.cos(a) * r, -6, B.cz + Math.sin(a) * r, 48 + (i * 13) % 20, 18 + (i * 29) % 24, 40, i % 2 ? 0x8ab56a : 0x7aa862, 12, 1, 0); }
-    for (const [x, z, w, d] of [[0, -330, 900, 244], [0, 330, 900, 244], [-330, 0, 244, 416], [330, 0, 244, 416]]) far.quad([B.cx + x - w / 2, -0.05, B.cz + z + d / 2], [B.cx + x + w / 2, -0.05, B.cz + z + d / 2], [B.cx + x + w / 2, -0.05, B.cz + z - d / 2], [B.cx + x - w / 2, -0.05, B.cz + z - d / 2], [0, 1, 0], 0x93bd62);
-    const water = []; for (let i = 1; i < M.riverPts.length; i++) { const a = M.riverPts[i - 1], b = M.riverPts[i], e = (p, q, s) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [-(q[1] - p[1]) / l * s, (q[0] - p[0]) / l * s]; }, n0 = e(M.riverPts[Math.max(0, i - 2)], b, 14), n1 = e(a, M.riverPts[Math.min(M.riverPts.length - 1, i + 1)], 14), P = [[a[0] - n0[0], a[1] - n0[1]], [a[0] + n0[0], a[1] + n0[1]], [b[0] + n1[0], b[1] + n1[1]], [b[0] - n1[0], b[1] - n1[1]]]; for (const j of [0, 1, 2, 0, 2, 3]) water.push(P[j][0], -2.2, P[j][1]); }
+    const far = new Mesh(); if (!M.land) { for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, r = 305 + (i * 37) % 40; far.ball(B.cx + Math.cos(a) * r, -6, B.cz + Math.sin(a) * r, 48 + (i * 13) % 20, 18 + (i * 29) % 24, 40, i % 2 ? 0x8ab56a : 0x7aa862, 12, 1, 0); }
+    for (const [x, z, w, d] of [[0, -330, 900, 244], [0, 330, 900, 244], [-330, 0, 244, 416], [330, 0, 244, 416]]) far.quad([B.cx + x - w / 2, -0.05, B.cz + z + d / 2], [B.cx + x + w / 2, -0.05, B.cz + z + d / 2], [B.cx + x + w / 2, -0.05, B.cz + z - d / 2], [B.cx + x - w / 2, -0.05, B.cz + z - d / 2], [0, 1, 0], parseInt((M.spec.grass || '#93bd62').slice(1), 16)); }
+    if (D.far) D.far(far, B);
+    let glow = null; if (D.glow) { glow = new Mesh(); D.glow(glow, B); }
+    const S = 620, water = M.land ? [-S, -2.2, -S, S, -2.2, -S, S, -2.2, S, -S, -2.2, -S, S, -2.2, S, -S, -2.2, S] : []; for (let i = 1; i < RP.length; i++) { const a = RP[i - 1], b = RP[i], e = (p, q, s) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [-(q[1] - p[1]) / l * s, (q[0] - p[0]) / l * s]; }, n0 = e(RP[Math.max(0, i - 2)], b, 14), n1 = e(a, RP[Math.min(RP.length - 1, i + 1)], 14), P = [[a[0] - n0[0], a[1] - n0[1]], [a[0] + n0[0], a[1] + n0[1]], [b[0] + n1[0], b[1] + n1[1]], [b[0] - n1[0], b[1] - n1[1]]]; for (const j of [0, 1, 2, 0, 2, 3]) water.push(P[j][0], -2.2, P[j][1]); }
     const x0 = ORG[0], x1 = ORG[0] + HALF * 2, z0 = ORG[1], z1 = ORG[1] + HALF * 2;
-    return { solid: [...chunks.values(), ...marks, far], water: water, ground: [x0, 0, z0, x1, 0, z0, x1, 0, z1, x0, 0, z0, x1, 0, z1, x0, 0, z1], map: [ORG[0], ORG[1], 1 / (HALF * 2), 0] };
+    return { solid: [...chunks.values(), ...marks, ...(far.n ? [far] : [])], glow: glow, water: water, ground: [x0, 0, z0, x1, 0, z0, x1, 0, z1, x0, 0, z0, x1, 0, z1, x0, 0, z1], map: [ORG[0], ORG[1], 1 / (HALF * 2), 0] };
   }
 
   /* ---------- 자동차 (앞이 +z) ---------- */
@@ -322,5 +342,5 @@
     cloud: () => new Mesh().ball(0, 0, 0, 9, 4, 6, 0xffffff, 10).ball(7, -0.6, 1, 6, 3, 4.4, 0xffffff, 10).ball(-7, -0.8, 0, 6, 2.8, 4.2, 0xfdfbf6, 10).ball(2, 2.4, -1, 5, 3.4, 4, 0xffffff, 10),
     confetti: (c) => new Mesh().box(0, 0, 0, 0.3, 0.05, 0.22, c)
   };
-  window.City = { build: build, paintGround: paintGround, cobbles: cobbles, car: car, driver: driver, wheel: wheel, props: props };
+  window.City = { BUILD: BUILD, DRESS: DRESS, kit: { C, column, statue, obelisk, fountain, cross, dome }, build: build, paintGround: paintGround, cobbles: cobbles, car: car, driver: driver, wheel: wheel, props: props };
 })();
