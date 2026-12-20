@@ -1,5 +1,5 @@
 // 관문 13 · 오산 세마 할머니 집 — 현관 도어락 비밀번호(3자리)를 풀고 할머니와 따뜻한 엔딩!
-import { q, code } from './helpers.js?v=2';
+import { q, code } from './helpers.js?v=3';
 
 export default {
   id: 'osan',

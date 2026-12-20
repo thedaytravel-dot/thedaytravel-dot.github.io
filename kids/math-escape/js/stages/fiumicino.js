@@ -1,5 +1,5 @@
 // 관문 5 · 피우미치노 공항 — 보안검색대를 통과하고 탑승권 게이트 번호(2자리)로 게이트 열기
-import { q, code } from './helpers.js?v=2';
+import { q, code } from './helpers.js?v=3';
 
 export default {
   id: 'fiumicino',

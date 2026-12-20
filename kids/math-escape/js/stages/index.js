@@ -4,12 +4,12 @@
 //  아래 TRIPS 배열에 { id, title, available: true, stages: [...] } 를 넣으면 끝!
 //  (자세한 방법은 README.md 참고)
 // ─────────────────────────────────────────────────────────────
-import rome from './rome.js?v=2';
-import fiumicino from './fiumicino.js?v=2';
-import airplane from './airplane.js?v=2';
-import incheon from './incheon.js?v=2';
-import osan from './osan.js?v=2';
-import { colosseo, trevi, train, sky, bridge, rest, market, elevator } from './walks.js?v=2';
+import rome from './rome.js?v=3';
+import fiumicino from './fiumicino.js?v=3';
+import airplane from './airplane.js?v=3';
+import incheon from './incheon.js?v=3';
+import osan from './osan.js?v=3';
+import { colosseo, trevi, train, sky, bridge, rest, market, elevator } from './walks.js?v=3';
 
 export const HEROES = {
   rian: {

@@ -1,5 +1,5 @@
 // 관문 8 · 인천국제공항 도착 — 입국 수하물/공항버스 번호(3자리) 맞추기
-import { q, code } from './helpers.js?v=2';
+import { q, code } from './helpers.js?v=3';
 
 export default {
   id: 'incheon',

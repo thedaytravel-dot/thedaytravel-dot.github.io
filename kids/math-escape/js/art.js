@@ -5,7 +5,7 @@
 //  새 장면을 추가할 때는 SCENES 에 key: () => `svg` 를 하나 더 넣으면 된다.
 // ─────────────────────────────────────────────────────────────
 
-import { WALK_SCENES } from './art-walks.js?v=2';
+import { WALK_SCENES } from './art-walks.js?v=3';
 
 const sparkles = (pts, color = '#FFE08A') =>
   pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity=".8"/>`).join('');

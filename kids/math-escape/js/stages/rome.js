@@ -1,5 +1,5 @@
 // 관문 1 · 로마 집 & 콜로세움 — 잠긴 여행 가방 비밀번호 (3자리)
-import { q, code } from './helpers.js?v=2';
+import { q, code } from './helpers.js?v=3';
 
 export default {
   id: 'rome',

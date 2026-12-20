@@ -1,8 +1,8 @@
 // 관문·문제 자체 점검:  node check.mjs
 import assert from 'node:assert';
-import { TRIPS } from './js/stages/index.js?v=2';
-import { ask } from './js/stages/helpers.js?v=2';
-import { paintScene } from './js/art.js?v=2';
+import { TRIPS } from './js/stages/index.js?v=3';
+import { ask } from './js/stages/helpers.js?v=3';
+import { paintScene } from './js/art.js?v=3';
 
 const stages = TRIPS[0].stages, good = (x, max, where) => {
   assert(Number.isInteger(x.answer) && x.answer >= 0 && x.answer <= max, `${where} 정답 ${x.answer}: ${x.text}`);

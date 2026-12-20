@@ -1,4 +1,4 @@
-import { q, int, eul } from './helpers.js?v=2';
+import { q, int, eul } from './helpers.js?v=3';
 
 // 걸어가는 관문들 — 문제를 하나 맞힐 때마다 한 칸 앞으로! 다섯 칸을 가면 도착.
 // steps: 발판 다섯 개의 자리(%), start: 출발 자리, goal: 도착 자리

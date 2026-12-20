@@ -15,6 +15,7 @@ kids/math-escape/
 │  ├─ audio.js             Web Audio API 효과음 합성 (정답 딩동·문 열림·이륙·팡파레, 무음 모드 방어)
 │  ├─ art.js               장면 배경 SVG (romeRoom / fiumicino / airplane / incheon / osan)
 │  ├─ art-walks.js         걸어가는 관문 배경 SVG 8장 + 마지막 19층 현관
+│  ├─ art-family.js        엔딩 거실: 할머니·할아버지·고모·고모부·준우·시츄 사진
 │  └─ stages/
 │     ├─ index.js          ★ 여행지(TRIPS)·캐릭터(HEROES)·난이도(LEVELS) 등록표
 │     ├─ helpers.js        문제 도구 q · code · ask (파일 맨 위 설명 참고)
@@ -130,7 +131,7 @@ export default {
 
 ## 캐시
 
-JS·CSS 를 고치면 `index.html` 과 모든 `import '…js?v=2'` 의 숫자를 **전부 같은 숫자로** 올립니다(섞이면 옛 파일이 남음).
+JS·CSS 를 고치면 `index.html` 과 모든 `import '…js?v=3'` 의 숫자를 **전부 같은 숫자로** 올립니다(섞이면 옛 파일이 남음).
 
 ## 테스트용 손잡이
 

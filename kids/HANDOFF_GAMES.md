@@ -57,6 +57,7 @@ kids/
 │        └─ osan.js      관문 13 · 할머니 집 (아파트 19층 현관)
 │        └─ walks.js     걸어가는 관문 8개 (2·3·4·7·9·10·11·12번). 배경은 js/art-walks.js, 점검은 node check.mjs
 │
+├─ london-rescue/        런던 구출 대작전 (영어·수학·한글 문제 전투, 2026-12-20 추가). 자세한 내용은 5-1절
 ├─ rome-drive/           토깽이·번개맨의 세계 드라이브 (3D 운전, 2026-12-19 추가. 라이브러리 없이 WebGL). 로마·피렌체·폼페이·오키나와
 │  ├─ engine.js          3D 도구: Mesh(모양 만들기)·GL3(그리기)
 │  ├─ map.js             makeTown(설정): 건물·나무 배치, 충돌·길 찾기
@@ -173,6 +174,25 @@ kids/
   - 통합 저장 키 `romeAdventure.save.v2`: `{ version, heroes: { rabbit: { run, cleared }, lightning: { run, cleared } } }` — **캐릭터별로 따로 저장**. `run` 은 마지막 체크포인트·동전·상자·블록 상태(체크포인트를 하나 지난 뒤부터 저장), `cleared` 는 챕터별 최고 기록(다음 챕터 해금 기준).
   - 저장 키: `romeAdventure.best.v1`(최고 기록 — 점수·동전·보물·젤라또·시간·캐릭터), `romeAdventure.sound`, `romeAdventure.char`.
   - 결과 화면: 통과 시 별점(⭐3)·기록·신기록 표시, 실패 시 체크포인트부터 재도전.
+
+---
+
+## 5-1. `kids/london-rescue/` — 런던 구출 대작전 (2026-12-20)
+
+안개단에게 잡혀간 엄마아빠를 리안·제이가 토깽이·번개맨과 함께 구하는 10챕터 문제 전투 게임. 챕터마다 잡몹 4 + 보스 1.
+
+| 파일 | 역할 |
+|---|---|
+| `js/story.js` | 이야기 대사, 챕터 표(`CHAPTERS`), 강화 이름·능력치·가격, 몹 체력·포인트 |
+| `js/quiz.js` | 영어 낱말(`THEMES`)·표현(`PHRASES`)·한글(`HANGUL`)·수학 문제. 수학 숫자는 `math-escape/js/stages/helpers.js` 의 `ask()` 를 같이 쓴다 |
+| `js/game.js` | 화면 전환, 전투, 에너지 빔, 강화, 밧줄 풀기, 탈출, 저장 |
+| `js/art-*.js`, `js/pen.js` | 사람·몹·보스·런던 배경 SVG. 아이들 얼굴(안경/앞머리)은 `art-people.js` 의 `LOOK` 한 줄 |
+| `js/fx.js`, `js/audio.js` | 캔버스 효과(빔·번개·공), 효과음·음악·영어 읽어 주기 |
+| `check.mjs` | 자가 점검: `node check.mjs` (문제·대사·그림·난이도) |
+
+- 저장: `londonRescue.save.v1`(진행), `londonRescue.sound`(소리). 챕터 중간에 나가도 그 몹부터 이어진다.
+- 틀려도 지지 않는다: 하트 5개가 다 떨어지면 토깽이·번개맨이 다시 채워 준다.
+- 사진 원본·학교 마크는 넣지 않는다(공개 사이트).
 
 ---
 

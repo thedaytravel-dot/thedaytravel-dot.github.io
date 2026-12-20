@@ -3,10 +3,11 @@
 //  화면(홈/게임/엔딩), 모달(문제·비밀번호·단서 수첩·관문 클리어),
 //  저장(localStorage) 을 모두 여기서 관리한다.
 // ─────────────────────────────────────────────────────────────
-import { AudioFx } from './audio.js?v=2';
-import { paintScene } from './art.js?v=2';
-import { HEROES, LEVELS, TRIPS, UPCOMING_TRIPS, DEFAULT_TRIP_ID } from './stages/index.js?v=2';
-import { SLOT_NAMES, ask } from './stages/helpers.js?v=2';
+import { AudioFx } from './audio.js?v=3';
+import { paintScene } from './art.js?v=3';
+import { familyScene, faceIcon } from './art-family.js?v=3';
+import { HEROES, LEVELS, TRIPS, UPCOMING_TRIPS, DEFAULT_TRIP_ID } from './stages/index.js?v=3';
+import { SLOT_NAMES, ask } from './stages/helpers.js?v=3';
 
 const SAVE_KEY = 'mathEscape.save.v1';
 const PREF_KEY = 'mathEscape.prefs.v1';
@@ -1206,17 +1207,22 @@ function renderEnding() {
   ending.innerHTML = `
   <div class="ending-wrap">
     <div class="ending-banner"><span>🎉</span> 여행 완주! <span>🎉</span></div>
-    <div class="ending-scene" aria-hidden="true">
-      <div class="ending-art">${paintScene('osan', { doorOpen: true })}</div>
+    <div class="ending-scene">
+      <div class="ending-art">${familyScene()}</div>
     </div>
 
     <section class="ending-card">
       <div class="ending-grandma">
-        <div class="eg-face" aria-hidden="true">👵</div>
+        <div class="eg-face" aria-hidden="true">${faceIcon('grandma')}</div>
         <div class="eg-bubble">
           <strong>할머니</strong>
           <p>“${esc(hero.kid)}야, 로마에서 할머니 집까지 혼자서 다 왔구나! 정말 대단해! 어서 들어와, 따뜻한 저녁 차려 놨어~”</p>
         </div>
+      </div>
+
+      <div class="ending-family">
+        ${[['grandpa', '할아버지', `우리 ${hero.kid}, 큰 숫자도 척척이네!`], ['aunt', '고모', '비행기 타고 오느라 고생했어!'], ['uncle', '고모부', '고모부가 번쩍 안아 줄게!'], ['junu', '준우', `${hero.kid} 형아다! 같이 놀자!`]]
+          .map(([who, name, line]) => `<div class="ef-one"><span class="ef-face" aria-hidden="true">${faceIcon(who)}</span><p><strong>${name}</strong>${esc(line)}</p></div>`).join('')}
       </div>
 
       <div class="ending-hero">

@@ -1,5 +1,5 @@
 // 관문 6 · 비행기 기내 — 기내식/비행시간 계산 미션으로 구름 통과 (3자리 비행 코드)
-import { q, code } from './helpers.js?v=2';
+import { q, code } from './helpers.js?v=3';
 
 export default {
   id: 'airplane',
