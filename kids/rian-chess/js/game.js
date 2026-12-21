@@ -1,6 +1,6 @@
 // 리안이의 체스 스토리: 고르기 → 상대 뽑기 → 대결 → 결과
 import { Game, think, moveKey, kingSq, colorOf, LEVELS } from './engine.js?v=1';
-import { CHARS, charById } from './chars.js?v=1';
+import { CHARS, charById } from './chars.js?v=3';
 import { piece, NAMES, HOW } from './pieces.js?v=1';
 import { sfx, unlock, setSound, soundOn } from '../../london-rescue/js/audio.js?v=1';
 

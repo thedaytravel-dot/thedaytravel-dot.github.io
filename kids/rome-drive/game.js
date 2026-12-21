@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
   const turn = (a, b) => { const d = (b - a) % TAU; return d > Math.PI ? d - TAU : d < -Math.PI ? d + TAU : d; };   // a 에서 b 로 가는 가까운 각도
-  const MAX = 12, KMH = 30 / MAX, CAR_R = 1.5;                      // 게임 속 12 = 시속 30km (로마 시내 제한속도)
+  const MAX = 20, KMH = 50 / MAX, CAR_R = 1.5;                      // 게임 속 20 = 시속 50km (2026-12-21 30km에서 올림)
   const NAME = { rabbit: '토깽이', lightning: '번개맨' }, FACE = { rabbit: '🐰', lightning: '⚡' };
   const NS = M.LANDMARKS.length, ALL = Object.values(window.Towns), IDS = ALL.flatMap((t) => t.landmarks.map((l) => l.id)), RACES = ALL.flatMap((t) => t.courses.map((c) => c.id));
   const tail = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? a : b);   // 받침에 맞는 조사
@@ -180,7 +180,7 @@
   }
   function movePal(dt) {
     let sp = 8;
-    if (race) { const lead = palS - progress(); sp = lead > 12 ? 7.6 : lead < -20 ? 11.2 : 9.6; }       // 앞서면 천천히, 뒤처지면 힘내기
+    if (race) { const lead = palS - progress(); sp = (lead > 12 ? 7.6 : lead < -20 ? 11.2 : 9.6) * MAX / 12; }       // 앞서면 천천히, 뒤처지면 힘내기
     if (Math.hypot(pal.x - me.x, pal.z - me.z) < 4.4 && Math.cos(Math.atan2(me.x - pal.x, me.z - pal.z) - pal.h) > 0.5) sp = Math.min(sp, Math.max(0, me.v * 0.8));   // 앞차를 밀지 않기
     pal.v += clamp(sp - pal.v, -14 * dt, 6 * dt); palS += pal.v * dt;
     const q = palLoop.pos(palS), h = palLoop.pos(palS + 3).h, off = race ? 2.5 : 2.9, px = pal.h;
@@ -285,7 +285,7 @@
   function hud() {
     const k = Math.round(Math.abs(me.v) * KMH), key = [k, S.coins, got(), race ? (palS > progress()) + '|' + Math.floor(S.time * 10) : goal && goal.id + Math.round(left() / 5)].join();
     if (key !== hudKey) {
-      hudKey = key; $('kmh').textContent = k; $('needle').style.transform = 'rotate(' + (-110 + k / 30 * 220) + 'deg)'; $('coins').textContent = S.coins;
+      hudKey = key; $('kmh').textContent = k; $('needle').style.transform = 'rotate(' + (-110 + k / 50 * 220) + 'deg)'; $('coins').textContent = S.coins;
       $('mission').textContent = race ? (palS > progress() ? '2등' : '1등') + ' · ⏱ ' + clock(S.time) : goal ? goal.icon + ' ' + goal.name + ' ' + Math.round(left() / 5) * 5 + 'm' : '🎓 도장 다 모았어! 마음껏 달리자'; $('stamps').textContent = race ? '🚩 ' + race.next + '/' + race.gates.length : '🏅 ' + got() + '/' + NS;
     }
     const c = $('mini'), g = c.getContext('2d'), n = c.width, f = (x, z) => [(x - world3.map[0]) * world3.map[2] * n, (z - world3.map[1]) * world3.map[2] * n];
