@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /kids/
+Disallow: /guild/
 Sitemap: https://thedaytravel.co.kr/sitemap.xml
