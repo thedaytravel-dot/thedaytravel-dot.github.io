@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -51,1534 +51,829 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E7E4A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F7D046'/%3E%3C/svg%3E">
 <style>
-/* =========================================================
-   더데이트래블 홈페이지 (로마·바티칸 인문학 투어)
-   green(#1E7E4A) · yellow(#F7D046) · white(#FFFFFF) · ink(#17191A)
-   ========================================================= */
-@font-face{font-family:"Pretendard";src:url("assets/fonts/pretendard-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Pretendard";src:url("assets/fonts/pretendard-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Pretendard";src:url("assets/fonts/pretendard-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Pretendard";src:url("assets/fonts/pretendard-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
-
 :root{
-  --green:#1E7E4A;
-  --green-2:#187A45;
-  --green-deep:#0E5A34;
-  --green-dark:#0A3B25;
-  --yellow:#F7D046;
-  --yellow-2:#FFDC5E;
-  --yellow-soft:#FFF3C4;
-  --paper:#F6FAF5;
-  --white:#FFFFFF;
-  --ink:#17191A;
-  --ink-soft:#46534C;
-  --muted:#6B7A71;
-  --line:#17191A;
-  --ease:cubic-bezier(.2,.8,.2,1);
-  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --green:#0b7a43; --green-d:#075c31; --green-bright:#12a150;
+  --yellow:#ffd51e; --yellow-soft:#fff3b8; --ink:#141414; --paper:#fffdf4;
+  --sky:#bfe6f7; --red:#e4572e; --coral:#ff6b35; --sunset:#ffb703;
+  --navy:#102a43; --teal:#087f8c; --muted:#5c5c55; --line:#141414;
+  --shadow:6px 6px 0 var(--ink); --shadow-s:4px 4px 0 var(--ink);
 }
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--font);font-size:16px;line-height:1.65;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
-img{display:block;max-width:100%;height:auto}
-picture{display:contents}
-.why-side-art picture,.guide-stickers picture,.contact-greet picture,.travelers-strip picture{display:block}
-.guide-stickers picture img{height:100%}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    radial-gradient(circle at 1px 1px,rgba(11,122,67,.10) 1px,transparent 1.6px) 0 0/22px 22px,
+    linear-gradient(180deg,#fffdf4 0%,#fff8dc 46%,#fffdf4 100%);
+  font-family:"Malgun Gothic","맑은 고딕",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  line-height:1.65;word-break:keep-all;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+img{display:block;max-width:100%}
 a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
-.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
-@media (max-width:720px){.wrap{width:calc(100% - 28px)}}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:8px}
-.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip-link{position:absolute;left:12px;top:-60px;z-index:300;background:var(--yellow);color:var(--ink);padding:10px 16px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none;transition:top .15s;border:2px solid var(--ink)}
-.skip-link:focus{top:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.25;letter-spacing:-.02em}
+button{font:inherit;cursor:pointer;min-height:44px}
 
-/* ---------- 한글 줄바꿈 정밀 설정 (keep-all + 고아 줄 방지) ---------- */
-h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,button,a,label,th,td,
-.cta,.badge,.pill,.meta,.btn,.kicker,.gta-eyebrow,.footnote,.cover-stat span,.cover-tagline,.tcard-meta,.tl-meta,.cred-when{word-break:keep-all;overflow-wrap:break-word}
-p,li,dd,blockquote,figcaption{text-wrap:pretty}
-h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
-.m-only{display:none}
-@media (max-width:720px){.m-only{display:inline}}
-.pc-only{display:inline}
-@media (max-width:720px){.pc-only{display:none}}
+/* ── ticker ── */
+.ticker{background:linear-gradient(90deg,var(--yellow),#ffe45c 55%,#ffc53d);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-block;padding:7px 0;font-weight:800;font-size:13px;animation:tick 26s linear infinite}
+.ticker-track span{margin:0 22px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── hero: one blended scene ── */
+.hero{position:relative;border-bottom:4px solid var(--ink);background:#07332a;overflow:hidden;min-height:min(80vh,680px)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;animation:heroZoom 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,51,42,.08),transparent 38%,rgba(7,51,42,.42) 82%,rgba(7,51,42,.55))}
+.hero-bubble{position:absolute;z-index:3;top:22px;left:22px;background:#fff;border:3px solid var(--ink);border-radius:18px;
+  padding:8px 15px;font-weight:900;font-size:15px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg);animation:floaty 3.2s ease-in-out infinite}
+.hero-bubble::after{content:"";position:absolute;bottom:-11px;left:34px;width:14px;height:14px;background:#fff;
+  border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+@media(max-width:640px){
+  .hero{min-height:600px}
+  .hero-img{object-position:26% 34%}
+  .hero-bubble{top:14px;left:14px;font-size:13px;padding:6px 11px}
+  .cloud,.flag{display:none}
+  .hero-box{bottom:12px;padding:12px 14px 11px;border-radius:22px}
+  .hero-box .brand{font-size:11px;padding:3px 10px}
+  .hero-box h1{font-size:25px;margin:6px 0 3px}
+  .hero-box p{font-size:13px;line-height:1.45}
+  .badges{gap:6px;margin-top:9px}
+  .badges span{font-size:11.5px;padding:3px 9px}
+  nav.chips .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding-top:8px;padding-bottom:8px}
+  nav.chips a{text-align:center;font-size:13px;padding:7px 4px}
+}
+.cloud{position:absolute;background:#fff;border:3px solid var(--ink);border-radius:999px;opacity:.95;pointer-events:none}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border:3px solid var(--ink);border-radius:50%}
+.cloud.c1{width:110px;height:34px;top:26px;left:-130px;animation:drift 30s linear infinite}
+.cloud.c1::before{width:46px;height:46px;top:-28px;left:16px;border-bottom-color:transparent}
+.cloud.c1::after{width:34px;height:34px;top:-18px;right:14px;border-bottom-color:transparent}
+.cloud.c2{width:80px;height:26px;top:96px;left:-100px;animation:drift 42s linear infinite;animation-delay:-18s;transform:scale(.8)}
+.cloud.c2::before{width:36px;height:36px;top:-22px;left:12px;border-bottom-color:transparent}
+.cloud.c2::after{width:26px;height:26px;top:-14px;right:10px;border-bottom-color:transparent}
+@keyframes drift{to{transform:translateX(calc(100vw + 260px))}}
+.hero-box{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(-1deg);
+  width:min(700px,calc(100% - 28px));background:linear-gradient(135deg,#ffe45c,var(--yellow) 58%,#ffc53d);border:4px solid var(--ink);
+  border-radius:26px;box-shadow:8px 8px 0 var(--ink);padding:20px 22px 18px;text-align:center}
+.hero-box .brand{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:12.5px;
+  padding:4px 14px;border-radius:999px;border:2.5px solid var(--ink);letter-spacing:.04em}
+.hero-box h1{margin:10px 0 4px;font-size:clamp(27px,5.6vw,44px);font-weight:900}
+.hero-box h1 em{font-style:normal;color:var(--green-d)}
+.hero-box p{margin:0;font-weight:700;font-size:clamp(14px,2.6vw,17px)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.badges span{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 13px;
+  font-size:13px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.badges span:nth-child(odd){transform:rotate(-1.4deg)}
+.badges span:nth-child(even){transform:rotate(1.2deg)}
+.badges span:nth-child(2){background:var(--coral);color:#fff}
+.badges span:nth-child(4){background:var(--navy);color:#fff}
+.flag{position:absolute;z-index:5;top:58px;right:14px;width:92px;transform-origin:left center;animation:wave 2.2s ease-in-out infinite;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35))}
+@keyframes wave{0%,100%{transform:rotate(-3deg) skewY(-2deg)}50%{transform:rotate(3deg) skewY(3deg)}}
+
+/* ── sticky chips ── */
+.chips{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:3px solid var(--ink)}
+.chips .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.chips .wrap::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:14px;border:2.5px solid var(--ink);
+  border-radius:999px;padding:7px 15px;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.chips a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.chips a.hot{background:linear-gradient(90deg,var(--green),var(--teal));color:#fff}
+
+/* ── sections ── */
+section{padding:52px 0 8px;scroll-margin-top:70px}
+.kicker{display:inline-block;background:var(--ink);color:var(--yellow);font-weight:800;font-size:12px;
+  letter-spacing:.14em;padding:4px 12px;border-radius:6px;transform:rotate(-1deg)}
+h2.title{font-size:clamp(25px,4.6vw,36px);font-weight:900;margin:14px 0 10px}
+h2.title .hl{background:linear-gradient(transparent 55%,var(--yellow) 55%);padding:0 4px}
+.lead{font-size:16.5px;color:#2c2c28;max-width:720px}
+.lead b{color:var(--green-d)}
+.reveal{transition:opacity .6s ease,transform .6s ease}
+.js .reveal:not(.in){opacity:0;transform:translateY(26px)}
+
+/* story quote */
+.quote{background:linear-gradient(120deg,rgba(7,92,49,.94),rgba(8,127,140,.88) 70%,rgba(122,45,22,.82)),url("assets-corai/banner-heavenly-key.webp") center 42%/cover;color:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:var(--shadow);
+  padding:26px 26px 22px;margin:26px 0;position:relative}
+.quote::before{content:"“";position:absolute;top:-34px;left:14px;font-size:76px;font-weight:900;color:var(--yellow);
+  -webkit-text-stroke:2.5px var(--ink)}
+.quote p{margin:0;font-size:clamp(18px,3.4vw,23px);font-weight:800;line-height:1.55}
+.quote small{display:block;margin-top:10px;font-weight:600;opacity:.92;font-size:14.5px}
+
+/* why cards */
+.why{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
+@media(min-width:720px){.why{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:3.5px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:20px;position:relative}
+.card .num{position:absolute;top:-16px;left:16px;width:38px;height:38px;border-radius:50%;background:var(--yellow);
+  border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:17px;animation:bob 2.6s ease-in-out infinite}
+.card:nth-child(2) .num{animation-delay:-.9s;background:var(--coral);color:#fff}
+.card:nth-child(3) .num{animation-delay:-1.7s;background:var(--navy);color:#fff}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.card h3{margin:12px 0 6px;font-size:18.5px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* meet panels */
+.meet{display:grid;grid-template-columns:1fr;gap:22px;margin-top:30px}
+@media(min-width:720px){.meet{grid-template-columns:1fr 1fr}}
+.panel{border:4px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:#fff;position:relative}
+.panel-media>img:not(.medallion){width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+.panel:hover .panel-media>img:not(.medallion){transform:scale(1.05) rotate(.4deg)}
+.panel figcaption{padding:16px 18px 18px;border-top:3.5px solid var(--ink)}
+.panel figcaption b{font-size:17.5px}
+.panel figcaption p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.tag{position:absolute;top:14px;left:14px;z-index:2;background:var(--yellow);border:2.5px solid var(--ink);
+  border-radius:8px;font-weight:900;font-size:12px;letter-spacing:.1em;padding:3px 10px;transform:rotate(-2deg)}
+.meet .panel:first-child .tag{background:var(--coral);color:#fff}
+.meet .panel:last-child .tag{background:var(--green);color:#fff}
+.bubble{position:absolute;z-index:2;background:#fff;border:3px solid var(--ink);border-radius:18px;
+  padding:7px 13px;font-weight:800;font-size:14px;box-shadow:3px 3px 0 var(--ink);animation:floaty 3s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;bottom:-11px;left:26px;width:14px;height:14px;background:#fff;
+  border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.bubble.b1{top:52px;right:16px}
+.bubble.b2{top:52px;left:16px;animation-delay:-1.4s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+
+/* wide key banner */
+.poster-card{position:relative;margin:0;border:4px solid var(--ink);border-radius:24px;overflow:hidden;background:#07332a;box-shadow:var(--shadow)}
+.poster-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.poster-card:hover img{transform:scale(1.04)}
+.poster-card figcaption{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;color:#fff;
+  background:linear-gradient(90deg,rgba(7,51,42,.9),rgba(7,92,49,.78));border:3px solid var(--ink);
+  border-radius:18px;padding:12px 15px;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+.poster-card figcaption b{display:block;font-size:18px;line-height:1.3}
+.poster-card figcaption small{display:block;margin-top:3px;font-size:13.5px;opacity:.94}
+.poster-card .tag{background:var(--yellow);color:var(--ink)}
+.poster-card.wide{margin-top:26px}
+.poster-card.wide img{aspect-ratio:3/1;object-position:center 45%}
+@media(max-width:640px){.poster-card.wide img{aspect-ratio:16/9;object-position:36% 45%}}
+
+/* blended chapter + collage */
+.panel-media{position:relative}
+.medallion{position:absolute;z-index:3;right:16px;bottom:-30px;width:104px;height:104px;object-fit:cover;
+  border:4px solid #fff;outline:3.5px solid var(--ink);border-radius:50%;box-shadow:5px 5px 0 rgba(0,0,0,.45);transform:rotate(4deg)}
+.meet .panel figcaption{padding-right:128px}
+@media(max-width:640px){.medallion{width:82px;height:82px;bottom:-24px}.meet .panel figcaption{padding-right:104px}}
+.chapter{position:relative;margin:28px 0 0;border:4px solid var(--ink);border-radius:28px;overflow:hidden;background:#07332a;box-shadow:var(--shadow)}
+.chapter>img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 42%}
+.chapter figcaption{position:absolute;z-index:2;left:18px;bottom:18px;max-width:min(520px,72%);color:#fff;
+  background:linear-gradient(90deg,rgba(7,51,42,.9),rgba(7,92,49,.78));border:3px solid var(--ink);border-radius:18px;
+  padding:13px 16px;box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+.chapter figcaption b{display:block;font-size:clamp(17px,3vw,22px);line-height:1.3}
+.chapter figcaption small{display:block;margin-top:4px;font-size:13.5px;opacity:.95}
+.chapter .overlap{position:absolute;z-index:2;top:16px;right:16px;width:min(300px,36%);aspect-ratio:4/3;object-fit:cover;
+  border:6px solid #fff;outline:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 rgba(0,0,0,.45);transform:rotate(3deg)}
+.chapter .bubble{top:18px;left:18px}
+@media(max-width:640px){
+  .chapter>img{aspect-ratio:4/5;object-position:38% 40%}
+  .chapter .overlap{display:none}
+  .chapter figcaption{left:12px;right:12px;bottom:12px;max-width:none}
+}
+.collage{margin-top:26px;border:4px solid var(--ink);border-radius:30px;box-shadow:var(--shadow);padding:30px 22px 38px;
+  background:radial-gradient(circle at 1px 1px,rgba(255,213,30,.28) 1.4px,transparent 2px) 0 0/20px 20px,
+  linear-gradient(155deg,#07332a,#0b5c3a 55%,#7a2d16 135%)}
+.collage h3{margin:0 4px 6px;color:#fff;font-size:clamp(20px,3.6vw,27px);font-weight:900}
+.collage>p{margin:0 4px 22px;color:#e8f3ec;font-size:14.5px;max-width:640px}
+.collage-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(min-width:720px){.collage-grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+.snap{position:relative;margin:0;background:#fff;padding:8px 8px 0;border:3px solid var(--ink);border-radius:14px;
+  box-shadow:6px 6px 0 rgba(0,0,0,.45);transition:transform .25s ease}
+.snap:nth-child(odd){transform:rotate(-1.6deg)}
+.snap:nth-child(even){transform:rotate(1.4deg) translateY(10px)}
+.snap:hover,.snap:active{transform:rotate(0) translateY(-4px);z-index:2}
+.snap img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.snap figcaption{padding:9px 4px 11px;font-weight:900;font-size:13.5px;line-height:1.4}
+.snap figcaption small{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:2px}
+.snap .tape{position:absolute;z-index:2;top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);width:74px;height:22px;
+  background:rgba(255,213,30,.85);border:2px solid rgba(20,20,20,.55);border-radius:3px}
+
+/* course timeline */
+.course-shell{position:relative;overflow:hidden;background:
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.16) 1px,transparent 1.7px) 0 0/18px 18px,
+  linear-gradient(150deg,rgba(16,42,67,.93) 0%,rgba(18,63,53,.92) 58%,rgba(122,45,22,.88) 130%),
+  url("assets-corai/vatican-medallion.webp") center 30%/cover;
+  border:4px solid var(--ink);border-radius:30px;box-shadow:var(--shadow);padding:34px 26px 28px;margin-top:8px}
+.course-shell .kicker{background:var(--coral);color:#fff}
+.course-shell h2.title{color:#fff}
+.course-shell .lead{color:#eef7f1}
+.course-shell .lead b{color:var(--yellow)}
+.course{margin-top:30px;position:relative;padding-left:34px}
+.course::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:4px;border-radius:4px;
+  background:repeating-linear-gradient(var(--yellow) 0 10px,transparent 10px 18px)}
+.stop{position:relative;background:#fff;border:3.5px solid var(--ink);border-radius:20px;box-shadow:var(--shadow-s);
+  padding:16px 18px;margin-bottom:16px}
+.stop::before{content:"";position:absolute;left:-32px;top:20px;width:18px;height:18px;border-radius:50%;
+  background:var(--yellow);border:3.5px solid var(--ink)}
+.stop.star{background:linear-gradient(135deg,#fff3b8,#ffd9a8)}
+.stop h3{margin:0;font-size:17.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stop .time{background:var(--green);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;border:2px solid var(--ink)}
+.stop p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+
+/* toggle price */
+.toggle{display:flex;gap:0;margin:26px 0 0;border:3.5px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:var(--shadow-s);background:#fff}
+.toggle button{flex:1;border:0;background:#fff;font-weight:900;font-size:15.5px;padding:13px 8px}
+.toggle button[aria-pressed="true"]{background:linear-gradient(90deg,var(--green),var(--teal) 70%,var(--coral) 135%);color:#fff}
+.pricebox{background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:var(--shadow);padding:22px;margin-top:18px}
+.pricebox h3{margin:0 0 4px;font-size:20px}
+.pricebox .sub{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:2.5px solid var(--ink);padding:10px 12px;text-align:left}
+th{background:var(--yellow-soft);font-weight:900}
+td.price{font-weight:900;color:var(--green-d);white-space:nowrap}
+.note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.warn{background:#fff7e0;border:3px dashed var(--ink);border-radius:16px;padding:14px 16px;margin-top:16px;font-size:14px;font-weight:700}
+.meetinfo{display:grid;grid-template-columns:1fr;gap:16px;margin-top:18px}
+@media(min-width:720px){.meetinfo{grid-template-columns:1fr 1fr}}
+.info{background:#fff;border:3.5px solid var(--ink);border-radius:20px;box-shadow:var(--shadow-s);padding:18px}
+.info h3{margin:0 0 8px;font-size:16.5px}
+.info p,.info li{font-size:14.5px;color:#33332e}
+.info p{margin:0}.info ul{margin:0;padding-left:18px}
+
+/* credentials */
+.cred{background:var(--ink);color:#fff;border-radius:24px;padding:26px;margin-top:30px;box-shadow:var(--shadow)}
+.cred h3{margin:0 0 14px;color:var(--yellow);font-size:19px}
+.cred ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+@media(min-width:720px){.cred ul{grid-template-columns:1fr 1fr}}
+.cred li{font-size:14.5px;padding-left:24px;position:relative}
+.cred li::before{content:"★";position:absolute;left:0;color:var(--yellow)}
+
+/* faq */
+details{background:#fff;border:3.5px solid var(--ink);border-radius:18px;box-shadow:var(--shadow-s);margin-top:14px;overflow:hidden}
+summary{cursor:pointer;font-weight:900;font-size:15.5px;padding:15px 18px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;font-weight:900;color:var(--green);flex:0 0 auto}
+details[open] summary::after{content:"–"}
+details .body{padding:0 18px 16px;color:var(--muted);font-size:14.5px}
+
+/* other tours */
+.tours{display:grid;grid-template-columns:1fr;gap:20px;margin-top:28px}
+@media(min-width:720px){.tours{grid-template-columns:repeat(2,1fr)}}
+.tour{border:4px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--shadow);transition:transform .25s ease}
+.tour:hover{transform:translateY(-5px) rotate(-.5deg)}
+.tour-media{position:relative}
+.tour-media>img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(1.06) contrast(1.03)}
+.tour .inset{position:absolute;right:14px;bottom:-26px;width:104px;height:78px;object-fit:cover;
+  border:3.5px solid var(--ink);border-radius:999px 999px 16px 16px;box-shadow:4px 4px 0 var(--ink);transform:rotate(3deg);background:#fff}
+.tour:nth-child(2) .inset{transform:rotate(-3deg)}
+.tour .tx{padding:18px 17px 17px;border-top:3.5px solid var(--ink)}
+.tour h3{margin:0;font-size:17px}
+.tour p{margin:5px 0 0;color:var(--muted);font-size:14px}
+
+/* ── storybook art (confirmed illustrations) ── */
+.feature{display:grid;grid-template-columns:1fr;gap:24px;margin:30px 0 6px;align-items:center}
+@media(min-width:720px){.feature{grid-template-columns:.92fr 1.08fr}}
+.feature .ph{margin:0;background:#fff;padding:9px;border:4px solid var(--ink);border-radius:28px;
+  box-shadow:var(--shadow);transform:rotate(-1.2deg)}
+.feature .ph img{width:100%;border-radius:20px}
+.feature h3{margin:0 0 10px;font-size:clamp(23px,4vw,32px);font-weight:900;line-height:1.3}
+.feature h3 em{font-style:normal;color:var(--coral)}
+.feature p{margin:0 0 12px;color:#33332e;font-size:15.5px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chiprow span{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 13px;
+  font-size:13px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.chiprow span:nth-child(2){background:var(--yellow)}
+.chiprow span:nth-child(3){background:var(--sky)}
+.course-art{margin:26px 0 2px;border:4px solid var(--ink);border-radius:24px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 rgba(0,0,0,.5)}
+.course-art img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 42%}
+.course-art figcaption{background:var(--yellow);border-top:3.5px solid var(--ink);padding:12px 16px;font-weight:900;font-size:15.5px}
+.course-art figcaption small{display:block;font-weight:600;color:#44443e;font-size:13.5px;margin-top:2px}
+.slogan{text-align:center;font-weight:900;font-size:clamp(20px,3.8vw,28px);line-height:1.45;margin:8px auto 4px;max-width:680px}
+.slogan em{font-style:normal;color:var(--coral)}
+.slogan small{display:block;margin-top:8px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.art{margin:0;border:4px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;box-shadow:var(--shadow);position:relative}
+.art img{width:100%;object-fit:cover;display:block}
+.art figcaption{padding:15px 18px 17px;border-top:3.5px solid var(--ink)}
+.art figcaption b{font-size:17.5px}
+.art figcaption p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.art.lead-art{margin-top:26px}
+.art.lead-art img{aspect-ratio:16/10;object-position:center 36%}
+@media(max-width:640px){.art.lead-art img{aspect-ratio:4/3;object-position:center 30%}}
+.art.wide-art{margin-top:26px}
+.art.wide-art img{aspect-ratio:16/9;object-position:center 44%}
+@media(max-width:640px){.art.wide-art img{aspect-ratio:4/3;object-position:center 42%}}
+.duo{display:grid;grid-template-columns:1fr;gap:22px;margin-top:24px}
+@media(min-width:720px){.duo{grid-template-columns:1fr 1fr}}
+.duo .art img{aspect-ratio:5/4;object-position:center 40%}
+.duo .art.tall img{aspect-ratio:5/4;object-position:center 34%}
+.art .tag{background:var(--yellow)}
+.duo .art:nth-child(2) .tag{background:var(--coral);color:#fff}
+.night-band{background:linear-gradient(160deg,#0d2149,#123a5e 60%,#7a2d16 140%);border:4px solid var(--ink);
+  border-radius:30px;box-shadow:var(--shadow);padding:34px 24px 30px;margin-top:8px}
+.night-band .kicker{background:var(--yellow);color:var(--ink)}
+.night-band h2.title{color:#fff}
+.night-band .lead{color:#e8eef7}
+.night-band .lead b{color:var(--yellow)}
+.night-band .chiprow span{box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.closing{text-align:center;margin:44px auto 0;max-width:640px;font-size:16.5px;font-weight:700}
+.closing b{color:var(--green-d)}
+
+/* cta */
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,253,244,.96);
+  border-top:3.5px solid var(--ink);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cta .in{max-width:920px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.cta .meta{flex:1;min-width:0}
+.cta .meta b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta .meta small{color:var(--muted);font-size:12.5px}
+.cta a{flex:0 0 auto;background:linear-gradient(90deg,var(--green),var(--teal) 68%,var(--coral) 135%);color:#fff;text-decoration:none;font-weight:900;font-size:16px;
+  border:3.5px solid var(--ink);border-radius:999px;padding:13px 24px;box-shadow:4px 4px 0 var(--ink)}
+.cta a:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+footer{margin-top:64px;border-top:3.5px solid var(--ink);background:var(--yellow-soft);padding:28px 0 36px;font-size:13.5px;color:#44443e}
+footer b{color:var(--ink)}
+
+/* ── tour line-up links / booking buttons (cleaned homepage additions) ── */
+a.tour{display:block;text-decoration:none;color:inherit}
+.tour .tp{margin-top:10px;font-weight:800;color:var(--ink);font-size:13.5px}
+.tour .tp b{color:var(--green-d);font-size:16px}
+.tour .tp span{display:inline-block;margin-top:7px;background:linear-gradient(90deg,var(--green),var(--teal));color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:900;font-size:12.5px;box-shadow:2px 2px 0 var(--ink)}
+.tour .tag{background:var(--yellow)}
+.tours .tour:nth-child(1) .tag{background:var(--coral);color:#fff}
+.tours .tour:nth-child(2) .tag{background:var(--green);color:#fff}
+.tours .tour:nth-child(3) .tag{background:var(--navy);color:#fff}
+.tours .tour:nth-child(5){grid-column:1/-1}
+.tours .tour:nth-child(5) .tour-media>img{aspect-ratio:16/8}
 .nw{white-space:nowrap}
+h1,h2,h3,h4,.slogan,.lead,.closing,.tour h3,figcaption,summary,.stop h3{text-wrap:balance}
+p,li,td,th,details .body{text-wrap:pretty}
+.bookrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.bookbtn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:linear-gradient(90deg,var(--green),var(--teal) 68%,var(--coral) 135%);color:#fff;font-weight:900;font-size:15.5px;border:3.5px solid var(--ink);border-radius:999px;padding:12px 22px;box-shadow:4px 4px 0 var(--ink)}
+.bookbtn.alt{background:#fff;color:var(--ink)}
+.bookbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+footer a{color:var(--green-d);font-weight:800}
 
-/* ---------- 공통 버튼 ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:2.5px solid var(--ink);border-radius:999px;padding:11px 20px;font-weight:800;font-size:.95rem;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:4px 4px 0 var(--ink);transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .16s;background:var(--white);color:var(--ink)}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.btn:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
-.btn--green{background:var(--green);color:var(--white)}
-.btn--yellow{background:var(--yellow);color:var(--ink)}
-.btn--white{background:var(--white);color:var(--ink)}
-.btn--ghost{background:transparent;color:var(--white);border-color:var(--white);box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.btn--ghost:hover{box-shadow:6px 6px 0 rgba(0,0,0,.35);background:rgba(255,255,255,.12)}
-.btn--lg{padding:14px 26px;font-size:1.02rem}
-.btn--sm{padding:8px 15px;font-size:.85rem;box-shadow:3px 3px 0 var(--ink)}
-.btn--sm:hover{box-shadow:5px 5px 0 var(--ink)}
-.btn .ico{width:15px;height:15px;flex:none}
-
-/* ---------- 상단 헤더 ---------- */
-.site-header{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:3px solid var(--ink)}
-.hdr{display:flex;align-items:center;gap:18px;min-height:64px;padding-block:8px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--green);border:2.5px solid var(--ink);display:grid;place-items:center;flex:none}
-.brand-mark span{width:13px;height:13px;border-radius:50%;background:var(--yellow);display:block}
-.brand-name{display:flex;flex-direction:column;line-height:1.1}
-.brand-name strong{font-weight:800;font-size:1.12rem;letter-spacing:-.02em}
-.brand-name small{font-size:.6rem;font-weight:800;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
-.nav{display:flex;gap:2px;margin-left:auto}
-.nav a{text-decoration:none;font-weight:700;font-size:.88rem;padding:7px 11px;border-radius:999px;transition:background .15s}
-.nav a:hover{background:var(--yellow-soft)}
-.hdr .btn{flex:none}
-.nav-toggle{display:none;width:42px;height:42px;border:2.5px solid var(--ink);border-radius:12px;background:var(--white);align-items:center;justify-content:center;flex-direction:column;gap:5px}
-.nav-toggle span{display:block;width:18px;height:2.5px;background:var(--ink);border-radius:2px}
-@media (max-width:980px){.nav{display:none}.nav-toggle{display:inline-flex}}
-@media (max-width:420px){.hdr .btn--kakao{display:none}}
-.mobile-menu{display:none;border-top:2px dashed var(--ink);background:var(--paper);padding:10px 0 14px}
-.mobile-menu.is-open{display:block}
-.mobile-menu a{display:block;padding:10px 4px;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(23,25,26,.12)}
-.mobile-menu a span{float:right;font-size:.78rem;font-weight:600;color:var(--muted)}
-
-/* ---------- 노란 띠 ---------- */
-.ticker{overflow:hidden;background:var(--yellow);border-bottom:3px solid var(--ink);padding:6px 0;font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--ink)}
-.ticker-track{display:flex;width:max-content;animation:ticker 38s linear infinite}
-.ticker-track span{white-space:nowrap;padding-right:42px}
-@keyframes ticker{to{transform:translateX(-50%)}}
-
-/* ---------- GTA6 분할 박스 커버 히어로 ---------- */
-.cover{position:relative;background:var(--ink);border-bottom:4px solid var(--ink)}
-.cover-grid{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:8px;height:clamp(720px,61vw,880px);padding:8px;background:var(--ink)}
-.cover-cell{position:relative;overflow:hidden;background:var(--green-dark);isolation:isolate}
-.cover-cell .cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.cover-cell::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,59,37,.10) 0%,rgba(10,59,37,0) 38%,rgba(10,59,37,.62) 100%)}
-.cover-cell--vat .cover-bg{object-position:center 42%}
-.cover-cell--city .cover-bg{object-position:center 46%}
-.cover-cell--night .cover-bg{object-position:center 56%}
-.cover-cell--tuscany .cover-bg{object-position:center 58%}
-.cover-cell--green{background-color:var(--green);background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.5px);background-size:18px 18px}
-.cover-cell--deep{background-color:var(--green-deep);background-image:radial-gradient(rgba(247,208,70,.24) 1.4px,transparent 1.5px);background-size:18px 18px}
-.cover-cell--yellow{background-color:var(--yellow)}
-.cover-cell--cream{background-color:var(--yellow-soft)}
-.cover-cell--green::after,.cover-cell--deep::after,.cover-cell--yellow::after,.cover-cell--cream::after{display:none}
-.cover-label{position:absolute;left:10px;top:10px;z-index:8;font-size:.62rem;font-weight:800;letter-spacing:.16em;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:7px;padding:3px 8px;box-shadow:2px 2px 0 var(--ink)}
-.cover-cell--green .cover-label,.cover-cell--deep .cover-label{background:var(--ink);color:var(--yellow);border-color:var(--yellow);box-shadow:2px 2px 0 rgba(0,0,0,.45)}
-.cover-cell--vat .cover-label,.cover-cell--city .cover-label,.cover-cell--night .cover-label,.cover-cell--tuscany .cover-label{box-shadow:2px 2px 0 rgba(0,0,0,.45)}
-.cover-grid .cover-cell--tuscany .cover-label{top:36%}
-.cover-grid .cover-cell--travelers .cover-label{top:36%}
-.cover-grid .cover-cell--night .cover-label{left:auto;right:10px}
-.cc{position:absolute;left:var(--x,0);bottom:var(--b,0);width:var(--w,40%);z-index:var(--z,2);rotate:var(--r,0deg);transform-origin:50% 100%;filter:drop-shadow(0 5px 0 rgba(0,0,0,.3));animation:bob var(--dur,5.8s) ease-in-out var(--del,0s) infinite}
-.cc--top{top:var(--t,0);bottom:auto}
-.cover-cell--vat{grid-column:1/span 3;grid-row:1/span 4}
-.cover-cell--city{grid-column:4/span 6;grid-row:1/span 3}
-.cover-cell--guides{grid-column:10/span 3;grid-row:1/span 4}
-.cover-cell--salon{grid-column:1/span 3;grid-row:5/span 2}
-.cover-cell--tuscany{grid-column:4/span 3;grid-row:4/span 3}
-.cover-cell--travelers{grid-column:7/span 2;grid-row:4/span 3}
-.cover-cell--night{grid-column:9/span 2;grid-row:4/span 3}
-.cover-cell--icons{grid-column:11/span 2;grid-row:5/span 2}
-.cover-emblem{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:20;width:min(640px,44vw);text-align:center;background:var(--yellow);border:5px solid var(--ink);border-radius:30px;padding:18px 26px 22px;box-shadow:0 0 0 8px var(--white),0 0 0 14px var(--ink),16px 22px 0 14px rgba(0,0,0,.35);rotate:-2deg}
-.cover-kicker{display:inline-flex;align-items:center;gap:7px;background:var(--green);color:var(--white);border:2.5px solid var(--ink);border-radius:999px;padding:4px 13px;font-size:.7rem;font-weight:800;letter-spacing:.02em}
-.cover-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow)}
-.cover-emblem h1{font-size:clamp(2.6rem,4.9vw,4.4rem);font-weight:800;line-height:1;letter-spacing:-.055em;margin:10px 0 8px;color:var(--ink);text-shadow:3px 3px 0 var(--white)}
-.cover-tagline{font-size:clamp(.95rem,1.35vw,1.22rem);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-.cover-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
-.cover-cta .btn{box-shadow:3px 3px 0 var(--ink)}
-.cover-bar{background:var(--white);border-top:6px solid var(--ink)}
-.cover-bar-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 0}
-.cover-stat{display:flex;align-items:center;gap:10px;padding:2px 18px;border-left:2.5px solid var(--ink);min-width:0}
-.cover-stat:first-child{border-left:0;padding-left:0}
-.cover-stat strong{font-size:clamp(1.35rem,2.2vw,1.85rem);font-weight:800;letter-spacing:-.03em;color:var(--green);line-height:1;flex:none}
-.cover-stat span{font-size:.78rem;font-weight:700;color:var(--ink-soft);line-height:1.35}
-@media (max-width:900px){
-  .cover-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;height:auto;gap:6px;padding:6px}
-  .cover-cell{grid-column:auto !important;grid-row:auto !important;height:190px}
-  .cover-grid .cover-cell--vat{grid-column:1/-1 !important;height:232px}
-  .cover-grid .cover-cell--city{grid-column:1/-1 !important;height:212px}
-  .cover-grid .cover-cell--guides{height:242px}
-  .cover-grid .cover-cell--tuscany{height:242px}
-  .cover-grid .cover-cell--salon{height:190px}
-  .cover-grid .cover-cell--travelers{height:190px}
-  .cover-grid .cover-cell--night{grid-column:1/-1 !important;height:212px}
-  .cover-grid .cover-cell--icons{grid-column:1/-1 !important;height:160px}
-  .cover-grid .cover-cell--tuscany .cover-label,.cover-grid .cover-cell--travelers .cover-label{top:10px}
-  .cover-grid .cover-cell--night .cover-label{left:10px;right:auto}
-  .cover-emblem{position:relative;left:auto;top:auto;translate:none;grid-column:1/-1;width:auto;margin:4px 0;rotate:0deg;padding:16px 14px 18px;box-shadow:0 0 0 5px var(--white),0 0 0 9px var(--ink),8px 10px 0 9px rgba(0,0,0,.32);animation:none}
-  .cover-emblem h1{font-size:clamp(2rem,9vw,2.6rem);text-shadow:2px 2px 0 var(--white)}
-  .cover-bar-inner{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
-  .cover-stat{padding:2px 12px;flex-direction:column;align-items:flex-start;gap:2px}
-  .cover-stat:nth-child(3){border-left:0;padding-left:0}
-  .cover-cell--vat picture:nth-of-type(2) img{--x:0% !important;--w:30% !important;--b:0 !important}
-  .cover-cell--vat picture:nth-of-type(3) img{--x:26% !important;--w:44% !important;--b:0 !important}
-  .cover-cell--vat picture:nth-of-type(4) img{--x:68% !important;--w:30% !important;--b:0 !important}
-  .cover-cell--city picture:nth-of-type(2) img{--x:4% !important;--t:4% !important;--w:16% !important}
-  .cover-cell--city picture:nth-of-type(3) img{--x:0% !important;--w:24% !important;--b:0 !important}
-  .cover-cell--city picture:nth-of-type(4) img{--x:24% !important;--w:34% !important;--b:0 !important}
-  .cover-cell--city picture:nth-of-type(5) img{--x:62% !important;--w:28% !important;--b:0 !important}
-  .cover-cell--guides picture:nth-of-type(1) img{--x:2% !important;--t:4% !important;--w:24% !important}
-  .cover-cell--guides picture:nth-of-type(2) img{display:none}
-  .cover-cell--guides picture:nth-of-type(3) img{--x:-8% !important;--w:74% !important;--b:0 !important}
-  .cover-cell--guides picture:nth-of-type(4) img{--x:26% !important;--w:82% !important;--b:0 !important}
-  .cover-cell--tuscany picture:nth-of-type(2) img{--x:0% !important;--w:15% !important;--b:0 !important}
-  .cover-cell--tuscany picture:nth-of-type(3) img{--x:10% !important;--w:56% !important;--b:0 !important}
-  .cover-cell--tuscany picture:nth-of-type(4) img{--x:64% !important;--w:26% !important;--b:0 !important}
-  .cover-cell--tuscany picture:nth-of-type(5) img{--x:68% !important;--t:34% !important;--w:22% !important}
-  .cover-cell--salon picture:nth-of-type(1) img{--x:0% !important;--t:5% !important;--w:20% !important}
-  .cover-cell--salon picture:nth-of-type(2) img{--x:68% !important;--t:2% !important;--w:26% !important}
-  .cover-cell--salon picture:nth-of-type(3) img{--x:-4% !important;--w:56% !important;--b:0 !important}
-  .cover-cell--salon picture:nth-of-type(4) img{--x:38% !important;--w:46% !important;--b:0 !important}
-  .cover-cell--travelers picture:nth-of-type(1) img{--x:-4% !important;--w:78% !important;--b:0 !important}
-  .cover-cell--travelers picture:nth-of-type(2) img{--x:20% !important;--w:64% !important;--b:26% !important}
-  .cover-cell--night picture:nth-of-type(2) img{--x:60% !important;--t:10% !important;--w:22% !important}
-  .cover-cell--night picture:nth-of-type(3) img{--x:-2% !important;--w:38% !important;--b:0 !important}
-  .cover-cell--night picture:nth-of-type(4) img{--x:30% !important;--w:32% !important;--b:0 !important}
-  .cover-cell--icons picture:nth-of-type(1) img{--x:66% !important;--t:6% !important;--w:18% !important}
-  .cover-cell--icons picture:nth-of-type(2) img{--x:84% !important;--t:6% !important;--w:8% !important}
-  .cover-cell--icons picture:nth-of-type(3) img{--x:68% !important;--t:48% !important;--w:18% !important}
-  .cover-cell--icons picture:nth-of-type(4) img{--x:4% !important;--w:26% !important;--b:0 !important}
-  .cover-cell--icons picture:nth-of-type(5) img{--x:32% !important;--w:30% !important;--b:0 !important}
-}
-@media (max-width:520px){
-  .cover-label{font-size:.52rem;padding:2px 6px}
-  .cover-kicker{font-size:.62rem;padding:3px 10px}
-  .cover-tagline{font-size:.86rem}
-}
-.hl{display:inline-block;background:var(--yellow);border:2.5px solid var(--ink);border-radius:.16em;padding:0 .12em;margin-right:.25em;box-shadow:4px 4px 0 var(--ink);rotate:-1.5deg;line-height:1.18}
-
-/* ---------- 섹션 공통 ---------- */
-.section{padding:78px 0}
-.section--paper{background:var(--paper)}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
-.kicker::before{content:"■";font-size:.62em}
-.kicker--light{color:var(--yellow)}
-.sec-head{max-width:820px}
-.sec-head h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;line-height:1.16;letter-spacing:-.03em;margin:10px 0 12px;text-wrap:balance}
-.sec-head p{color:var(--ink-soft);font-size:1rem;max-width:48em}
-.quote{font-size:clamp(1.25rem,2.2vw,1.75rem);font-weight:800;letter-spacing:-.02em;line-height:1.4}
-.footnote{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--ink-soft);background:var(--yellow-soft);border:1.5px solid var(--ink);border-radius:10px;padding:4px 11px}
-
-/* ---------- GTA6 감성 오프닝 씬 ---------- */
-.gta{position:relative;background:var(--green-dark);color:var(--white);overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);isolation:isolate}
-.gta-bg{position:absolute;inset:0;z-index:-3}
-.gta-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
-.gta::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(10,59,37,.92) 0%,rgba(10,59,37,.62) 34%,rgba(10,59,37,.55) 58%,rgba(10,59,37,.96) 100%)}
-.gta::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;border:64px solid rgba(247,208,70,.22);z-index:-1;pointer-events:none}
-.gta--city::after{left:-120px;right:auto;top:6%;border-color:rgba(247,208,70,.16)}
-.gta-inner{position:relative;padding:46px 0 0}
-.gta-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
-.gta-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);border:1.5px solid rgba(247,208,70,.7);border-radius:999px;padding:5px 14px}
-.gta-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow)}
-.gta h2{font-size:clamp(2.3rem,5.4vw,4.1rem);font-weight:800;line-height:1.03;letter-spacing:-.035em;margin:14px 0 10px;text-shadow:0 3px 0 rgba(0,0,0,.28);text-wrap:balance}
-.gta h2 em{font-style:normal;color:var(--yellow)}
-.gta-sub{font-size:clamp(.96rem,1.25vw,1.08rem);color:rgba(255,255,255,.9);line-height:1.7;max-width:40em}
-.gta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.gta-chips li{font-size:.8rem;font-weight:800;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 12px}
-.gta-cta{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
-.gta-price{font-size:1.02rem;font-weight:800;color:var(--yellow)}
-.gta-price small{display:block;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.75);text-align:right}
-.gta-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-@media (max-width:820px){.gta-cta{align-items:flex-start}.gta-btns{justify-content:flex-start}.gta-price small{text-align:left}}
-
-/* 등장 캐릭터 무대 — 겹침 콜라주 포스터 (배경 워드마크 + 썬버스트 + 중경 스티커 + 전경 주인공) */
-.gta-top{position:relative;z-index:6}
-.gta-stage{position:relative;width:100%;max-width:1060px;margin:34px auto 0;aspect-ratio:1060/480}
-.gta-word{position:absolute;left:50%;top:30%;translate:-50% -50%;z-index:1;font-size:clamp(4rem,12.5vw,10.5rem);font-weight:800;letter-spacing:-.05em;line-height:.86;white-space:nowrap;color:transparent;-webkit-text-stroke:3px rgba(247,208,70,.72);pointer-events:none;user-select:none;rotate:-5deg}
-.gta-burst{position:absolute;left:50%;top:54%;width:78%;aspect-ratio:1;translate:-50% -50%;z-index:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(247,208,70,.24) 0 8deg,transparent 8deg 16deg);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.95) 22%,transparent 68%);mask-image:radial-gradient(circle,rgba(0,0,0,.95) 22%,transparent 68%);pointer-events:none;animation:spin 80s linear infinite}
-@keyframes spin{to{rotate:360deg}}
-.gta-stamp{position:absolute;left:var(--x,3%);top:var(--t,6%);z-index:2;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:5px 11px;font-size:clamp(.56rem,.85vw,.76rem);font-weight:800;letter-spacing:.12em;white-space:nowrap;rotate:var(--r,-8deg);box-shadow:3px 3px 0 rgba(0,0,0,.4);animation:sway 7.5s ease-in-out infinite}
-.gta-seal{position:absolute;right:var(--rx,1.5%);top:var(--t,5%);z-index:2;display:grid;place-items:center;width:clamp(72px,8.6vw,112px);aspect-ratio:1;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.4);color:var(--ink);font-weight:800;font-size:clamp(.5rem,.76vw,.68rem);line-height:1.16;letter-spacing:.06em;text-align:center;rotate:var(--r,8deg);animation:sway 8s ease-in-out infinite}
-.gta-seal b{display:block;font-size:1.6em;letter-spacing:-.02em;line-height:1}
-.pf{position:absolute;left:var(--x,0);bottom:var(--b,0);width:var(--w,20%);z-index:var(--z,2);rotate:var(--r,0deg);transform-origin:50% 100%;filter:drop-shadow(3px 0 0 rgba(255,255,255,.94)) drop-shadow(-3px 0 0 rgba(255,255,255,.94)) drop-shadow(0 3px 0 rgba(255,255,255,.94)) drop-shadow(0 -3px 0 rgba(255,255,255,.94)) drop-shadow(0 8px 0 rgba(0,0,0,.35));animation:bob var(--dur,5.8s) ease-in-out var(--del,0s) infinite}
-.pf img{width:100%;height:auto}
-.pf--top{top:var(--t,0);bottom:auto}
-.gta--city .gta-bg img{object-position:center 42%}
-.gta--night .gta-bg img{object-position:center 56%}
-.gta--night::before{background:linear-gradient(180deg,rgba(8,26,30,.94) 0%,rgba(8,26,30,.6) 34%,rgba(8,26,30,.52) 58%,rgba(8,26,30,.96) 100%)}
-.gta--salon .gta-bg img{object-position:center 34%}
-.gta--salon::before{background:linear-gradient(180deg,rgba(16,48,32,.93) 0%,rgba(16,48,32,.56) 36%,rgba(16,48,32,.52) 58%,rgba(16,48,32,.96) 100%)}
-.gta--private .gta-bg img{object-position:center 55%}
-.gta--tuscany .gta-bg img{object-position:center 52%}
-.gta--tuscany::before{background:linear-gradient(180deg,rgba(14,52,30,.91) 0%,rgba(14,52,30,.46) 38%,rgba(14,52,30,.46) 58%,rgba(14,52,30,.96) 100%)}
-.gta--night::after,.gta--private::after,.gta--tuscany::after{left:-120px;right:auto;top:5%;border-color:rgba(247,208,70,.16)}
-@media (max-width:900px){
-  .gta-stage{aspect-ratio:1000/560;margin-top:24px}
-  .gta-word{font-size:clamp(3.2rem,16vw,7rem)}
-  .pf{width:calc(var(--w) * 1.12)}
-}
-@media (max-width:520px){
-  .gta-stage{aspect-ratio:1000/640}
-  .pf{width:calc(var(--w) * 1.22)}
-  .gta-stamp{font-size:.5rem;padding:3px 7px}
-  .gta-seal{width:56px;font-size:.4rem}
-}
-.gta-names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;padding:20px 0 30px}
-.gta-names li{display:flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 13px;font-size:.78rem;font-weight:800}
-.gta-names li span{font-weight:600;color:rgba(255,255,255,.78);font-size:.72rem}
-
-/* ---------- 다른 투어 카드 ---------- */
-.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
-@media (max-width:940px){.cards-3{grid-template-columns:1fr}}
-.tcard{position:relative;display:flex;flex-direction:column;background:var(--white);border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:7px 7px 0 var(--ink)}
-.tcard-media{position:relative;border-bottom:3px solid var(--ink);background:var(--yellow-soft)}
-.tcard-media img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.tcard-char{position:absolute;right:8px;bottom:-14px;width:34%;max-width:120px;z-index:2;filter:drop-shadow(3px 3px 0 rgba(23,25,26,.25));animation:bob 5.6s ease-in-out infinite}
-.tcard-body{display:flex;flex-direction:column;gap:8px;padding:18px 18px 20px;flex:1}
-.tcard-meta{font-size:.74rem;font-weight:800;letter-spacing:.06em;color:var(--green);text-transform:uppercase}
-.tcard h3{font-size:1.28rem;font-weight:800;letter-spacing:-.025em;line-height:1.28}
-.tcard p{font-size:.9rem;color:var(--ink-soft);line-height:1.65}
-.tcard-facts{display:flex;flex-wrap:wrap;gap:6px}
-.tcard-facts li{font-size:.73rem;font-weight:700;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px}
-.tcard-foot{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.tcard-price strong{display:block;font-size:1.08rem;font-weight:800;color:var(--ink)}
-.tcard-price span{display:block;font-size:.7rem;font-weight:600;color:var(--muted);line-height:1.35}
-.tcard-actions{display:flex;flex-wrap:wrap;gap:8px}
-.tlineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
-@media (max-width:940px){.tlineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.tlineup{grid-template-columns:1fr}}
-.tlineup li{display:flex;flex-direction:column;gap:5px;background:var(--white);border:2.5px solid var(--ink);border-radius:18px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink)}
-.tlineup .tl-no{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
-.tlineup h3{font-size:1.08rem;font-weight:800;letter-spacing:-.02em;line-height:1.3}
-.tlineup .tl-meta{font-size:.78rem;font-weight:700;color:var(--ink-soft);line-height:1.55}
-.tlineup .tl-price{margin-top:auto;padding-top:6px;font-size:.92rem;font-weight:800;color:var(--ink)}
-.tlineup .tl-price span{font-size:.72rem;font-weight:600;color:var(--muted)}
-
-/* ---------- 철학 ---------- */
-.why-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:34px;margin-top:34px;align-items:start}
-@media (max-width:900px){.why-grid{grid-template-columns:1fr}}
-.why-quote{position:relative;background:var(--green);color:var(--white);border:3px solid var(--ink);border-radius:24px;padding:26px 24px;box-shadow:7px 7px 0 var(--ink);font-size:clamp(1.2rem,2vw,1.55rem);font-weight:800;line-height:1.42;letter-spacing:-.02em}
-.why-quote::before{content:"“";position:absolute;left:18px;top:-10px;font-size:3.4rem;color:var(--yellow);line-height:1}
-.why-text{margin-top:20px;display:grid;gap:12px;color:var(--ink-soft);font-size:.98rem;line-height:1.75}
-.why-text strong{color:var(--ink)}
-.why-side-art{display:flex;align-items:center;gap:14px;margin-top:20px}
-.why-side-art img{width:96px;filter:drop-shadow(3px 3px 0 rgba(23,25,26,.18))}
-.pillars{display:grid;gap:14px}
-.pillars li{display:flex;gap:14px;background:var(--white);border:2.5px solid var(--ink);border-radius:20px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink)}
-.pillar-num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:1.05rem}
-.pillars h3{font-size:1.08rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
-.pillars p{font-size:.9rem;color:var(--ink-soft);line-height:1.65}
-.why-foot{margin-top:26px;display:flex;align-items:center;gap:12px;background:var(--yellow-soft);border:2.5px dashed var(--ink);border-radius:16px;padding:12px 16px;font-size:.88rem;font-weight:700}
-.why-foot::before{content:"🏛";font-size:1.2rem}
-
-/* ---------- 현장 이력 + 유명인 ---------- */
-.cred-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
-@media (max-width:900px){.cred-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.cred-list{grid-template-columns:1fr}}
-.cred-list > li{background:var(--white);border:2.5px solid var(--ink);border-radius:18px;padding:16px 18px;box-shadow:4px 4px 0 var(--ink)}
-.cred-when{font-size:.72rem;font-weight:800;color:var(--green);letter-spacing:.04em}
-.cred-list h3{font-size:1.04rem;font-weight:800;letter-spacing:-.02em;margin:5px 0 6px;line-height:1.35}
-.cred-list p:last-child{font-size:.86rem;color:var(--ink-soft);line-height:1.62}
-.celeb-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:54px 0 18px}
-.celeb-head h3{font-size:clamp(1.3rem,2.1vw,1.7rem);font-weight:800;letter-spacing:-.03em}
-.celeb-head a{font-size:.84rem;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:4px}
-.celeb-wall{display:grid;grid-template-columns:1.22fr 1fr 1fr 1fr;gap:16px;align-items:start}
-.celeb-wall figure{background:var(--white);border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
-.celeb-wall img{width:100%;height:clamp(220px,24vw,340px);object-fit:cover;border-bottom:2.5px solid var(--ink)}
-.celeb-wall li:nth-child(1) img{object-position:50% 30%}
-.celeb-wall li:nth-child(2) img{object-position:50% 22%}
-.celeb-wall li:nth-child(3) img{object-position:50% 26%}
-.celeb-wall li:nth-child(4) img{object-position:50% 24%}
-.celeb-wall figcaption{padding:12px 14px 14px}
-.celeb-wall figcaption strong{display:block;font-size:.98rem;font-weight:800;letter-spacing:-.02em}
-.celeb-wall figcaption span{display:block;font-size:.74rem;font-weight:700;color:var(--green);margin-top:1px}
-.celeb-wall figcaption p{font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-top:6px}
-@media (max-width:860px){
-  .celeb-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .celeb-wall img{height:clamp(200px,42vw,300px)}
-  .celeb-wall li:first-child{grid-column:1/-1}
-  .celeb-wall li:first-child img{height:clamp(240px,58vw,380px)}
-  .celeb-wall li:last-child{grid-column:1/-1}
-  .celeb-wall li:last-child img{height:clamp(220px,44vw,320px)}
-}
-
-/* ---------- 정기 나눔 ---------- */
-.giving{background:var(--green-dark);color:var(--white);position:relative;overflow:hidden}
-.giving::before{content:"";position:absolute;left:-100px;bottom:-140px;width:380px;height:380px;border-radius:50%;border:56px solid rgba(247,208,70,.16);pointer-events:none}
-.giving .sec-head p{color:rgba(255,255,255,.84)}
-.giving-stamp{position:absolute;right:4%;top:48px;width:96px;rotate:12deg;opacity:.95;animation:sway 6.4s ease-in-out infinite}
-@media (max-width:720px){.giving-stamp{width:64px;top:24px}}
-.giving-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.giving-mark{background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:12px 18px;box-shadow:4px 4px 0 var(--ink);text-align:center;flex:none}
-.giving-mark span{display:block;font-size:.72rem;font-weight:800}
-.giving-mark strong{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
-.giving-partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-@media (max-width:860px){.giving-partners{grid-template-columns:1fr}}
-.giving-partners li{background:var(--white);color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink)}
-.giving-partners span{display:inline-block;font-size:.72rem;font-weight:800;color:var(--green);background:var(--yellow-soft);border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px}
-.giving-partners h3{font-size:1.16rem;font-weight:800;letter-spacing:-.02em;margin:8px 0 6px}
-.giving-partners p{font-size:.88rem;color:var(--ink-soft);line-height:1.65}
-.giving-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
-@media (max-width:900px){.giving-photos{grid-template-columns:1fr}}
-.giving-photos figure{position:relative;background:var(--white);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);rotate:-1deg}
-.giving-photos figure:nth-child(2){rotate:1deg}
-.giving-photos figure:nth-child(3){rotate:-.6deg}
-.giving-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:2.5px solid var(--ink)}
-.giving-photos figure.giving-placeholder{display:flex;flex-direction:column;background:var(--yellow-soft)}
-.giving-placeholder .gp-art{position:relative;aspect-ratio:4/3;display:grid;place-items:center;border-bottom:2.5px solid var(--ink);background:repeating-linear-gradient(135deg,var(--yellow-soft) 0 18px,rgba(247,208,70,.6) 18px 36px)}
-.giving-placeholder .gp-art svg{width:44%;max-width:140px;filter:drop-shadow(3px 3px 0 rgba(23,25,26,.18))}
-.giving-placeholder .gp-chip{position:absolute;right:12px;top:12px;font-size:.66rem;font-weight:800;letter-spacing:.04em;color:var(--ink);background:var(--yellow);border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;box-shadow:2px 2px 0 var(--ink)}
-.giving-photos figcaption{padding:11px 14px 13px;color:var(--ink);font-size:.84rem;font-weight:600;line-height:1.55}
-.giving-photos figcaption strong{display:block;font-size:.98rem;font-weight:800}
-.giving-quote{margin-top:26px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:22px 24px;box-shadow:6px 6px 0 var(--ink);font-size:clamp(1rem,1.5vw,1.2rem);font-weight:800;line-height:1.6;letter-spacing:-.01em}
-.giving-quote cite{display:block;font-style:normal;font-size:.82rem;font-weight:700;margin-top:10px;color:var(--ink-soft)}
-
-/* ---------- 실제 고객 후기 ---------- */
-.reviews{background:var(--paper)}
-.reviews-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.reviews-stat{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:2.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.92rem;box-shadow:4px 4px 0 var(--ink)}
-.reviews-stat strong{color:var(--green)}
-.reviews-note{margin-top:12px;font-size:.8rem;font-weight:600;color:var(--ink-soft);background:var(--white);border:1.5px dashed var(--ink);border-radius:12px;padding:8px 12px;display:inline-block}
-.reviews-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:26px;align-items:start}
-@media (max-width:860px){.reviews-grid{grid-template-columns:1fr}}
-.voice{background:var(--white);border:3px solid var(--ink);border-radius:22px;padding:20px 22px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;gap:10px}
-.voice--lead{background:var(--green);color:var(--white);border-color:var(--ink)}
-.voice--lead blockquote{font-size:clamp(1.08rem,1.7vw,1.34rem);font-weight:800;line-height:1.6;letter-spacing:-.02em}
-.voice blockquote{font-size:.96rem;font-weight:700;line-height:1.65}
-.voice figcaption{font-size:.76rem;font-weight:700;color:var(--muted)}
-.voice--lead figcaption{color:rgba(255,255,255,.82)}
-.voice figcaption span{display:inline-block;background:var(--yellow);color:var(--ink);border-radius:6px;padding:0 6px;font-weight:800;margin-left:4px}
-.voice-src{margin-top:auto;padding-top:8px;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.8);line-height:1.5}
-.voice-src a{color:var(--yellow);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.voice-side{display:grid;gap:18px}
-.stars{display:flex;gap:3px;color:var(--yellow)}
-.voice--lead .stars{color:var(--yellow)}
-.stars svg{width:18px;height:18px}
-.review-tag{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;width:fit-content}
-.travelers-strip{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
-.travelers-strip figure{display:flex;align-items:center;gap:10px;background:var(--white);border:2.5px dashed var(--ink);border-radius:18px;padding:8px 14px 8px 10px}
-.travelers-strip img{width:66px;height:66px;object-fit:contain;flex:none}
-.travelers-strip figcaption{font-size:.76rem;font-weight:700;color:var(--ink-soft);line-height:1.45}
-.travelers-strip figcaption strong{display:block;font-size:.8rem;color:var(--ink);font-weight:800}
-.travelers-deco-note{font-size:.72rem;font-weight:700;color:var(--muted);margin-top:8px}
-
-/* ---------- 예약 안내 / FAQ ---------- */
-.guide-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:34px;align-items:start}
-@media (max-width:900px){.guide-grid{grid-template-columns:1fr}}
-.steps{display:grid;gap:12px;margin-top:20px}
-.steps li{display:flex;gap:12px;background:var(--white);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}
-.step-num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--white);border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:.95rem}
-.steps h3{font-size:1rem;font-weight:800;margin-bottom:3px}
-.steps p{font-size:.88rem;color:var(--ink-soft);line-height:1.65}
-.guide-callout{margin-top:18px;background:var(--yellow);border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--ink)}
-.guide-callout strong{display:block;font-size:1rem;font-weight:800;margin-bottom:3px}
-.guide-callout p{font-size:.88rem;font-weight:600;line-height:1.6}
-.faq-list{display:grid;gap:10px}
-.faq{background:var(--white);border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:0 16px}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;font-weight:800;font-size:.96rem;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font-size:1rem;font-weight:800;line-height:1}
-.faq[open] summary::after{content:"–"}
-.faq-body{padding:0 0 14px;font-size:.88rem;color:var(--ink-soft);line-height:1.7}
-.faq-body ul{margin:8px 0;padding-left:2px;display:grid;gap:4px}
-.faq-body strong{color:var(--ink)}
-.guide-stickers{display:flex;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap}
-.guide-stickers img{width:76px;filter:drop-shadow(3px 3px 0 rgba(23,25,26,.18));animation:floaty 6.8s ease-in-out infinite}
-.guide-stickers picture:nth-child(2n) img{animation-delay:.8s}
-.guide-stickers picture:nth-child(3n) img{animation-delay:1.6s}
-
-/* ---------- 종합안내: 6개 플랫폼 ---------- */
-.platforms{background:var(--green);color:var(--white);position:relative;overflow:hidden}
-.platforms::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.4px,transparent 1.5px);background-size:22px 22px;opacity:.6;pointer-events:none}
-.platforms .wrap{position:relative;z-index:2}
-.platforms .sec-head p{color:rgba(255,255,255,.88)}
-.total-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-@media (max-width:760px){.total-bar{grid-template-columns:1fr}}
-.total-bar div{background:var(--yellow);color:var(--ink);border:2.5px solid var(--ink);border-radius:18px;padding:14px 18px;box-shadow:5px 5px 0 var(--ink)}
-.total-bar strong{display:block;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.total-bar span{display:block;font-size:.78rem;font-weight:700;margin-top:3px}
-.platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-@media (max-width:940px){.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.platform-grid{grid-template-columns:1fr}}
-.pcard{display:flex;flex-direction:column;gap:8px;background:var(--white);color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:16px 18px 18px;box-shadow:6px 6px 0 var(--ink)}
-.pcard-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pcard-mark{width:38px;height:38px;border-radius:12px;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:.95rem;flex:none}
-.pcard--mrt .pcard-mark{background:#FF5A5F;color:#fff}
-.pcard--klook .pcard-mark{background:#FF5722;color:#fff}
-.pcard--nol .pcard-mark{background:#00B2FF;color:#fff}
-.pcard--waug .pcard-mark{background:var(--yellow);color:var(--ink)}
-.pcard--zoom .pcard-mark{background:var(--green);color:#fff}
-.pcard--tide .pcard-mark{background:#1E3A8A;color:#fff}
-.pcard h3{font-size:1.14rem;font-weight:800;letter-spacing:-.02em}
-.pcard-rate{display:flex;align-items:baseline;gap:6px;font-weight:800}
-.pcard-rate b{font-size:1.3rem;color:var(--green);letter-spacing:-.02em}
-.pcard-rate em{font-style:normal;font-size:.82rem;font-weight:700;color:var(--ink-soft)}
-.pcard p{font-size:.82rem;color:var(--ink-soft);line-height:1.55}
-.pcard .btn{margin-top:auto;align-self:flex-start}
-.pcard--soon{background:rgba(255,255,255,.12);color:var(--white);border-style:dashed}
-.pcard--soon h3,.pcard--soon p{color:var(--white)}
-.pcard--soon .pcard-rate b{color:var(--yellow)}
-.pcard--soon .pcard-rate em,.pcard--soon p{color:rgba(255,255,255,.82)}
-.soon-chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;border:2px dashed rgba(255,255,255,.8);border-radius:999px;padding:7px 14px;width:fit-content;margin-top:auto}
-.platform-note{margin-top:16px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.82);line-height:1.65}
-
-/* ---------- 연락처 ---------- */
-.contact{background:var(--ink);color:var(--white);position:relative;overflow:hidden}
-.contact::before{content:"";position:absolute;right:-140px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(30,126,74,.5);pointer-events:none}
-.contact .wrap{position:relative;z-index:2}
-.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:34px;align-items:center}
-@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
-.contact h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;line-height:1.14;letter-spacing:-.03em;margin:12px 0 12px;text-wrap:balance}
-.contact h2 em{font-style:normal;color:var(--yellow)}
-.contact-main > p{color:rgba(255,255,255,.82);font-size:.98rem;line-height:1.7}
-.contact-greet{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.contact-greet img{width:92px;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.35));animation:bob 5.8s ease-in-out infinite}
-.greet-bubble{background:var(--white);color:var(--ink);border:2.5px solid var(--ink);border-radius:16px;padding:8px 13px;font-size:.82rem;font-weight:800;line-height:1.45;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.greet-bubble em{font-style:normal;color:var(--green)}
-.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.contact-list{display:grid;gap:10px}
-.contact-list div{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.3);border-radius:16px;padding:12px 16px}
-.contact-list dt{flex:none;width:112px;font-size:.74rem;font-weight:800;letter-spacing:.04em;color:var(--yellow);text-transform:uppercase}
-.contact-list dd{font-weight:800;font-size:.98rem;min-width:0}
-.contact-list dd a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--yellow)}
-.contact-list dd small{display:block;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.68);text-decoration:none}
-.contact-list dd .pickle{display:inline-block;background:var(--green);border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:1px 10px;font-size:.7rem;font-weight:800;margin-left:6px;vertical-align:2px}
-@media (max-width:520px){.contact-list div{flex-direction:column;align-items:flex-start;gap:4px}.contact-list dt{width:auto}}
-
-/* ---------- 푸터 ---------- */
-.site-footer{background:var(--green-dark);color:rgba(255,255,255,.82);padding:26px 0;border-top:3px solid var(--ink)}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-brand strong{display:block;color:var(--white);font-weight:800;font-size:1.05rem}
-.footer-brand span{font-size:.72rem;font-weight:700;color:var(--yellow);letter-spacing:.1em}
-.footer-legal{font-size:.74rem;line-height:1.7;text-align:right}
-@media (max-width:620px){.footer-legal{text-align:left}}
-
-/* ---------- 움직임 ---------- */
-@keyframes bob{50%{transform:translateY(-9px)}}
-@keyframes sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
-@keyframes floaty{50%{transform:translateY(-10px) rotate(4deg)}}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.reveal.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .reveal{opacity:1 !important;transform:none !important}
-  .ticker-track{animation:none !important}
 }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-<header class="site-header" id="siteHeader">
-  <div class="wrap hdr">
-    <a class="brand" href="#top" aria-label="더데이트래블 — 맨 위로">
-      <span class="brand-mark" aria-hidden="true"><span></span></span>
-      <span class="brand-name"><strong>더데이트래블</strong><small>The Day Travel · Roma</small></span>
-    </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#why">왜 더데이트래블</a>
-      <a href="#tours">대표 투어</a>
-      <a href="#record">현장 이력</a>
-      <a href="#giving">정기 나눔</a>
-      <a href="#reviews">실제 후기</a>
-      <a href="#platforms">종합안내</a>
-      <a href="#contact">연락처</a>
-    </nav>
-    <a class="btn btn--yellow btn--sm btn--kakao" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">카카오톡 문의</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
-      <span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="wrap">
-      <nav aria-label="모바일 메뉴">
-        <a href="#why">왜 더데이트래블 <span>철학과 원칙</span></a>
-        <a href="#tours">대표 투어 <span>바티칸 · 시내 · 야경 · 살롱 · 프라이빗 · 토스카나</span></a>
-        <a href="#record">현장 이력 <span>국빈 · 방송 · 명품 · 유명인</span></a>
-        <a href="#giving">정기 나눔 <span>매월 3곳</span></a>
-        <a href="#reviews">실제 고객 후기 <span>마이리얼트립 원문</span></a>
-        <a href="#platforms">종합안내 <span>6개 플랫폼</span></a>
-        <a href="#contact">연락처 <span>인스타 · 피클 · 이메일 · 카카오톡</span></a>
-      </nav>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<header class="hero">
+  <img fetchpriority="high" decoding="async" class="hero-img" src="assets-corai/hero-vatican.webp" alt="성 베드로 대성당 돔과 피에타, 천지창조의 손 아래에서 초록 The day 깃발을 든 가이드와 한국인 가족 여행자들이 함께 서 있는 일러스트">
+  <div class="hero-bubble">웅장하게 보고, 다정하게 기억해요</div>
+  <div class="hero-box">
+    <span class="brand">더데이트래블 · THE DAY TRAVEL · ROMA</span>
+    <h1>[오전 바티칸 투어]<br><em>소규모 · 패스트트랙 · 비예약</em> 선택</h1>
+    <p>웅장한 바티칸을, 가장 다정한 이야기로 만나는 하루.<br>종교·역사·예술을 누구보다 재미있고 알차게 전달해 드립니다.</p>
+    <div class="badges">
+      <span>타사 조인 0%</span><span>패스트트랙 빠른 입장</span><span>한국어 가이드</span><span>약 4~5시간</span>
     </div>
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>★ 4.9 마이리얼트립 · 클룩 합산 후기 7,510+</span><span>타사 조인 0% · 100% 단독 책임 투어</span><span>대한민국 대통령 · 국빈 행사 지원</span><span>매월 3곳 정기 후원 — 경동원 · 한국백혈병소아암협회 · 로마한글학교</span><span>로마 현지 가이드가 직접 안내합니다</span>
-    <span>★ 4.9 마이리얼트립 · 클룩 합산 후기 7,510+</span><span>타사 조인 0% · 100% 단독 책임 투어</span><span>대한민국 대통령 · 국빈 행사 지원</span><span>매월 3곳 정기 후원 — 경동원 · 한국백혈병소아암협회 · 로마한글학교</span><span>로마 현지 가이드가 직접 안내합니다</span>
+<nav class="chips" aria-label="페이지 목차">
+  <div class="wrap">
+    <a href="#why">왜 더데이?</a>
+    <a href="#course">바티칸 코스</a>
+    <a href="#price" class="hot">만남 · 요금</a>
+    <a href="#city">시내 투어</a>
+    <a href="#night">야경 투어</a>
+    <a href="#private">맞춤 · 토스카나</a>
   </div>
-</div>
+</nav>
 
-<main id="main">
+<main class="wrap">
 
-  <!-- ===== HERO: GTA6 분할 박스 커버 ===== -->
-  <section class="cover" id="top" aria-labelledby="hero-title">
-    <div class="cover-grid">
-      <!-- 1. VATICAN — 좌측 키 큰 칸 (1-3열 × 1-4행) -->
-      <div class="cover-cell cover-cell--vat" aria-hidden="true">
-        <picture><source type="image/webp" srcset="assets/img/tour-vatican.webp"><img class="cover-bg" src="assets/img/tour-vatican.jpg" alt="" width="900" height="583" fetchpriority="high" decoding="async"></picture>
-        <span class="cover-label">VATICAN</span>
-        <picture><source type="image/webp" srcset="assets/chars/hist-michelangelo.webp"><img class="cc" style="--x:0%;--b:3%;--w:44%;--z:3;--r:-5deg;--dur:6.3s;--del:.2s" src="assets/chars/hist-michelangelo.png" alt="" width="462" height="640"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/hist-peter.webp"><img class="cc" style="--x:20%;--b:0;--w:62%;--z:5;--dur:5.6s" src="assets/chars/hist-peter.png" alt="" width="469" height="640"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/hist-raphael.webp"><img class="cc" style="--x:60%;--b:3%;--w:40%;--z:4;--r:5deg;--dur:6.8s;--del:.6s" src="assets/chars/hist-raphael.png" alt="" width="441" height="640"></picture>
-      </div>
-      <!-- 2. ROMA 시내 — 상단 넓은 칸 (4-9열 × 1-3행) -->
-      <div class="cover-cell cover-cell--city" aria-hidden="true">
-        <picture><img class="cover-bg" src="assets/img/hero-rome.jpg" alt="" width="1920" height="1080" decoding="async"></picture>
-        <span class="cover-label">ROMA</span>
-        <picture><source type="image/webp" srcset="assets/illus/pantheon.webp"><img class="cc cc--top" style="--x:5%;--t:4%;--w:19%;--z:2;--r:-6deg;--dur:7s" src="assets/illus/pantheon.png" alt="" width="512" height="436"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/hist-wolf.webp"><img class="cc" style="--x:1%;--b:20%;--w:24%;--z:3;--r:-4deg;--dur:6.4s;--del:.3s" src="assets/chars/hist-wolf.png" alt="" width="534" height="640"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/hist-caesar.webp"><img class="cc" style="--x:24%;--b:0;--w:35%;--z:5;--dur:5.8s" src="assets/chars/hist-caesar.png" alt="" width="456" height="640"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/hist-vittorio.webp"><img class="cc" style="--x:61%;--b:18%;--w:28%;--z:4;--r:5deg;--dur:6.9s;--del:.7s" src="assets/chars/hist-vittorio.png" alt="" width="487" height="640"></picture>
-      </div>
-      <!-- 3. GUIDES — 우측 좁고 긴 칸 (10-12열 × 1-4행) -->
-      <div class="cover-cell cover-cell--green cover-cell--guides" aria-hidden="true">
-        <span class="cover-label">GUIDES</span>
-        <picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img class="cc cc--top" style="--x:4%;--t:6%;--w:30%;--z:3;--r:-7deg;--dur:6.6s;--del:.4s" src="assets/illus/vespa.png" alt="" width="512" height="512"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/guide-private.webp"><img class="cc" style="--x:30%;--b:18%;--w:62%;--z:3;--r:3deg;--dur:6.5s;--del:.9s" src="assets/chars/guide-private.png" alt="" width="485" height="640"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/guide-vatican.webp"><img class="cc" style="--x:-8%;--b:0;--w:78%;--z:5;--r:-4deg;--dur:5.9s" src="assets/chars/guide-vatican.png" alt="" width="540" height="640"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/guide-city.webp"><img class="cc" style="--x:16%;--b:0;--w:76%;--z:6;--r:4deg;--dur:6.2s;--del:.5s" src="assets/chars/guide-city.png" alt="" width="636" height="640"></picture>
-      </div>
-      <!-- 4. TUSCANY — 하단 중앙 (4-6열 × 4-6행) -->
-      <div class="cover-cell cover-cell--tuscany" aria-hidden="true">
-        <picture><source type="image/webp" srcset="assets/img/tour-tuscany-bg.webp"><img class="cover-bg" src="assets/img/tour-tuscany-bg.png" alt="" width="1536" height="1024" decoding="async"></picture>
-        <span class="cover-label">TUSCANY</span>
-        <picture><source type="image/webp" srcset="assets/illus/icon-wine.webp"><img class="cc" style="--x:0%;--b:0;--w:16%;--z:4;--r:-6deg;--dur:6.6s;--del:.3s" src="assets/illus/icon-wine.png" alt="" width="344" height="560"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/hist-davinci.webp"><img class="cc" style="--x:14%;--b:0;--w:54%;--z:6;--dur:5.7s" src="assets/chars/hist-davinci.png" alt="" width="477" height="640"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/pasta.webp"><img class="cc" style="--x:64%;--b:2%;--w:26%;--z:4;--r:4deg;--dur:6.2s;--del:.6s" src="assets/illus/pasta.png" alt="" width="512" height="496"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img class="cc cc--top" style="--x:70%;--t:42%;--w:22%;--z:3;--r:8deg;--dur:7s" src="assets/illus/vespa.png" alt="" width="512" height="512"></picture>
-      </div>
-      <!-- 5. 참여 캐릭터 엠블럼 (데스크톱: 겹침) -->
-      <div class="cover-emblem">
-        <p class="cover-kicker">로마 현지 여행사 · 주식회사 스튜디오더데이</p>
-        <h1 id="hero-title">더데이 트래블</h1>
-        <p class="cover-tagline">당신의 잊지 못할 하루를 만들어 드립니다.</p>
-        <div class="cover-cta">
-          <a class="btn btn--green btn--lg" href="#tours">대표 투어 둘러보기
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="btn btn--white btn--lg" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">카카오톡 채널 문의</a>
-        </div>
-      </div>
-      <!-- 6. SALON — 하단 좌측 (1-3열 × 5-6행) -->
-      <div class="cover-cell cover-cell--cream cover-cell--salon" aria-hidden="true">
-        <span class="cover-label">SALON</span>
-        <picture><source type="image/webp" srcset="assets/illus/icon-moka.webp"><img class="cc cc--top" style="--x:2%;--t:6%;--w:22%;--z:3;--r:-6deg;--dur:6.7s" src="assets/illus/icon-moka.png" alt="" width="392" height="560"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/espresso.webp"><img class="cc cc--top" style="--x:68%;--t:2%;--w:28%;--z:3;--r:7deg;--dur:6.5s;--del:.8s" src="assets/illus/espresso.png" alt="" width="512" height="512"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/guide-salon.webp"><img class="cc" style="--x:-4%;--b:0;--w:60%;--z:5;--r:-3deg;--dur:5.8s" src="assets/chars/guide-salon.png" alt="" width="630" height="640"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/hist-dante.webp"><img class="cc" style="--x:40%;--b:0;--w:44%;--z:6;--r:3deg;--dur:6.3s;--del:.5s" src="assets/chars/hist-dante.png" alt="" width="448" height="640"></picture>
-      </div>
-      <!-- 7. TRAVELERS — 하단 좁은 칸 (7-8열 × 4-6행) -->
-      <div class="cover-cell cover-cell--deep cover-cell--travelers" aria-hidden="true">
-        <span class="cover-label">TRAVELERS</span>
-        <picture><source type="image/webp" srcset="assets/chars/traveler-family.webp"><img class="cc" style="--x:-6%;--b:0;--w:88%;--z:5;--dur:5.9s" src="assets/chars/traveler-family.png" alt="" width="640" height="481"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/traveler-couple.webp"><img class="cc" style="--x:24%;--b:16%;--w:68%;--z:4;--r:3deg;--dur:6.5s;--del:.4s" src="assets/chars/traveler-couple.png" alt="" width="640" height="486"></picture>
-      </div>
-      <!-- 8. NIGHT — 하단 (9-10열 × 4-6행) -->
-      <div class="cover-cell cover-cell--night" aria-hidden="true">
-        <picture><source type="image/webp" srcset="assets/img/tour-night-bg.webp"><img class="cover-bg" src="assets/img/tour-night-bg.png" alt="" width="1536" height="1024" decoding="async"></picture>
-        <span class="cover-label">NIGHT</span>
-        <picture><source type="image/webp" srcset="assets/illus/icon-coin.webp"><img class="cc cc--top" style="--x:60%;--t:18%;--w:30%;--z:3;--r:9deg;--dur:6.8s" src="assets/illus/icon-coin.png" alt="" width="560" height="440"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/hist-oceanus.webp"><img class="cc" style="--x:-8%;--b:0;--w:78%;--z:5;--r:-3deg;--dur:5.7s" src="assets/chars/hist-oceanus.png" alt="" width="547" height="640"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/guide-night.webp"><img class="cc" style="--x:32%;--b:0;--w:64%;--z:6;--r:4deg;--dur:6.4s;--del:.5s" src="assets/chars/guide-night.png" alt="" width="397" height="640"></picture>
-      </div>
-      <!-- 9. ROMA ICONS — 우하단 작은 칸 (11-12열 × 5-6행) -->
-      <div class="cover-cell cover-cell--yellow cover-cell--icons" aria-hidden="true">
-        <span class="cover-label">ROMA ICONS</span>
-        <picture><source type="image/webp" srcset="assets/illus/pantheon.webp"><img class="cc cc--top" style="--x:52%;--t:3%;--w:34%;--z:3;--r:6deg;--dur:6.8s" src="assets/illus/pantheon.png" alt="" width="512" height="436"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/gelato.webp"><img class="cc cc--top" style="--x:2%;--t:5%;--w:17%;--z:3;--r:-6deg;--dur:6.5s;--del:.5s" src="assets/illus/gelato.png" alt="" width="247" height="512"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/croissant.webp"><img class="cc cc--top" style="--x:70%;--t:32%;--w:26%;--z:2;--r:-8deg;--dur:7s;--del:.3s" src="assets/illus/croissant.png" alt="" width="512" height="341"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/icon-pieta.webp"><img class="cc" style="--x:0%;--b:0;--w:44%;--z:5;--r:-3deg;--dur:5.7s" src="assets/chars/icon-pieta.png" alt="" width="424" height="560"></picture>
-        <picture><source type="image/webp" srcset="assets/chars/hist-bernini.webp"><img class="cc" style="--x:38%;--b:0;--w:50%;--z:6;--r:3deg;--dur:6.1s;--del:.5s" src="assets/chars/hist-bernini.png" alt="" width="539" height="640"></picture>
+  <section id="why">
+    <span class="kicker">WHY THE DAY</span>
+    <h2 class="title">AI는 무엇을 볼지 알려줍니다.<br>더데이는 <span class="hl">왜 바라보아야 하는지</span> 이야기합니다.</h2>
+    <p class="lead">안녕하세요, 더데이 트래블입니다. 더데이, <b>‘그날’</b>. 시간이 많이 흐른 뒤 우리는 어떤 특정한 하루를 이야기할 때 그날이라는 표현을 씁니다. “야 그날 기억나?”, “그날 거기 진짜 좋았는데” — 여행 가는 날만을 손꼽아 기다리던 여러분께, 시간이 흘러도 잊혀지지 않는 행복한 ‘그날’을 만들어 드리겠습니다.</p>
+
+    <div class="feature reveal">
+      <figure class="ph">
+        <img loading="lazy" decoding="async" src="assets-corai/vatican-michelangelo.webp" alt="팔짱을 끼고 웃는 미켈란젤로 뒤로 피에타, 다비드, 천지창조의 손이 스테인글라스처럼 펼쳐진 일러스트">
+      </figure>
+      <div>
+        <span class="kicker">VATICAN · MICHELANGELO</span>
+        <h3>미켈란젤로와<br><em>가까워지는 시간</em></h3>
+        <p>피에타 앞에서는 숨을 고르고, 시스티나 천장 아래에서는 목이 아픈 줄도 모르고 올려다봅니다. 팔짱 끼고 씨익 웃는 이 거장이 왜 그토록 고독했고, 왜 그토록 위대했는지 — 작품 뒤의 사람을 만나면 바티칸이 교과서가 아니라 드라마가 됩니다.</p>
+        <p>천재의 대단함은 외우는 게 아니라, 가까이서 느낄 때 비로소 남습니다.</p>
+        <div class="chiprow"><span>피에타</span><span>시스티나 천장화</span><span>라파엘로의 방</span></div>
       </div>
     </div>
-    <div class="cover-bar">
-      <div class="wrap cover-bar-inner">
-        <div class="cover-stat"><strong>4.9★</strong><span>마이리얼트립 · 클룩 평점</span></div>
-        <div class="cover-stat"><strong>7,510+</strong><span>검증된 여행자 후기</span></div>
-        <div class="cover-stat"><strong>0%</strong><span>타사 조인 · 100% 단독 책임</span></div>
-        <div class="cover-stat"><strong>99%</strong><span>1시간 이내 답변율</span></div>
-      </div>
+
+    <div class="quote reveal">
+      <p>우리는 왜 마리아의 슬픔을 보면서도<br>피에타를 아름답다고 느낄까요?</p>
+      <small>표면적인 정보만이 아니라, 현지에서 살아가며 직접 부딪히고 마주하는 이탈리아의 아름다운 의미를 생동감 넘치게 전달합니다. 투어가 끝난 뒤 “오늘 하루 이탈리아에서 살아봤다”라고 말할 수 있도록요.</small>
+    </div>
+
+    <div class="why">
+      <article class="card reveal"><span class="num">1</span>
+        <h3>절대 조인하지 않습니다</h3>
+        <p>다른 여행사와 조인하여 진행하는 일은 없습니다. 오직 더데이 가이드가, 오직 더데이의 여행자만을 위해 투어합니다.</p>
+      </article>
+      <article class="card reveal"><span class="num">2</span>
+        <h3>기다림 없이, 패스트트랙</h3>
+        <p>미팅 후 대기 없이 바티칸 박물관에 입장합니다. 줄 서는 시간 대신 작품 앞에서 보내는 시간을 늘립니다.</p>
+      </article>
+      <article class="card reveal"><span class="num">3</span>
+        <h3>작품 사이, 살아있는 이야기</h3>
+        <p>단편적인 지식 나열이 아니라 거장들이 엮어낸 하나의 거대한 드라마를, 듣는 사람에 맞춰 간을 조절하듯 전합니다.</p>
+      </article>
+    </div>
+
+    <div class="meet">
+      <figure class="panel reveal" style="margin:0">
+        <div class="panel-media">
+        <span class="tag">VATICAN</span>
+        <span class="bubble b1">베드로님, 소개합니다!</span>
+        <img loading="lazy" decoding="async" src="assets-corai/vatican-peter-meeting.webp" alt="가이드가 여행자들에게 성 베드로를 미팅하듯 소개하는 일러스트">
+        <img loading="lazy" decoding="async" class="medallion" src="assets-corai/vatican-medallion.webp" alt="">
+        </div>
+        <figcaption><b>역사 속 인물을, 마치 미팅하듯</b>
+        <p>베드로가 왜 열쇠를 들고 있는지, 그 이야기의 주인공을 눈앞에 세워 놓고 소개합니다. 외우는 역사가 아니라 만나는 역사예요.</p></figcaption>
+      </figure>
+      <figure class="panel reveal" style="margin:0">
+        <div class="panel-media">
+        <span class="tag">SAN PIETRO</span>
+        <span class="bubble b2">어서 와요, 여기도 내 품!</span>
+        <img loading="lazy" decoding="async" src="assets-corai/vatican-bernini.webp" alt="성 베드로 광장에서 베르니니가 팔을 벌려 여행자를 맞이하는 일러스트">
+        <img loading="lazy" decoding="async" class="medallion" src="assets-corai/roma-medallion.webp" alt="">
+        </div>
+        <figcaption><b>베르니니의 품, 성 베드로 광장</b>
+        <p>열주랑은 어머니의 팔처럼 모두를 안아주도록 설계됐습니다. 광장에 서는 순간, 그 품이 왜 그렇게 설계됐는지 몸으로 느껴집니다.</p></figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- ===== 왜 더데이트래블 ===== -->
-  <section class="section" id="why" aria-labelledby="why-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">Why The Day Travel</p>
-        <h2 id="why-title">AI는 무엇을 볼지 알려줍니다.<br>더데이는 <span class="hl">왜 바라보아야 하는지</span> 이야기합니다.</h2>
+  <section id="scenes">
+    <span class="kicker">TOUR SCENES</span>
+    <h2 class="title">한눈에 꽂히는 로마,<br><span class="hl">오래 남는 하루</span>의 장면들</h2>
+    <p class="lead">돔과 콜로세움의 웅장함 속에서 가이드와 웃고, 걷고, 맛보는 순간들. 더데이의 하루는 이렇게 한 장면으로 이어집니다.</p>
+
+    <figure class="chapter reveal">
+      <img loading="lazy" decoding="async" src="assets-corai/scene-gelato.webp" alt="로마 골목 카페와 콜로세움을 배경으로 가이드와 여행자들이 젤라또를 먹으며 웃는 일러스트">
+      <img loading="lazy" decoding="async" class="overlap" src="assets-corai/scene-terrace-meal.webp" alt="가이드와 여행자들이 테라스에서 함께 식사하며 웃는 일러스트">
+      <span class="bubble">젤라또 한 입 어때요?</span>
+      <figcaption><b>에스프레소 한 잔, 젤라또 한 스쿱</b>
+      <small>골목 카페의 여유와 콜로세움의 웅장함이 한 하루에 담깁니다. 함께 먹는 점심의 웃음까지요.</small></figcaption>
+    </figure>
+
+    <div class="collage reveal">
+      <h3>투어 앨범, 한 페이지에 모았어요</h3>
+      <p>설명하고, 대화하고, 몸으로 따라 하고, 아이와 손잡고 걷는 장면들. 사진첩을 넘기듯 하루가 흘러갑니다.</p>
+      <div class="collage-grid">
+        <figure class="snap"><span class="tape"></span>
+          <img loading="lazy" decoding="async" src="assets-corai/scene-tablet.webp" alt="콜로세움 앞에서 태블릿 자료를 보여주며 설명하는 가이드 일러스트">
+          <figcaption>자료로 보여주는 설명<small>말로만 듣지 않아요. 눈으로 확인하며 이해합니다.</small></figcaption>
+        </figure>
+        <figure class="snap"><span class="tape"></span>
+          <img loading="lazy" decoding="async" src="assets-corai/scene-talking.webp" alt="가이드와 여행자들이 대화하며 웃는 일러스트">
+          <figcaption>소통하는 투어<small>질문 환영. 일방통행 강의가 아닙니다.</small></figcaption>
+        </figure>
+        <figure class="snap"><span class="tape"></span>
+          <img loading="lazy" decoding="async" src="assets-corai/scene-creation.webp" alt="가이드가 누워서 천지창조 자세를 따라 하는 일러스트">
+          <figcaption>천지창조, 몸으로 이해하기<small>미켈란젤로의 고뇌를 가이드가 직접 시연합니다.</small></figcaption>
+        </figure>
+        <figure class="snap"><span class="tape"></span>
+          <img loading="lazy" decoding="async" src="assets-corai/scene-kids-walk.webp" alt="가이드가 아이들과 손잡고 로마 거리를 걸으며 웃는 일러스트">
+          <figcaption>아이와 손잡고 걷는 로마<small>가족 여행도 지루할 틈 없이, 눈높이에 맞춰 안내합니다.</small></figcaption>
+        </figure>
+        <figure class="snap"><span class="tape"></span>
+          <img loading="lazy" decoding="async" src="assets-corai/scene-vineyard.webp" alt="포도밭 풍경을 바라보며 와인을 즐기는 여행자들과 가이드 일러스트">
+          <figcaption>포도밭 앞, 느긋한 한 잔<small>토스카나의 풍경처럼 평화롭게 쉬어 가는 시간.</small></figcaption>
+        </figure>
+        <figure class="snap"><span class="tape"></span>
+          <img loading="lazy" decoding="async" src="assets-corai/scene-spritz.webp" alt="콜로세움이 보이는 테라스에서 스프리츠를 마시며 노을을 바라보는 일러스트">
+          <figcaption>스프리츠와 노을의 마무리<small>로마의 하루가 가장 예쁘게 물드는 순간입니다.</small></figcaption>
+        </figure>
       </div>
-      <div class="why-grid">
-        <div class="reveal">
-          <blockquote class="why-quote">우리는 왜 마리아의 슬픔을 보면서도 피에타를 아름답다고 느낄까요?</blockquote>
-          <div class="why-text">
-            <p>‘딸깍’ 한 번이면 백만 가지 정보가 쏟아지는 시대입니다. 하지만 아무리 맛있는 코스 요리라도 첫 코스에서 과식하면 다음 요리가 눈에 들어오지 않듯, 수억 가지 정보 중에서 진짜 필요한 가치를 골라내고 사람의 온도를 더하는 일은 결국 사람의 몫입니다.</p>
-            <p>제작 연도와 대리석의 재질, 삼각형 구도는 AI도 설명할 수 있습니다. 하지만 작품 앞에 선 여행자에게 이 질문 하나를 남기는 순간, 차가운 대리석 조각은 전혀 다른 울림으로 다가옵니다.</p>
-            <p><strong>사람을 향합니다.</strong> 기술이 발전할수록 더데이트래블이 향하는 곳은 결국 사람입니다. 한 번의 여행이 10년, 20년이 지나도 “야 그날 기억나?” 하고 떠오를 수 있도록, 로마와 바티칸을 함께 걷고 웃으며 ‘같이’의 가치를 전합니다.</p>
-          </div>
-          <div class="why-side-art" aria-hidden="true">
-            <picture><source type="image/webp" srcset="assets/illus/espresso.webp"><img src="assets/illus/espresso.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture>
-            <picture><source type="image/webp" srcset="assets/chars/icon-pieta.webp"><img src="assets/chars/icon-pieta.png" alt="" width="424" height="560" loading="lazy" decoding="async"></picture>
-            <picture><source type="image/webp" srcset="assets/illus/croissant.webp"><img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async"></picture>
-          </div>
-        </div>
-        <ol class="pillars reveal">
-          <li>
-            <span class="pillar-num" aria-hidden="true">1</span>
-            <div>
-              <h3>손님에 맞춰 간을 조절하는 요리사처럼</h3>
-              <p>듣는 사람에 따라 정보의 양과 톤, 온도를 세밀하게 조율합니다. 눈빛과 목소리의 떨림이 담긴 온기로 피로함 없이 작품과 역사에 스며들게 합니다.</p>
-            </div>
-          </li>
-          <li>
-            <span class="pillar-num" aria-hidden="true">2</span>
-            <div>
-              <h3>작품과 작품 사이, 살아있는 인과관계</h3>
-              <p>단편적인 지식 나열이 아니라 미켈란젤로의 붓질이 남긴 나비효과와 <span class="nw">중세·르네상스·바로크</span> 거장들이 엮어낸 하나의 거대한 드라마를 잇습니다.</p>
-            </div>
-          </li>
-          <li>
-            <span class="pillar-num" aria-hidden="true">3</span>
-            <div>
-              <h3>사람, 그리고 오직 더데이만의 동행</h3>
-              <p>타 여행사와 절대 조인하지 않는 100% 단독 책임 원칙 아래, 로마에서 직접 살아가는 <span class="nw">가이드·리포터</span>가 평생 남을 ‘그날’을 함께 걷습니다.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-      <p class="why-foot reveal">주식회사 스튜디오더데이가 직접 운영하는 정식 법인 여행사입니다. 예약·결제·현장 운영을 법인이 직접 맡아, 여행 중 문제가 생겼을 때 책임질 곳이 있습니다.</p>
     </div>
+
+    <figure class="poster-card wide reveal">
+      <span class="tag">천국의 열쇠</span>
+      <img loading="lazy" decoding="async" src="assets-corai/banner-heavenly-key.webp" alt="대리석 조각상과 황금 열쇠, 천지창조의 손이 담긴 일러스트">
+      <figcaption><b>천국의 열쇠를 건네는 이야기</b><small>베드로가 왜 열쇠를 들고 있는지, 작품 하나하나에 숨은 드라마를 풀어드립니다.</small></figcaption>
+    </figure>
   </section>
 
-  <!-- ===== 대표 투어: GTA6 감성 오프닝 씬 ===== -->
-  <section class="gta" id="tours" aria-labelledby="vatican-title">
-    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-vatican.webp"><img src="assets/img/tour-vatican.jpg" alt="" width="900" height="583" loading="lazy" decoding="async"></picture></div>
-    <div class="wrap gta-inner">
-      <div class="gta-top">
-        <div>
-          <p class="gta-eyebrow">Opening Scene 01 · Vatican</p>
-          <h2 id="vatican-title">바티칸 오전<br><em>명품 투어</em></h2>
-          <p class="gta-sub">성 베드로 대성당 앞 광장에서 — 피나코테카에서 라파엘로의 방, 시스티나 성당까지. 대기 시간을 줄이고 핵심 작품에 집중해 가톨릭과 르네상스의 본질을 짚어 드립니다.</p>
-          <ul class="gta-chips">
-            <li>5시간 · 8개 스팟</li>
-            <li>한국어 해설 · 도보</li>
-            <li>★ 4.9~5.0 · 후기 5,370+</li>
-            <li>2027년 3트랙 운영</li>
-          </ul>
-        </div>
-        <div class="gta-cta">
-          <p class="gta-price">69,000원~ <small>1인 투어비 · 입장 티켓 별도</small></p>
-          <div class="gta-btns">
-            <a class="btn btn--yellow" href="https://experiences.myrealtrip.com/products/3415360" target="_blank" rel="noopener">마이리얼트립에서 보기
-              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="https://www.klook.com/ko/activity/183513-vatican-museums-half-day-guided-skip-the-line-tour/" target="_blank" rel="noopener">클룩에서 보기
-              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
+  <section id="course">
+   <div class="course-shell">
+    <span class="kicker">COURSE</span>
+    <h2 class="title">바티칸 박물관, <span class="hl">핵심만 골라</span> 깊게 봅니다</h2>
+    <p class="lead">가장 효율적으로 필수 작품들을 선정해 알기 쉬운 설명으로 안내합니다. 아래 코스는 현지 사정에 따라 순서가 바뀔 수 있어요.</p>
+    <figure class="course-art reveal">
+      <img loading="lazy" decoding="async" src="mrt-final/vatican-athens-coffee.jpg" alt="라파엘로와 아테네 학당의 철학자들이 카페에 앉아 여행자들과 진리를 놓고 토론하는 일러스트">
+      <figcaption>진리는 카페에 앉아 있다<small>아테네 학당 — 묻고, 마시고, 다시 묻는 시간. 라파엘로의 방에서 그 토론이 시작됩니다.</small></figcaption>
+    </figure>
+    <div class="course">
+      <article class="stop reveal"><h3>피나코테카 <span class="time">약 60분</span></h3>
+        <p>12~18세기 회화전시관. 조토, 라파엘로, 카라바조 등 거장들의 작품으로 인간의 삶에 대한 인식과 미술 기법의 발전을 순차적으로 감상합니다.</p></article>
+      <article class="stop reveal"><h3>까로쩨 &amp; <span class="nw">솔방울 정원</span> <span class="time">약 60분</span></h3>
+        <p>시스티나 성당과 미켈란젤로의 천장화, 숨 막히는 교황과 미켈란젤로의 갈등과 대작품의 비하인드 스토리까지. 정원 배경 인생샷은 덤입니다.</p></article>
+      <article class="stop reveal"><h3>벨베데레 팔각정원 &amp; <span class="nw">뮤즈의 방</span> <span class="time">약 30분</span></h3>
+        <p>바티칸 박물관의 역사를 시작시켰다 불리는 라오콘, 미켈란젤로마저 매료된 토르소까지. 바티칸 최고 핫플입니다.</p></article>
+      <article class="stop reveal"><h3>박물관 내 회랑 <span class="time">약 30분</span></h3>
+        <p>촛대의 방, 아라찌의 방, 지도의 방. 교황청의 권력을 보여주던 아름다운 회랑을 지나며 입이 쩍 벌어지는 작품들을 감상합니다.</p></article>
+      <article class="stop reveal"><h3>소비에스키의 방 &amp; <span class="nw">무염시태의 방</span> <span class="time">약 20분</span></h3>
+        <p>오스만 투르크의 유럽 침략을 막아낸 비엔나 전투, 무염시태 교리를 선포하는 비오 9세의 모습을 담은 벽화들을 감상합니다.</p></article>
+      <article class="stop reveal"><h3>라파엘로의 방 (아테네 학당) <span class="time">약 30분</span></h3>
+        <p>교황의 총애를 받은 천재 라파엘로가 그린 4개의 방, 16점의 그림. 왜 그렇게 총애받았는지, 그 비밀이 담겨 있습니다.</p></article>
+      <article class="stop star reveal"><h3>시스티나 경당 <span class="time">약 20분</span></h3>
+        <p>말이 필요 없는 투어의 하이라이트. 고독과 싸워 이겨낸 천재의 아름다운 걸작을 두 눈으로 직접 확인하세요.</p></article>
+      <article class="stop reveal"><h3>성 베드로 대성당 <span class="time">약 30분</span></h3>
+        <p>전 세계 가톨릭의 중심. 미켈란젤로의 피에타와 수백 점의 조각·그림을 핵심만 짚어 설명한 뒤 투어를 마칩니다. 내부는 자율 관람으로 편하게 둘러보세요.</p></article>
+    </div>
+    <div class="warn">2025년 3월부터 베드로 대성당 연결 출구가 유료·예약제로 바뀌어, 박물관 안에서 성당 설명을 모두 마친 후 투어가 종료됩니다. 성당 입장은 사전 예약(유료) 또는 현장 대기(무료)로, 원하시는 시간에 개별 관람하시길 추천드립니다.</div>
+   </div>
+  </section>
 
-      <div class="gta-stage" role="img" aria-label="성 베드로 대성당 배경 위에 VATICAN 워드마크와 썬버스트, 성 베드로를 중심으로 미켈란젤로·라파엘로·베르니니·피에타·바티칸 가이드가 겹겹이 어우러진 바티칸 투어 포스터 콜라주">
-        <div class="gta-burst" aria-hidden="true"></div>
-        <span class="gta-word" aria-hidden="true">VATICAN</span>
-        <span class="gta-stamp" style="--x:2%;--t:6%;--r:-9deg" aria-hidden="true">ROMA · THE DAY</span>
-        <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>01</b>VATICAN</span></div>
-        <figure class="pf" style="--x:0%;--b:0;--w:19%;--z:3;--r:-8deg;--dur:6.4s;--del:.2s"><picture><source type="image/webp" srcset="assets/chars/hist-bernini.webp"><img src="assets/chars/hist-bernini.png" alt="" width="539" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:13.5%;--b:0;--w:23%;--z:4;--r:-4deg;--dur:5.9s;--del:.5s"><picture><source type="image/webp" srcset="assets/chars/hist-michelangelo.webp"><img src="assets/chars/hist-michelangelo.png" alt="" width="462" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:33%;--b:0;--w:31%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-peter.webp"><img src="assets/chars/hist-peter.png" alt="" width="469" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:58.5%;--b:0;--w:19%;--z:4;--r:5deg;--dur:6.2s;--del:.8s"><picture><source type="image/webp" srcset="assets/chars/hist-raphael.webp"><img src="assets/chars/hist-raphael.png" alt="" width="441" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:74%;--b:0;--w:18%;--z:5;--r:8deg;--dur:6.8s;--del:.3s"><picture><source type="image/webp" srcset="assets/chars/icon-pieta.webp"><img src="assets/chars/icon-pieta.png" alt="" width="424" height="560" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:81%;--b:2%;--w:16%;--z:6;--r:3deg;--dur:5.4s;--del:.6s"><picture><source type="image/webp" srcset="assets/chars/guide-vatican.webp"><img src="assets/chars/guide-vatican.png" alt="" width="540" height="640" loading="lazy" decoding="async"></picture></figure>
+  <section id="price">
+    <span class="kicker">MEETING &amp; PRICE</span>
+    <h2 class="title">만남과 요금, <span class="hl">투명하게</span> 알려드립니다</h2>
+    <p class="lead">입장 방식은 두 가지 중 선택하실 수 있어요. 버튼을 눌러 비교해 보세요.</p>
+
+    <div class="toggle" role="group" aria-label="입장 방식 선택">
+      <button type="button" id="btnFast" aria-pressed="true">패스트트랙 입장</button>
+      <button type="button" id="btnWalk" aria-pressed="false">비예약 입장</button>
+    </div>
+
+    <div class="pricebox" id="boxFast">
+      <h3>패스트트랙 — 기다림 없이 바로 입장</h3>
+      <p class="sub">입장 8시 / 9시 / 10시 중 임의 배정 · 미팅은 입장 20분 전 · 정확한 시간은 투어 전날 카카오톡 단톡방으로 안내드립니다.</p>
+      <table>
+        <tr><th>구분</th><th>2026년</th><th>2027년</th></tr>
+        <tr><td>성인 티켓비</td><td class="price">45유로</td><td class="price">50유로</td></tr>
+        <tr><td>학생 티켓비</td><td class="price">35유로</td><td class="price">40유로</td></tr>
+      </table>
+      <p class="note">티켓비에는 바티칸 박물관 티켓, 수신기, 패스트트랙 예약비, 대행사 대행비가 모두 포함됩니다. 티켓은 저희가 사전에 일괄 예매하니 따로 예약하실 필요가 없어요. 안내받으신 티켓비를 24시간 내 이체해 주셔야 예약이 최종 확정됩니다. (원화 이체 또는 트래블월렛 유로 가능)</p>
+      <p class="note">학생 티켓은 만 7~18세 미성년자 또는 만 25세 이하 국제학생증 소지자 대상입니다. 신청 시 꼭 남겨 주세요. 남기지 않으시면 성인으로 확정됩니다.</p>
+    </div>
+
+    <div class="pricebox" id="boxWalk" hidden>
+      <h3>비예약 — 현장 대기 후 입장</h3>
+      <p class="sub">오전 6시 15분 미팅 · 당일 현장에서 발권해 입장하므로 대기 시간이 발생합니다 · 최소 출발 인원 6명</p>
+      <table>
+        <tr><th>구분</th><th>당일 지불 (유로 현금)</th></tr>
+        <tr><td>성인 티켓비</td><td class="price">20유로</td></tr>
+        <tr><td>학생 티켓비</td><td class="price">10유로</td></tr>
+        <tr><td>수신기</td><td class="price">1인 3유로</td></tr>
+      </table>
+      <p class="note">티켓비는 유로 현금으로 준비해 주세요. 카드 결제는 불가합니다. 가이드가 동전을 많이 갖고 있지 않아, 가급적 동전까지 맞춰 챙겨 오시길 부탁드립니다.</p>
+    </div>
+
+    <div class="meetinfo">
+      <div class="info reveal">
+        <h3>여기에서 모여요</h3>
+        <p>Ottaviano 지하철역(로마 지하철 A선) 왼쪽 방향 오른쪽 출구, <b>‘OKAIDI’ 아동복 매장 앞</b>에서 초록색 <b>The day</b> 깃발을 찾으세요.</p>
       </div>
-      <ul class="gta-names" aria-label="바티칸 오프닝 씬 출연 캐릭터">
-        <li>베르니니 <span>“성 베드로 광장을 조각했지”</span></li>
-        <li>미켈란젤로 <span>“천장화도, 돔도 내 작품!”</span></li>
-        <li>성 베드로 <span>“광장 열쇠는 여기!”</span></li>
-        <li>라파엘로 <span>“아테네 학당, 들어봐”</span></li>
-        <li>피에타 <span>“조용히, 함께”</span></li>
+      <div class="info reveal">
+        <h3>포함 · 불포함</h3>
+        <ul>
+          <li>포함: 지식 가이드 투어, 로컬 가이드 비용</li>
+          <li>불포함: 바티칸 박물관 티켓비 (위 안내 참조)</li>
+          <li>수신기는 바티칸 규정상 1인 1개 사용이 원칙입니다</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bookrow reveal">
+      <a class="bookbtn" href="https://experiences.myrealtrip.com/products/3415360" target="_blank" rel="noopener" aria-label="바티칸 오전 투어 마이리얼트립에서 예약하기">마이리얼트립에서 예약하기 →</a>
+      <a class="bookbtn alt" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+    </div>
+
+    <div class="cred reveal">
+      <h3>투어, 촬영, 통역, 무역 — 팔방미인 더데이의 이력</h3>
+      <ul>
+        <li>2018 · 2021 · 2022 · 2026 대한민국 대통령 및 국빈 이탈리아 방문 행사 지원</li>
+        <li>JTBC &lt;한국인의 식판&gt;, MBC &lt;위대한 가이드&gt; 등 촬영 현장 통역 및 지원</li>
+        <li>YTN · KTV 소속 현지 리포터 활동 (2020~현재)</li>
+        <li>볼로냐 세계 화장품 박람회 한국팀 전담 통역 (2022~현재)</li>
+        <li>구찌 · 불가리 · 발렌티노 현지 행사 통역 및 화보 촬영 담당</li>
+        <li>화장품 도매업 및 현지 한식 레스토랑 운영</li>
       </ul>
     </div>
   </section>
 
-  <section class="gta gta--city" id="city" aria-labelledby="city-title">
-    <div class="gta-bg" aria-hidden="true"><picture><img src="assets/img/hero-rome.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture></div>
-    <div class="wrap gta-inner">
-      <div class="gta-top">
-        <div>
-          <p class="gta-eyebrow">Opening Scene 02 · Roma</p>
-          <h2 id="city-title">로마 시내<br><em>인문학 투어</em></h2>
-          <p class="gta-sub">콜로세움·포로 로마노·캄피돌리오·판테온·트레비 분수·스페인 광장까지. ‘왜?’를 묻는 질문으로 2,800년 로마사를 입체적으로 풀어냅니다.</p>
-          <ul class="gta-chips">
-            <li>7시간(풀데이) · 9개 스팟</li>
-            <li>소수정예 · 소규모 정예</li>
-            <li>★ 4.9~5.0 · 후기 1,430+</li>
-            <li>오후 반일 4시간</li>
-          </ul>
-        </div>
-        <div class="gta-cta">
-          <p class="gta-price">60,000원~ <small>정규 풀데이 기준 · 소규모 정예 75,000원</small></p>
-          <div class="gta-btns">
-            <a class="btn btn--yellow" href="https://experiences.myrealtrip.com/products/3415362" target="_blank" rel="noopener">마이리얼트립에서 보기
-              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="https://www.klook.com/ko/activity/183563-rome-sightseeing-half-day-guided-tour/" target="_blank" rel="noopener">클룩에서 보기
-              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
+  <section id="faq">
+    <span class="kicker">FAQ</span>
+    <h2 class="title">예약 전에 <span class="hl">꼭 확인</span>해 주세요</h2>
 
-      <div class="gta-stage" role="img" aria-label="콜로세움 배경 위에 ROMA 워드마크와 썬버스트, 율리우스 카이사르를 중심으로 카피톨리노 늑대·비토리오 에마누엘레 2세·시내 가이드·판테온·콜로세움 스티커가 겹겹이 어우러진 로마 시내 투어 포스터 콜라주">
-        <div class="gta-burst" aria-hidden="true"></div>
-        <span class="gta-word" aria-hidden="true">ROMA</span>
-        <span class="gta-stamp" style="--x:21%;--t:3%;--r:-9deg" aria-hidden="true">ROMA · THE DAY</span>
-        <div class="gta-seal" style="--t:4%;--r:8deg" aria-hidden="true"><span><b>02</b>ROMA</span></div>
-        <figure class="pf pf--top" style="--x:4%;--t:3%;--w:15%;--z:2;--r:-8deg;--dur:6.9s"><picture><source type="image/webp" srcset="assets/illus/pantheon.webp"><img src="assets/illus/pantheon.png" alt="" width="512" height="436" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf pf--top" style="--x:66%;--t:5%;--w:17%;--z:2;--r:6deg;--dur:6.6s;--del:.4s"><picture><source type="image/webp" srcset="assets/illus/colosseum.webp"><img src="assets/illus/colosseum.png" alt="" width="512" height="360" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:0%;--b:0;--w:25%;--z:4;--r:-6deg;--dur:6.4s;--del:.2s"><picture><source type="image/webp" srcset="assets/chars/hist-wolf.webp"><img src="assets/chars/hist-wolf.png" alt="" width="534" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:26%;--b:0;--w:33%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-caesar.webp"><img src="assets/chars/hist-caesar.png" alt="" width="456" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:57%;--b:0;--w:17%;--z:5;--r:5deg;--dur:6.2s;--del:.8s"><picture><source type="image/webp" srcset="assets/chars/hist-vittorio.webp"><img src="assets/chars/hist-vittorio.png" alt="" width="487" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:72%;--b:0;--w:24%;--z:6;--r:3deg;--dur:5.8s;--del:.5s"><picture><source type="image/webp" srcset="assets/chars/guide-city.webp"><img src="assets/chars/guide-city.png" alt="" width="636" height="640" loading="lazy" decoding="async"></picture></figure>
-      </div>
-      <ul class="gta-names" aria-label="시내 오프닝 씬 출연 캐릭터">
-        <li>율리우스 카이사르 <span>“내 포로 로마노에 온 걸 환영하네!”</span></li>
-        <li>카피톨리노 늑대 <span>“로마의 시작은 나야”</span></li>
-        <li>비토리오 에마누엘레 2세 <span>“통일 이탈리아의 첫 왕!”</span></li>
-      </ul>
-    </div>
+    <details><summary>복장에 제한이 있나요?</summary>
+      <div class="body">무릎 위로 올라오는 치마·짧은 반바지, 민소매, 오프숄더 상의, 슬리퍼(크록스 포함)는 남녀를 불문하고 성당 및 박물관 입장이 제한될 수 있습니다. 가릴 것(셔츠, 스카프, 재킷 등)이 있으면 복장 정비 후 입장 가능합니다. 오래 서 있고 걷는 투어인 만큼 편한 신발을 권장합니다.</div></details>
+
+    <details><summary>투어 후 일정은 어떻게 잡으면 좋을까요?</summary>
+      <div class="body">지역 이동·귀국·콜로세움 예약을 하시는 분들은 기차·비행편을 17시 이후로 권장드립니다. 베드로 성당 입장 예약을 원하시면 15시 이후(돔 예약 시 16시~16시 30분)가 좋습니다. 베드로 대성당에서 테르미니역까지는 최소 30분 이상 걸립니다.</div></details>
+
+    <details><summary>취소·환불 규정은 어떻게 되나요?</summary>
+      <div class="body">여행일 기준 1일 전 9시 이전 통보 시 투어비는 100% 환불되지만 티켓비는 환불이 불가합니다. 1일 전 9시 이후에는 투어비와 티켓비 모두 취소·환불이 불가합니다. 바티칸 박물관 티켓은 결제·발권 후 변경/취소/환불이 되지 않으니 신중한 선택 부탁드립니다.</div></details>
+
+    <details><summary>일행과 따로 결제했는데 같은 팀이 될 수 있나요?</summary>
+      <div class="body">함께 신청하시는데 따로 결제하실 경우, 동행자분 이름을 남겨 주셔야 같은 팀으로 편성됩니다. 최소 투어 2일 전에 말씀해 주세요.</div></details>
+
+    <details><summary>날짜를 잡을 때 주의할 점이 있나요?</summary>
+      <div class="body">바티칸 박물관은 행사·폐관·교황님 일정 등으로 시간 변동이 있을 수 있어, 타 지역 이동이나 귀국 날짜에 투어를 하시는 것은 권장드리지 않습니다. 우천 시에도 투어는 진행됩니다. (장우산은 박물관 내 소지 제한 품목입니다)</div></details>
   </section>
 
-  <section class="gta gta--night" id="night" aria-labelledby="night-title">
-    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-night-bg.webp"><img src="assets/img/tour-night-bg.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
-    <div class="wrap gta-inner">
-      <div class="gta-top">
-        <div>
-          <p class="gta-eyebrow">Opening Scene 03 · Night</p>
-          <h2 id="night-title">로마 야경<br><em>스냅 투어</em></h2>
-          <p class="gta-sub">콜로세움에서 나보나 광장, 천사의 성, 성 베드로 광장까지. 조명이 은은한 밤의 로마를 걷고, 낮보다 사진이 잘 나오는 스팟에서 인생 사진을 남깁니다.</p>
-          <ul class="gta-chips">
-            <li>약 3시간 · 6개 스팟</li>
-            <li>★ 4.9 · 후기 661+</li>
-            <li>입장료 0원</li>
-            <li>일몰 시간 19:00 / 19:30</li>
-          </ul>
+  <section id="tours">
+    <p class="slogan reveal">하나의 로마, <em>다섯 갈래 이야기</em>
+      <small>바티칸에서 시작된 하루는, 로마 곳곳에서 계속됩니다. 더데이의 다른 투어들도 같은 이야기로 이어져요.</small></p>
+
+    <div class="tours reveal">
+      <a class="tour" href="https://experiences.myrealtrip.com/products/3415360" target="_blank" rel="noopener">
+        <div class="tour-media">
+          <img src="assets-corai/vatican-michelangelo.webp" alt="바티칸 오전 명품 투어 — 미켈란젤로와 가까워지는 시간" loading="lazy" decoding="async">
+          <span class="tag">VATICAN</span>
         </div>
-        <div class="gta-cta">
-          <p class="gta-price">45,000원~ <small>1인 단일 상품 · 바티칸 결합 시 30,000원</small></p>
-          <div class="gta-btns">
-            <a class="btn btn--yellow" href="https://experiences.myrealtrip.com/products/3415364" target="_blank" rel="noopener">마이리얼트립에서 보기
-              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="gta-stage" role="img" aria-label="밤의 천사의 성 배경 위에 NIGHT 워드마크와 썬버스트, 오세아누스를 중심으로 야경 가이드·여행자 커플·트레비 동전·젤라토 스티커가 겹겹이 어우러진 로마 야경 투어 포스터 콜라주">
-        <div class="gta-burst" aria-hidden="true"></div>
-        <span class="gta-word" aria-hidden="true">NIGHT</span>
-        <span class="gta-stamp" style="--x:2%;--t:6%;--r:-9deg" aria-hidden="true">ROMA · THE DAY</span>
-        <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>03</b>NIGHT</span></div>
-        <figure class="pf" style="--x:1%;--b:2%;--w:8%;--z:3;--r:-8deg;--dur:6.8s"><picture><source type="image/webp" srcset="assets/illus/gelato.webp"><img src="assets/illus/gelato.png" alt="" width="247" height="512" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:11%;--b:0;--w:22%;--z:6;--r:-4deg;--dur:5.9s;--del:.4s"><picture><source type="image/webp" srcset="assets/chars/guide-night.webp"><img src="assets/chars/guide-night.png" alt="" width="397" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:32%;--b:0;--w:31%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-oceanus.webp"><img src="assets/chars/hist-oceanus.png" alt="" width="547" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:60%;--b:0;--w:27%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><picture><source type="image/webp" srcset="assets/chars/traveler-couple.webp"><img src="assets/chars/traveler-couple.png" alt="" width="640" height="486" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:86%;--b:22%;--w:13%;--z:4;--r:10deg;--dur:6.7s;--del:.3s"><picture><source type="image/webp" srcset="assets/illus/icon-coin.webp"><img src="assets/illus/icon-coin.png" alt="" width="560" height="440" loading="lazy" decoding="async"></picture></figure>
-      </div>
-      <ul class="gta-names" aria-label="야경 오프닝 씬 출연 캐릭터">
-        <li>오세아누스 <span>“동전 하나, 로마로 돌아오길”</span></li>
-        <li>야경 가이드 <span>“조명 켜진 로마, 제가 안내할게요”</span></li>
-        <li>여행자 커플 <span>“야경 스팟에서 인생샷!”</span></li>
-        <li>트레비 동전 <span>“오른손으로, 어깨 너머로!”</span></li>
-        <li>젤라토 <span>“밤 산책엔 한 입”</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="gta gta--salon" id="salon" aria-labelledby="salon-title">
-    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-salon.webp"><img src="assets/img/tour-salon.jpg" alt="" width="1100" height="1375" loading="lazy" decoding="async"></picture></div>
-    <div class="wrap gta-inner">
-      <div class="gta-top">
-        <div>
-          <p class="gta-eyebrow">Opening Scene 04 · Salon</p>
-          <h2 id="salon-title">콜로세움 인문학 살롱<br><em>밍글링 투어</em></h2>
-          <p class="gta-sub">콜로세움이 한눈에 보이는 Caffè Martini 테라스에서 <span class="nw">샴페인·와인과</span> 함께 나누는 혼여족·소수정예의 로마 저녁 살롱입니다. 로마의 노을을 담은 새로운 만남을 준비하고 있습니다.</p>
-          <ul class="gta-chips">
-            <li>2027 NEW · 2시간</li>
-            <li>소수정예 · 저녁</li>
-            <li>콜로세움 뷰 테라스</li>
-            <li>아페리티보</li>
-          </ul>
-        </div>
-        <div class="gta-cta">
-          <p class="gta-price">2027 론칭 예정 <small>일정·가격은 카카오톡 채널에서 먼저 안내드립니다</small></p>
-          <div class="gta-btns">
-            <a class="btn btn--yellow" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">카카오톡으로 문의
-              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="gta-stage" role="img" aria-label="살롱 사진 배경 위에 SALON 워드마크와 썬버스트, 단테를 중심으로 살롱 가이드·여행자 커플·모카포트·에스프레소·크루아상 스티커가 겹겹이 어우러진 살롱 투어 포스터 콜라주">
-        <div class="gta-burst" aria-hidden="true"></div>
-        <span class="gta-word" aria-hidden="true">SALON</span>
-        <span class="gta-stamp" style="--x:2%;--t:6%;--r:-8deg" aria-hidden="true">ROMA · THE DAY</span>
-        <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>04</b>SALON</span></div>
-        <figure class="pf" style="--x:1%;--b:6%;--w:9%;--z:3;--r:-8deg;--dur:6.9s"><picture><source type="image/webp" srcset="assets/illus/icon-moka.webp"><img src="assets/illus/icon-moka.png" alt="" width="392" height="560" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:7%;--b:0;--w:23%;--z:5;--r:-3deg;--dur:5.9s;--del:.3s"><picture><source type="image/webp" srcset="assets/chars/guide-salon.webp"><img src="assets/chars/guide-salon.png" alt="" width="630" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:33%;--b:0;--w:24%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-dante.webp"><img src="assets/chars/hist-dante.png" alt="" width="448" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:55%;--b:0;--w:28%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><picture><source type="image/webp" srcset="assets/chars/traveler-couple.webp"><img src="assets/chars/traveler-couple.png" alt="" width="640" height="486" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:76%;--b:28%;--w:15%;--z:3;--r:-6deg;--dur:6.6s;--del:.2s"><picture><source type="image/webp" srcset="assets/illus/croissant.webp"><img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:86%;--b:0;--w:12%;--z:4;--r:8deg;--dur:6.8s;--del:.5s"><picture><source type="image/webp" srcset="assets/illus/espresso.webp"><img src="assets/illus/espresso.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture></figure>
-      </div>
-      <ul class="gta-names" aria-label="살롱 오프닝 씬 출연 캐릭터">
-        <li>살롱 가이드 <span>“콜로세움 뷰에서 한 잔 어때요?”</span></li>
-        <li>단테 <span>“지옥·연옥·천국, 다 들어봐”</span></li>
-        <li>여행자 커플 <span>“노을과 와인, 완벽한 저녁”</span></li>
-        <li>모카포트 <span>“이탈리아의 아침은 나부터”</span></li>
-        <li>크루아상 <span>“살롱엔 빵도 빠질 수 없지”</span></li>
-        <li>에스프레소 <span>“한 잔에 담은 로마의 여운”</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="gta gta--private" id="private" aria-labelledby="private-title">
-    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-private.webp"><img src="assets/img/tour-private.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
-    <div class="wrap gta-inner">
-      <div class="gta-top">
-        <div>
-          <p class="gta-eyebrow">Opening Scene 05 · Private</p>
-          <h2 id="private-title">프라이빗<br><em>맞춤 투어</em></h2>
-          <p class="gta-sub">정해진 동선도, 다른 팀도 없습니다. 가이드 한 사람이 그날 우리 가족·일행의 하루를 통째로 비웁니다. 바티칸에 세 시간을 쓰고, 골목 카페에서 한 시간을 흘려보내도 좋습니다.</p>
-          <ul class="gta-chips">
-            <li>1팀 전용 · 1~4인 60만원</li>
-            <li>코스 100% 자유</li>
-            <li>예시 10시간</li>
-            <li>5인부터 1인당 +5만원</li>
-          </ul>
-        </div>
-        <div class="gta-cta">
-          <p class="gta-price">60만원 <small>1~4인 동일 · 1팀 전용 · 예시 10시간</small></p>
-          <div class="gta-btns">
-            <a class="btn btn--yellow" href="https://experiences.myrealtrip.com/products/7570098" target="_blank" rel="noopener">마이리얼트립에서 보기
-              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="gta-stage" role="img" aria-label="노을 지는 로마 다리 사진 배경 위에 PRIVATE 워드마크와 썬버스트, 프라이빗 가이드를 중심으로 가족 여행객·부부 여행객·로마 스탬프·베스파가 겹겹이 어우러진 프라이빗 투어 포스터 콜라주">
-        <div class="gta-burst" aria-hidden="true"></div>
-        <span class="gta-word" aria-hidden="true">PRIVATE</span>
-        <span class="gta-stamp" style="--x:2%;--t:6%;--r:-8deg" aria-hidden="true">ROMA · THE DAY</span>
-        <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>05</b>PRIVATE</span></div>
-        <figure class="pf" style="--x:1%;--b:6%;--w:12%;--z:3;--r:-8deg;--dur:6.9s"><picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img src="assets/illus/vespa.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:8%;--b:0;--w:29%;--z:5;--r:-3deg;--dur:5.9s;--del:.3s"><picture><source type="image/webp" srcset="assets/chars/traveler-family.webp"><img src="assets/chars/traveler-family.png" alt="" width="640" height="481" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:33%;--b:0;--w:26%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/guide-private.webp"><img src="assets/chars/guide-private.png" alt="" width="485" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:56%;--b:0;--w:25%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><picture><source type="image/webp" srcset="assets/chars/traveler-senior.webp"><img src="assets/chars/traveler-senior.png" alt="" width="640" height="520" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:84%;--b:12%;--w:13%;--z:4;--r:10deg;--dur:6.7s;--del:.2s"><picture><source type="image/webp" srcset="assets/illus/stamp.webp"><img src="assets/illus/stamp.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture></figure>
-      </div>
-      <ul class="gta-names" aria-label="프라이빗 오프닝 씬 출연 캐릭터">
-        <li>프라이빗 가이드 <span>“오늘 하루는 우리 팀만의 것”</span></li>
-        <li>가족 여행객 <span>“아이 셋과 함께, 우리 속도로”</span></li>
-        <li>부부 여행객 <span>“여유롭게, 바티칸과 시내”</span></li>
-        <li>로마 스탬프 <span>“여권에 찍히는 그날의 기억”</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="gta gta--tuscany" id="tuscany" aria-labelledby="tuscany-title">
-    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-tuscany-bg.webp"><img src="assets/img/tour-tuscany-bg.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
-    <div class="wrap gta-inner">
-      <div class="gta-top">
-        <div>
-          <p class="gta-eyebrow">Opening Scene 06 · Tuscany</p>
-          <h2 id="tuscany-title">토스카나<br><em>와이너리 투어</em></h2>
-          <p class="gta-sub">토스카나 빈치 출신 레오나르도 다빈치의 고향을 지나, 사이프러스 나무와 포도밭이 이어지는 구릉의 와이너리로. 와인 3종 시음과 3코스 중식을 곁들인 약 12시간의 하루입니다.</p>
-          <ul class="gta-chips">
-            <li>약 12시간 · 07:30~19:30</li>
-            <li>1인 249,900원</li>
-            <li>최소 2인~최대 4인</li>
-            <li>화·수·목·일</li>
-          </ul>
-        </div>
-        <div class="gta-cta">
-          <p class="gta-price">249,900원~ <small>1인 · 와인 3종 시음·3코스 중식 45유로 현장 결제</small></p>
-          <div class="gta-btns">
-            <a class="btn btn--yellow" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">카카오톡으로 문의
-              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="gta-stage" role="img" aria-label="토스카나 구릉 배경 위에 TUSCANY 워드마크와 썬버스트, 레오나르도 다빈치를 중심으로 토스카나 와인잔·파스타·베스파가 겹겹이 어우러진 토스카나 투어 포스터 콜라주">
-        <div class="gta-burst" aria-hidden="true"></div>
-        <span class="gta-word" aria-hidden="true">TUSCANY</span>
-        <span class="gta-stamp" style="--x:2%;--t:6%;--r:-8deg" aria-hidden="true">ROMA · THE DAY</span>
-        <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>06</b>TUSCANY</span></div>
-        <figure class="pf" style="--x:2%;--b:0;--w:14%;--z:4;--r:-6deg;--dur:6.6s;--del:.3s"><picture><source type="image/webp" srcset="assets/illus/icon-wine.webp"><img src="assets/illus/icon-wine.png" alt="" width="344" height="560" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:30%;--b:0;--w:27%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-davinci.webp"><img src="assets/chars/hist-davinci.png" alt="" width="477" height="640" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:56%;--b:0;--w:21%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><picture><source type="image/webp" srcset="assets/illus/pasta.webp"><img src="assets/illus/pasta.png" alt="" width="512" height="496" loading="lazy" decoding="async"></picture></figure>
-        <figure class="pf" style="--x:74%;--b:6%;--w:20%;--z:4;--r:6deg;--dur:6.7s;--del:.2s"><picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img src="assets/illus/vespa.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture></figure>
-      </div>
-      <ul class="gta-names" aria-label="토스카나 오프닝 씬 출연 캐릭터">
-        <li>레오나르도 다빈치 <span>“빈치에서 태어난 천재, 내 고향이야”</span></li>
-        <li>토스카나 와인 <span>“3종 시음, 천천히 즐겨”</span></li>
-        <li>파스타 <span>“3코스 중식은 내가 책임져”</span></li>
-        <li>베스파 <span>“구릉 길은 나와 함께”</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== 한눈에 보는 6개 투어 ===== -->
-  <section class="section section--paper" id="more-tours" aria-labelledby="more-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">Tour Line-up</p>
-        <h2 id="more-title">여섯 개의 투어,<br>한눈에 정리</h2>
-        <p>바티칸·시내·야경·살롱·프라이빗·토스카나. 모든 투어는 타사 조인 없이 예약하신 팀만을 위해 진행합니다. 예약은 <span class="nw">마이리얼트립·클룩을</span> 비롯한 6개 플랫폼에서, <span class="nw">살롱·토스카나는</span> 카카오톡 채널에서 안내합니다.</p>
-      </div>
-
-      <ul class="tlineup">
-        <li class="reveal">
-          <span class="tl-no">01 · Vatican</span>
+        <div class="tx">
           <h3>바티칸 오전 명품 투어</h3>
-          <p class="tl-meta">5시간 · 8개 스팟 · 한국어 해설 · 2027년 3트랙 운영</p>
-          <p class="tl-price">69,000원~ <span>1인 투어비 · 입장 티켓 별도</span></p>
-        </li>
-        <li class="reveal">
-          <span class="tl-no">02 · Roma</span>
+          <p>5시간 · 8개 스팟 · 한국어 해설 · 2027년 3트랙</p>
+          <p class="tp"><b>69,000원~</b> 1인 투어비 · 입장 티켓 별도<br><span>마이리얼트립에서 보기 →</span></p>
+        </div>
+      </a>
+      <a class="tour" href="https://experiences.myrealtrip.com/products/3415362" target="_blank" rel="noopener">
+        <div class="tour-media">
+          <img src="assets-corai/city-vespa-baguette.webp" alt="로마 시내 인문학 투어 — 바게트를 실은 베스파" loading="lazy" decoding="async">
+          <span class="tag">ROMA</span>
+        </div>
+        <div class="tx">
           <h3>로마 시내 인문학 투어</h3>
-          <p class="tl-meta">7시간(풀데이) · 9개 스팟 · 오후 반일 4시간</p>
-          <p class="tl-price">60,000원~ <span>소규모 정예 75,000원</span></p>
-        </li>
-        <li class="reveal">
-          <span class="tl-no">03 · Night</span>
+          <p>7시간 풀데이 · 9개 스팟 · 오후 반일 4시간</p>
+          <p class="tp"><b>60,000원~</b> 정규 풀데이 기준 · <span class="nw">소규모 정예 75,000원</span><br><span>마이리얼트립에서 보기 →</span></p>
+        </div>
+      </a>
+      <a class="tour" href="https://experiences.myrealtrip.com/products/3415364" target="_blank" rel="noopener">
+        <div class="tour-media">
+          <img src="mrt-final/night-colosseum-couple.jpg" alt="로마 야경 스냅 투어 — 밤의 콜로세움을 배경으로 한 커플" loading="lazy" decoding="async">
+          <span class="tag">NIGHT</span>
+        </div>
+        <div class="tx">
           <h3>로마 야경 스냅 투어</h3>
-          <p class="tl-meta">약 3시간 · 6개 스팟 · 입장료 0원 · 초행자 추천</p>
-          <p class="tl-price">45,000원 <span>1인 단일 · 바티칸 결합 시 30,000원</span></p>
-        </li>
-        <li class="reveal">
-          <span class="tl-no">04 · Salon</span>
-          <h3>콜로세움 인문학 살롱 · 밍글링 투어</h3>
-          <p class="tl-meta">2027 NEW · 2시간 · 콜로세움 뷰 아페리티보 · 소수정예</p>
-          <p class="tl-price">2027 론칭 예정 <span>카카오톡 채널에서 먼저 안내</span></p>
-        </li>
-        <li class="reveal">
-          <span class="tl-no">05 · Private</span>
+          <p>약 3시간 · 6개 스팟 · 입장료 0원</p>
+          <p class="tp"><b>45,000원</b> 1인 단일 · <span class="nw">바티칸 결합 시 30,000원</span><br><span>마이리얼트립에서 보기 →</span></p>
+        </div>
+      </a>
+      <a class="tour" href="https://experiences.myrealtrip.com/products/7570098" target="_blank" rel="noopener">
+        <div class="tour-media">
+          <img src="mrt-final/private-cafe-family.jpg" alt="프라이빗 맞춤 투어 — 골목 카페에서 시작하는 맞춤 하루" loading="lazy" decoding="async">
+          <span class="tag">PRIVATE</span>
+        </div>
+        <div class="tx">
           <h3>프라이빗 맞춤 투어</h3>
-          <p class="tl-meta">1팀 전용 · 코스 100% 자유 · 예시 10시간</p>
-          <p class="tl-price">60만원 <span>1~4인 동일 · 5인부터 1인당 +5만원</span></p>
-        </li>
-        <li class="reveal">
-          <span class="tl-no">06 · Tuscany</span>
+          <p>1팀 전용 · 코스 100% 자유 · 예시 10시간</p>
+          <p class="tp"><b>60만원</b> 1~4인 동일 · <span class="nw">5인부터 1인당 +5만원</span><br><span>마이리얼트립에서 보기 →</span></p>
+        </div>
+      </a>
+      <a class="tour" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">
+        <div class="tour-media">
+          <img src="assets-corai/tuscany-vespa.webp" alt="토스카나 와이너리 투어 — 사이프러스 길을 따라가는 베스파" loading="lazy" decoding="async">
+          <span class="tag">TUSCANY</span>
+        </div>
+        <div class="tx">
           <h3>토스카나 와이너리 투어</h3>
-          <p class="tl-meta">약 12시간 · 최소 2인~최대 4인 · <span class="nw">화·수·목·일</span></p>
-          <p class="tl-price">249,900원~ <span>와인 3종 시음·3코스 중식 45유로 현장 결제</span></p>
-        </li>
-      </ul>
-
-      <div class="guide-stickers" aria-hidden="true">
-        <picture><source type="image/webp" srcset="assets/illus/pasta.webp"><img src="assets/illus/pasta.png" alt="" width="512" height="496" loading="lazy" decoding="async"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/pantheon.webp"><img src="assets/illus/pantheon.png" alt="" width="512" height="436" loading="lazy" decoding="async"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/colosseum.webp"><img src="assets/illus/colosseum.png" alt="" width="512" height="360" loading="lazy" decoding="async"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img src="assets/illus/vespa.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture>
-      </div>
-
-      <p class="footnote">그 밖에 기업·방송·의전 통역, 촬영 지원, 맞춤 기획은 카카오톡 채널로 문의해 주세요.</p>
+          <p>약 12시간 · 최소 2인~최대 4인 · 화·수·목·일</p>
+          <p class="tp"><b>249,900원~</b> 1인 · 와인 3종 시음·3코스 중식 <span class="nw">45유로 현장 결제</span><br><span>카카오톡으로 문의 →</span></p>
+        </div>
+      </a>
     </div>
   </section>
 
-  <!-- ===== 현장 이력 + 유명인 ===== -->
-  <section class="section section--paper" id="record" aria-labelledby="record-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">Track Record</p>
-        <h2 id="record-title">투어 그 이상,<br>이탈리아 현장을 잇는 팔방미인</h2>
-        <p>대한민국 국가 행사부터 방송·예능 촬영, 글로벌 명품 브랜드, 한-이 비즈니스 통역까지. 이탈리아 최전선에서 쌓아 온 신뢰가 곧 더데이 투어의 깊이입니다.</p>
-      </div>
+  <section id="city">
+    <span class="kicker">ROMA CITY TOUR</span>
+    <h2 class="title">로마 시내 투어,<br><span class="hl">카이사르가 직접</span> 안내합니다</h2>
+    <p class="lead">콜로세움부터 포로 로마노까지. 유적은 돌무더기가 아니라, 사람들이 욕망하고 다투고 사랑했던 무대입니다. 그 무대의 주인공들을 한 명씩 불러내어 소개하는 인문학 산책이에요.</p>
 
-      <ul class="cred-list reveal">
-        <li>
-          <p class="cred-when">2018 · 2021 · 2022 · 2026</p>
-          <h3>대한민국 대통령 및 국빈 행사 지원</h3>
-          <p>대한민국 대통령 및 주요 국빈의 이탈리아 공식 방문 일정을 현지에서 지원하며 검증된 의전·현장 대응 역량을 쌓았습니다.</p>
-        </li>
-        <li>
-          <p class="cred-when">2023 ~ 2026 · 방송·연예</p>
-          <h3>예능·방송 촬영 현장 통역 및 지원</h3>
-          <p>JTBC 《한국인의 식판》, MBC 《위대한 가이드》, 유튜브 〈숏폼전쟁〉 등 다수의 방송·셀럽 촬영 현장을 밀착 <span class="nw">통역·지원했습니다.</span></p>
-        </li>
-        <li>
-          <p class="cred-when">2020 ~ 현재</p>
-          <h3>YTN · KTV 현지 리포터 활동</h3>
-          <p>이탈리아의 시사, 문화, 현지 이슈를 한국에 전하는 YTN·KTV 소속 현지 리포터로 활약하며 살아있는 시선을 유지합니다.</p>
-        </li>
-        <li>
-          <p class="cred-when">2022 ~ 현재 · 명품</p>
-          <h3>구찌 · 불가리 · 발렌티노 행사 &amp; 화보</h3>
-          <p>이탈리아 하이엔드 브랜드의 현지 행사 통역과 화보 촬영을 담당하며 감각적이고 섬세한 현장 감각을 더했습니다.</p>
-        </li>
-        <li>
-          <p class="cred-when">2022 ~ 현재 · 박람회</p>
-          <h3>볼로냐 세계 화장품 박람회 전담 통역</h3>
-          <p>코스모프로프 볼로냐 한국팀 전담 통역 및 화장품 <span class="nw">도매업·한식당(Mamma Coreana)</span> 운영으로 현지 비즈니스를 직접 연결합니다.</p>
-        </li>
-        <li>
-          <p class="cred-when">맞춤 기획 · B2B / B2C</p>
-          <h3>스포츠 교류 · 프라이빗 와이너리</h3>
-          <p>로마 유소년 축구 클럽(Romulea) 교류 프로그램, 토스카나 백작가 와이너리·올리브 농장 체험 등 완전히 맞춤 설계된 일정을 엽니다.</p>
-        </li>
-      </ul>
+    <figure class="art lead-art reveal">
+      <span class="tag">FORO ROMANO</span>
+      <img loading="lazy" decoding="async" src="assets-corai/city-foro.webp" alt="포로 로마노에서 카이사르가 여행자들에게 로마를 소개하는 일러스트">
+      <figcaption><b>포로 로마노, 카이사르 등장</b>
+      <p>로마는 묻습니다 — 너는 어떻게 살아갈 것인가? 머리 위 비둘기 한 마리까지, 이 도시의 이야기는 진지함과 웃음이 함께 갑니다.</p></figcaption>
+    </figure>
 
-      <div class="celeb-head reveal">
-        <h3>더데이와 함께한 특별한 분들</h3>
-        <a href="https://www.instagram.com/theday_travel/" target="_blank" rel="noopener">@theday_travel 기록 보기</a>
-      </div>
-      <ul class="celeb-wall">
-        <li class="reveal">
-          <figure>
-            <picture><source type="image/webp" srcset="assets/img/celeb_cardinal_you.webp"><img src="assets/img/celeb_cardinal_you.png" alt="유흥식 라자로 추기경과 바티칸 집무실에서 함께한 모습" width="945" height="887" loading="lazy" decoding="async"></picture>
-            <figcaption>
-              <strong>유흥식 라자로 추기경</strong>
-              <span>바티칸 성직자성 장관</span>
-              <p>바티칸 성직자성 집무실에서 정연정 신부님과 함께한 뜻깊은 만남.</p>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="reveal">
-          <figure>
-            <picture><source type="image/webp" srcset="assets/img/celeb_jinyoung.webp"><img src="assets/img/celeb_jinyoung.png" alt="갓세븐 박진영과 로마 정원에서 함께한 모습" width="945" height="945" loading="lazy" decoding="async"></picture>
-            <figcaption>
-              <strong>박진영 (갓세븐)</strong>
-              <span>바티칸 투어 동행</span>
-              <p>마지막 순간까지 가이드의 설명에 귀 기울이며 바티칸을 온전히 즐긴 하루.</p>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="reveal">
-          <figure>
-            <picture><source type="image/webp" srcset="assets/img/celeb_kohyunjung.webp"><img src="assets/img/celeb_kohyunjung.png" alt="배우 고현정과 로마 콜로세움을 배경으로 함께한 모습" width="709" height="945" loading="lazy" decoding="async"></picture>
-            <figcaption>
-              <strong>배우 고현정</strong>
-              <span>로마 프라이빗 일정</span>
-              <p>로마 콜로세움을 배경으로 함께한 프라이빗 일정.</p>
-            </figcaption>
-          </figure>
-        </li>
-        <li class="reveal">
-          <figure>
-            <picture><source type="image/webp" srcset="assets/img/celeb_gongyoo.webp"><img src="assets/img/celeb_gongyoo.png" alt="배우 공유와 피렌체 한국영화제에서 함께한 모습" width="945" height="945" loading="lazy" decoding="async"></picture>
-            <figcaption>
-              <strong>배우 공유</strong>
-              <span>피렌체 한국영화제 · 광고 촬영 인연</span>
-              <p>광고 촬영으로 맺은 인연에 이어 피렌체 한국영화제에서 다시 만난 순간.</p>
-            </figcaption>
-          </figure>
-        </li>
-      </ul>
+    <div class="duo">
+      <figure class="art reveal">
+        <span class="tag">DANTE</span>
+        <img loading="lazy" decoding="async" src="mrt-final/city-dante.jpg" alt="콜로세움이 보이는 테라스에서 단테가 여행자들에게 지옥·연옥·천국을 설명하는 일러스트">
+        <figcaption><b>단테와 콜로세움 테라스</b>
+        <p>지옥·연옥·천국을 칠판 하나로. 스프리츠 한 잔에 우주가 다 보이는, 단테식 인생 강의가 펼쳐집니다.</p></figcaption>
+      </figure>
+      <figure class="art reveal">
+        <span class="tag">VESPA</span>
+        <img loading="lazy" decoding="async" src="assets-corai/city-vespa-baguette.webp" alt="바게트를 가득 실은 베스파를 타고 콜로세움 앞 골목을 달리는 커플 일러스트">
+        <figcaption><b>바게트 실은 베스파</b>
+        <p>길 위에서 삶은 오늘도 배달 중. 골목, 빵집, 트램이 지나가는 로마의 일상 속으로 들어갑니다.</p></figcaption>
+      </figure>
+    </div>
+    <div class="chiprow reveal"><span>콜로세움 · 포로 로마노</span><span>인문학 산책</span><span>골목의 일상</span></div>
+
+    <div class="bookrow reveal">
+      <a class="bookbtn" href="https://experiences.myrealtrip.com/products/3415362" target="_blank" rel="noopener" aria-label="로마 시내 인문학 투어 마이리얼트립에서 예약하기">마이리얼트립에서 예약하기 →</a>
     </div>
   </section>
 
-  <!-- ===== 정기 나눔 ===== -->
-  <section class="section giving" id="giving" aria-labelledby="giving-title">
-    <picture><source type="image/webp" srcset="assets/illus/stamp.webp"><img class="giving-stamp" src="assets/illus/stamp.png" alt="" aria-hidden="true" width="512" height="512" loading="lazy" decoding="async"></picture>
-    <div class="wrap">
-      <div class="giving-top reveal">
-        <div class="sec-head">
-          <p class="kicker kicker--light">Giving Back</p>
-          <h2 id="giving-title">여행의 기쁨이 다시<br>내일의 희망으로</h2>
-          <p>더데이트래블과 주식회사 스튜디오더데이는 여행자분들이 주신 사랑을 혼자 남기지 않습니다. 매달 거르지 않고 세 곳에 마음을 나누는 일은 우리가 회사를 운영하는 가장 큰 이유 중 하나입니다.</p>
-        </div>
-        <div class="giving-mark">
-          <span>매월 거르지 않는 동행</span>
-          <strong>3곳 정기 후원</strong>
-        </div>
-      </div>
+  <section id="night">
+   <div class="night-band">
+    <span class="kicker">ROME NIGHT TOUR</span>
+    <h2 class="title">로마 야경 투어,<br>밤이 되면 <span class="hl">도시가 빛납니다</span></h2>
+    <p class="lead">낮의 로마가 역사라면, 밤의 로마는 감정입니다. 조명 켜진 콜로세움 앞에서 인생샷을 남기고, 테베레 강변에서 노을이 밤으로 바뀌는 순간을 함께 건배해요.</p>
 
-      <ul class="giving-partners reveal">
-        <li>
-          <span>매월 정기 후원 · 영유아 돌봄</span>
-          <h3>사회복지법인 경동원</h3>
-          <p>보호가 필요한 영유아들이 따뜻한 품 안에서 건강하게 자랄 수 있도록 매월 변함없이 힘을 보탭니다.</p>
-        </li>
-        <li>
-          <span>매월 정기 후원 · 환아와 가족</span>
-          <h3>한국백혈병소아암협회</h3>
-          <p>긴 치료의 시간을 버텨내는 환아와 가족들에게 작은 숨통과 내일의 희망이 닿기를 바라며 매월 후원합니다.</p>
-        </li>
-        <li>
-          <span>매월 정기 후원 · 차세대 교육</span>
-          <h3>로마한글학교</h3>
-          <p>이탈리아에서 자라나는 한인 차세대 아이들이 우리말과 뿌리를 잃지 않도록 로마 현지 교육 현장을 응원합니다.</p>
-        </li>
-      </ul>
+    <div class="duo">
+      <figure class="art tall reveal">
+        <span class="tag">COLOSSEO</span>
+        <img loading="lazy" decoding="async" src="mrt-final/night-colosseum-couple.jpg" alt="밤의 콜로세움을 배경으로 커플이 셀카를 찍는 일러스트">
+        <figcaption><b>인생샷 남기는 중</b>
+        <p>엉뚱해도 로마는 좋다. 흔들리는 야경 속에서 가장 예쁜 각도를 가이드가 찾아드립니다.</p></figcaption>
+      </figure>
+      <figure class="art tall reveal">
+        <span class="tag">CASTEL SANT'ANGELO</span>
+        <img loading="lazy" decoding="async" src="assets-corai/night-santangelo.webp" alt="천사의 성과 테베레 강 노을을 바라보며 커플이 스프리츠 잔을 드는 일러스트">
+        <figcaption><b>천사의 성, 노을의 건배</b>
+        <p>다리 위 천사들과 강물에 번지는 빛. 로마의 하루가 가장 예쁘게 물드는 순간입니다.</p></figcaption>
+      </figure>
+    </div>
+    <div class="chiprow reveal"><span>인생샷 스폿</span><span>테베레 강변 산책</span><span>저녁의 여유</span></div>
 
-      <div class="giving-photos">
-        <figure class="reveal">
-          <picture><source type="image/webp" srcset="assets/img/donation_kyungdongwon.webp"><img src="assets/img/donation_kyungdongwon.png" alt="경동원 아동물품 후원 전달 현장" width="945" height="707" loading="lazy" decoding="async"></picture>
-          <figcaption><strong>사회복지법인 경동원</strong> 한국 방문길에 직접 찾아뵙고 아이들을 위한 물품을 전달하던 날</figcaption>
-        </figure>
-        <figure class="reveal">
-          <picture><source type="image/webp" srcset="assets/img/donation_leukemia.webp"><img src="assets/img/donation_leukemia.png" alt="한국백혈병소아암협회 사랑의 기부금 전달 현장" width="945" height="707" loading="lazy" decoding="async"></picture>
-          <figcaption><strong>한국백혈병소아암협회</strong> 소아암 어린이와 가족들을 위한 사랑의 기부금·물품 전달 현장</figcaption>
-        </figure>
-        <figure class="reveal giving-placeholder">
-          <div class="gp-art">
-            <span class="gp-chip">사진 준비 중</span>
-            <svg viewBox="0 0 120 120" role="img" aria-label="로마한글학교 안내 아이콘">
-              <rect x="18" y="22" width="84" height="58" rx="10" fill="#1E7E4A" stroke="#17191A" stroke-width="5"/>
-              <rect x="28" y="32" width="64" height="38" rx="4" fill="#FFF3C4" stroke="#17191A" stroke-width="4"/>
-              <path d="M36 45h48M36 56h30" stroke="#17191A" stroke-width="4" stroke-linecap="round"/>
-              <path d="M40 88h40l8 14H32z" fill="#F7D046" stroke="#17191A" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M60 88V76" stroke="#17191A" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="90" cy="24" r="9" fill="#F7D046" stroke="#17191A" stroke-width="4"/>
-            </svg>
-          </div>
-          <figcaption><strong>로마한글학교</strong> 이탈리아에서 자라나는 차세대 아이들의 우리말 교육 현장 — 봉사·후원 사진은 다음 업데이트에서 이 자리에 채워집니다.</figcaption>
-        </figure>
-      </div>
+    <div class="bookrow reveal">
+      <a class="bookbtn" href="https://experiences.myrealtrip.com/products/3415364" target="_blank" rel="noopener" aria-label="로마 야경 스냅 투어 마이리얼트립에서 예약하기">마이리얼트립에서 예약하기 →</a>
+    </div>
+   </div>
+  </section>
 
-      <blockquote class="giving-quote reveal">
-        “돈은 나에게 쌓여 있을 때 가장 행복할 수 있지만, 필요한 곳에 쓰일 때 가장 빛나는 거라고 생각합니다. 많은 분들이 우리를 사랑해 주셔서 우리가 성장한 만큼, 우리도 남들을 더 사랑해야죠.”
-        <cite>— 더데이트래블 손종윤 대표 · 로마한글학교·경동원·한국백혈병소아암협회 매월 정기 후원</cite>
-      </blockquote>
+  <section id="private">
+    <span class="kicker">PRIVATE TOUR</span>
+    <h2 class="title">맞춤 프라이빗 투어,<br><span class="hl">카페에 앉아</span> 짜는 우리만의 코스</h2>
+    <p class="lead">정해진 코스에 맞추는 여행이 아니라, 여러분의 속도와 관심사에 맞추는 하루. 에스프레소 한 잔 놓고 지도 위에 오늘의 로마를 함께 그려 나갑니다. 아이와 함께여도, 부모님과 함께여도 눈높이에 맞춰 안내해요.</p>
+
+    <figure class="art wide-art reveal">
+      <span class="tag">PRIVATE</span>
+      <img loading="lazy" decoding="async" src="mrt-final/private-cafe-family.jpg" alt="로마 골목 카페에서 가이드와 가족 여행자들이 지도를 펼쳐 놓고 코스를 이야기하는 일러스트">
+      <figcaption><b>골목 카페에서 시작하는 맞춤 하루</b>
+      <p>보고 싶은 것만 깊게, 쉬고 싶을 땐 카페에서. 우리 일행만의 로마가 그렇게 완성됩니다.</p></figcaption>
+    </figure>
+    <div class="chiprow reveal"><span>우리 일행만</span><span>속도 조절 자유</span><span>가족 여행 환영</span></div>
+
+    <div class="bookrow reveal">
+      <a class="bookbtn" href="https://experiences.myrealtrip.com/products/7570098" target="_blank" rel="noopener" aria-label="프라이빗 맞춤 투어 마이리얼트립에서 예약하기">마이리얼트립에서 예약하기 →</a>
     </div>
   </section>
 
-  <!-- ===== 실제 고객 후기 ===== -->
-  <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
-    <div class="wrap">
-      <div class="reviews-head reveal">
-        <div class="sec-head">
-          <p class="kicker">Real Reviews</p>
-          <h2 id="reviews-title">실제 고객 후기<br><span class="hl">다녀간 분들이 남긴 ‘그날’의 기록</span></h2>
-        </div>
-        <p class="reviews-stat"><strong>★ 4.9</strong> 마이리얼트립 · 클룩 합산 <strong>7,510+</strong> 후기</p>
-      </div>
-      <p class="reviews-note reveal">아래 3건은 <strong>마이리얼트립에 실제 게시된 여행자 후기 원문</strong>입니다(창작·각색 없음). 페이지의 캐릭터·일러스트는 장식용이며 실제 후기가 아닙니다.</p>
+  <section id="tuscany">
+    <span class="kicker">TOSCANA TOUR</span>
+    <h2 class="title">토스카나 투어,<br>사이프러스 길을 따라 <span class="hl">와이너리로</span></h2>
+    <p class="lead">로마를 벗어나면 풍경이 달라집니다. 구불구불한 언덕길, 줄지어 선 사이프러스, 포도밭 너머의 농가. 천천히, 그러나 깊게 — 좋은 삶은 서두르지 않는다는 걸 토스카나가 가르쳐 줍니다.</p>
 
-      <div class="reviews-grid">
-        <figure class="voice voice--lead reveal">
-          <span class="review-tag">실제 고객 후기 · 마이리얼트립 원문</span>
-          <div class="stars" role="img" aria-label="별점 5점 만점">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.5 5 17.2l1-5.6-4.1-3.9 5.6-.8L10 1.8z" fill="currentColor"/></svg>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.5 5 17.2l1-5.6-4.1-3.9 5.6-.8L10 1.8z" fill="currentColor"/></svg>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.5 5 17.2l1-5.6-4.1-3.9 5.6-.8L10 1.8z" fill="currentColor"/></svg>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.5 5 17.2l1-5.6-4.1-3.9 5.6-.8L10 1.8z" fill="currentColor"/></svg>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.5 5 17.2l1-5.6-4.1-3.9 5.6-.8L10 1.8z" fill="currentColor"/></svg>
-          </div>
-          <blockquote>“가이드님 혼자서만 말하는 게 아닌, 쉽고 재밌게 설명해주시면서 함께 소통하며 기억에 남을 시간을 보낼 수 있었어요. 아이 셋도 제일 좋았다고 합니다.”</blockquote>
-          <figcaption>마이리얼트립 실제 여행자 후기 · 바티칸 오전 <span>5.0</span></figcaption>
-          <p class="voice-src">원문 확인: <a href="https://experiences.myrealtrip.com/products/3415360" target="_blank" rel="noopener">마이리얼트립 바티칸 상품 페이지</a> · <a href="https://experiences.myrealtrip.com/products/3415362" target="_blank" rel="noopener">시내 투어 상품 페이지</a> · <a href="https://experiences.myrealtrip.com/products/3415364" target="_blank" rel="noopener">야경 투어 상품 페이지</a></p>
-        </figure>
-        <div class="voice-side">
-          <figure class="voice reveal">
-            <span class="review-tag">실제 고객 후기 · 마이리얼트립 원문</span>
-            <blockquote>“교과서 읽듯이 설명하는 투어와 달리 열정 가득한 눈빛과 좋은 딕션으로 이끌어주셔서 지칠 틈이 없었어요. 여행 후 더 기억에 남는 투어였습니다.”</blockquote>
-            <figcaption>마이리얼트립 실제 여행자 후기 · 바티칸 + 야경 <span>5.0</span></figcaption>
-          </figure>
-          <figure class="voice reveal">
-            <span class="review-tag">실제 고객 후기 · 마이리얼트립 원문</span>
-            <blockquote>“투어 다 끝나고 점심 먹으려 식당에 들어갔는데 지나가시다 메뉴판까지 스윗하게 도와주고 가셨어요. 마지막까지 챙겨주셔서 감사합니다.”</blockquote>
-            <figcaption>마이리얼트립 실제 여행자 후기 · 인문학 바티칸 <span>5.0</span></figcaption>
-          </figure>
-        </div>
-      </div>
+    <figure class="art wide-art reveal">
+      <span class="tag">TOSCANA</span>
+      <img loading="lazy" decoding="async" src="assets-corai/tuscany-vespa.webp" alt="토스카나 사이프러스 길과 포도밭을 배경으로 베스파를 타고 달리는 가족 일러스트">
+      <figcaption><b>발도르차의 언덕길</b>
+      <p>와이너리 표지판을 따라, 고양이가 낮잠 자는 돌담을 지나. 그림 같은 하루가 실제로 펼쳐집니다.</p></figcaption>
+    </figure>
+    <div class="chiprow reveal"><span>사이프러스 길</span><span>와이너리</span><span>느긋한 하루</span></div>
 
-      <div class="travelers-strip" aria-label="장식용 여행객 캐릭터 일러스트">
-        <figure>
-          <picture><source type="image/webp" srcset="assets/chars/traveler-family.webp"><img src="assets/chars/traveler-family.png" alt="" width="640" height="481" loading="lazy" decoding="async"></picture>
-          <figcaption><strong>가족 여행객</strong>아이 셋과 함께, 프라이빗</figcaption>
-        </figure>
-        <figure>
-          <picture><source type="image/webp" srcset="assets/chars/traveler-couple.webp"><img src="assets/chars/traveler-couple.png" alt="" width="640" height="486" loading="lazy" decoding="async"></picture>
-          <figcaption><strong>커플 여행객</strong>카메라 들고 야경 한 바퀴</figcaption>
-        </figure>
-        <figure>
-          <picture><source type="image/webp" srcset="assets/chars/traveler-senior.webp"><img src="assets/chars/traveler-senior.png" alt="" width="640" height="520" loading="lazy" decoding="async"></picture>
-          <figcaption><strong>부부 여행객</strong>여유롭게, 바티칸과 시내</figcaption>
-        </figure>
-      </div>
-      <p class="travelers-deco-note">※ 위 여행객 3팀은 장식용 캐릭터 일러스트이며, 실제 고객 후기와는 무관합니다.</p>
+    <div class="bookrow reveal">
+      <a class="bookbtn alt" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener" aria-label="토스카나 와이너리 투어 카카오톡으로 문의하기">카카오톡으로 문의하기 →</a>
     </div>
-  </section>
 
-  <!-- ===== 예약 안내 / FAQ ===== -->
-  <section class="section" id="guide" aria-labelledby="guide-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">Before You Book</p>
-        <h2 id="guide-title">예약에서 그날까지</h2>
-        <p>처음 오셔도 헤매지 않도록, 예약 전에 알아두면 좋은 것들을 정리했습니다.</p>
-      </div>
-      <div class="guide-grid" style="margin-top:30px">
-        <div class="reveal">
-          <ol class="steps">
-            <li>
-              <span class="step-num" aria-hidden="true">1</span>
-              <div>
-                <h3>투어 고르기</h3>
-                <p>마이리얼트립·클룩에서 비교해 예약하거나, 카카오톡 채널로 날짜와 인원을 보내 문의하세요. 문의는 1시간 이내 답변율 99%로 돌아옵니다.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">2</span>
-              <div>
-                <h3>예약 확인</h3>
-                <p>바티칸 패스트트랙 티켓은 여권 영문명 기준 기명 발권입니다. 예약 전에 여권 영문명과 참여 인원을 꼭 확인해 주세요.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">3</span>
-              <div>
-                <h3>당일 만남</h3>
-                <p>풀데이는 테르미니역 내부 24번 플랫폼 앞 LUSH, 오후 반일은 스페인 광장 계단 아래 바르카차 분수 앞. 10분 전 도착을 부탁드립니다.</p>
-              </div>
-            </li>
-          </ol>
-          <div class="guide-callout">
-            <strong>함께 예약하면 더 좋습니다</strong>
-            <p>바티칸 + 시내 투어 10,000원 할인 · 바티칸 + 야경 투어 15,000원 할인. 두 투어의 참여 날짜가 달라도 적용됩니다.</p>
-          </div>
-        </div>
-
-        <div class="faq-list reveal">
-          <details class="faq" open>
-            <summary>바티칸 투어는 2027년부터 어떻게 운영되나요?<span class="sr-only">열기/닫기</span></summary>
-            <div class="faq-body">
-              <p>2027년 1월부터 세 트랙으로 운영합니다. 코스·해설·5시간(8개 스팟)은 세 트랙 모두 같습니다.</p>
-              <ul>
-                <li><strong>소수정예</strong> 최대 10인 — 투어비 79,000원 + 티켓 성인 50유로 / 학생 40유로</li>
-                <li><strong>클래식</strong> 최대 20인 — 투어비 69,000원 + 티켓 성인 50유로 / 학생 40유로</li>
-                <li><strong>비예약</strong> 6~19인 — 투어비 69,000원 + 현장 성인 25유로 / 학생 13유로</li>
-              </ul>
-              <p>패스트트랙 티켓은 여권 영문명 기준 기명 발권이라, 발권 후 인원·날짜 변경과 취소·환불이 불가합니다.</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>성 베드로 대성당도 함께 들어가나요?</summary>
-            <div class="faq-body">
-              <p>2025년 3월부터 성당 출구가 유료·예약제로 바뀌어, 박물관 내부에서 성당의 핵심 작품과 관람 포인트를 모두 설명하고 내부 안내 지도와 자료를 드린 뒤 투어를 마칩니다.</p>
-              <p>성당 입장은 사전 예약(유료) 또는 현장 대기(무료) 중 원하시는 방식으로, 원하시는 시간에 개별 입장하시면 됩니다.</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>콜로세움·판테온 내부에 들어가나요?</summary>
-            <div class="faq-body">
-              <p>시내 투어는 콜로세움·포로 로마노를 외관 설명으로 진행합니다. 내부 입장 대기 3~4시간을 다른 9개 스팟에 쓰는 코스입니다.</p>
-              <p>판테온은 풀데이 기준 가이드 설명 후 개별 입장(성인 7유로 · 미성년자 무료, 투어비 불포함)이며, 오후 반일은 외관 설명까지만 진행합니다.</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>야경 투어 입장료는 있나요?</summary>
-            <div class="faq-body">
-              <p>입장료 0원입니다. 6개 스팟 모두 외관·광장 관람입니다. 별도로 드는 것은 대중교통 1.5유로 × 2회(3유로)와 개인 경비뿐입니다.</p>
-              <p>시작 시각은 일몰에 맞춰 19:00 또는 19:30이며, 투어 전날 확정 안내드립니다. 19:30에 시작하는 날은 22:30에 종료됩니다.</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>어디서 만나고 어디서 끝나나요?</summary>
-            <div class="faq-body">
-              <p>시내 풀데이 08:30 테르미니역 내부 24번 플랫폼 앞 LUSH(08:20까지) · 오후 반일 15:00 스페인 광장 계단 아래 바르카차 분수 앞(14:50까지)입니다.</p>
-              <p>야경 투어는 테르미니역 LUSH에서 만나 성 베드로 광장에서 마치며, 오타비아노역까지 도보 약 10분을 가이드가 함께 이동합니다.</p>
-            </div>
-          </details>
-          <details class="faq">
-            <summary>토스카나·프라이빗 투어도 있나요?</summary>
-            <div class="faq-body">
-              <p><strong>토스카나 와이너리 투어</strong> — 약 12시간(07:30~19:30) · 1인 249,900원 · 최소 2인~최대 4인 · <span class="nw">화·수·목·일</span> 운영. 와이너리 3코스 중식과 와인 3종 시음 45유로는 현장 결제입니다.</p>
-              <p><strong>프라이빗 맞춤 투어</strong> — 1~4인 60만원(1팀 기준 · 1~4인 동일), 5인부터 추가 1인 +5만원, 예시 10시간. 여행일 2일 전 오전 9시까지 상담을 신청해 주세요. 두 상품 모두 카카오톡 채널로 문의해 주세요.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-
-      <div class="guide-stickers" aria-hidden="true">
-        <picture><source type="image/webp" srcset="assets/illus/espresso.webp"><img src="assets/illus/espresso.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/croissant.webp"><img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/gelato.webp"><img src="assets/illus/gelato.png" alt="" width="247" height="512" loading="lazy" decoding="async"></picture>
-        <picture><source type="image/webp" srcset="assets/illus/pasta.webp"><img src="assets/illus/pasta.png" alt="" width="512" height="496" loading="lazy" decoding="async"></picture>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 종합안내: 6개 플랫폼 ===== -->
-  <section class="section platforms" id="platforms" aria-labelledby="platforms-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker kicker--light">Where To Book</p>
-        <h2 id="platforms-title">종합안내 —<br>6개 플랫폼에서 만나는 더데이트래블</h2>
-        <p>예약은 마이리얼트립·클룩·NOL(놀)을 비롯한 6개 플랫폼에서 모두 가능합니다. 아래 평점·후기 수는 각 플랫폼 공개 화면에서 확인한 수치를 합산한 것입니다.</p>
-      </div>
-
-      <div class="total-bar reveal">
-        <div>
-          <strong>★ 4.9 / 5.0</strong>
-          <span>공개 확인 플랫폼 평점 (마이리얼트립 4.9 · 클룩 4.9~5.0 · NOL 4.9~5.0 · 와그·줌줌·타이드스퀘어 5.0)</span>
-        </div>
-        <div>
-          <strong>7,758+</strong>
-          <span>공개 확인 후기 합산 — 마이리얼트립·클룩 7,510+ · 와그 60 · 줌줌 42 · 타이드스퀘어 36 · NOL 110</span>
-        </div>
-        <div>
-          <strong>6개 플랫폼</strong>
-          <span>마이리얼트립 · 클룩 · NOL(놀) · 와그 · 줌줌투어 · 타이드스퀘어 — 모두 공식 채널에서 예약 가능</span>
-        </div>
-      </div>
-
-      <div class="platform-grid">
-        <article class="pcard pcard--mrt reveal">
-          <div class="pcard-top"><span class="pcard-mark" aria-hidden="true">M</span><p class="pcard-rate"><b>★ 4.9</b><em>대표 상품</em></p></div>
-          <h3>마이리얼트립</h3>
-          <p>바티칸 4.9~5.0 · 후기 5,370+ / 시내 4.9~5.0 · 후기 1,430+ / 야경 4.9 · 후기 661+</p>
-          <a class="btn btn--green btn--sm" href="https://experiences.myrealtrip.com/products/3415360" target="_blank" rel="noopener">마이리얼트립으로 이동
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="pcard pcard--klook reveal">
-          <div class="pcard-top"><span class="pcard-mark" aria-hidden="true">K</span><p class="pcard-rate"><b>★ 4.9~5.0</b><em>후기 822+</em></p></div>
-          <h3>클룩 (Klook)</h3>
-          <p>바티칸·시내 투어 운영 · 전체 상품 누적 후기 822건 <span class="nw">(2026-12-09 집계)</span> · 클룩 바티칸 5.0 만점</p>
-          <a class="btn btn--green btn--sm" href="https://www.klook.com/ko/activity/183513-vatican-museums-half-day-guided-skip-the-line-tour/" target="_blank" rel="noopener">클룩으로 이동
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="pcard pcard--nol reveal">
-          <div class="pcard-top"><span class="pcard-mark" aria-hidden="true">N</span><p class="pcard-rate"><b>★ 4.9~5.0</b><em>후기 110</em></p></div>
-          <h3>NOL (놀 · 구 트리플)</h3>
-          <p>바티칸 반일투어 4.9 · 후기 83 / 로마 시내 투어 5.0 · 후기 19 / 로마 야경 투어 5.0 · 후기 8 — NOL 파트너 만족도 4.9 · 후기 100+ (2026-12-23 조회)</p>
-          <a class="btn btn--green btn--sm" href="https://tour.yanolja.com/tna/partners/THEDAYTRAVEL" target="_blank" rel="noopener">NOL(놀)로 이동
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="pcard pcard--waug reveal">
-          <div class="pcard-top"><span class="pcard-mark" aria-hidden="true">W</span><p class="pcard-rate"><b>★ 5.0</b><em>후기 60</em></p></div>
-          <h3>와그 (WAUG)</h3>
-          <p>바티칸 5.0 · 후기 36 / 시내 5.0 · 후기 12 / 야경 5.0 · 후기 12 — 바티칸 투어 구매 1위</p>
-          <a class="btn btn--green btn--sm" href="https://www.waug.com/ko/hosts/3069" target="_blank" rel="noopener">와그로 이동
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="pcard pcard--zoom reveal">
-          <div class="pcard-top"><span class="pcard-mark" aria-hidden="true">Z</span><p class="pcard-rate"><b>★ 5.0</b><em>후기 42</em></p></div>
-          <h3>줌줌투어</h3>
-          <p>더데이트래블 파트너 평점 5.0 · 후기 42 — 바티칸 27 · 야경 8 · 시내 6 · 토스카나 1</p>
-          <a class="btn btn--green btn--sm" href="https://www.zoomzoomtour.com/seller/373772" target="_blank" rel="noopener">줌줌투어로 이동
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-
-        <article class="pcard pcard--tide reveal">
-          <div class="pcard-top"><span class="pcard-mark" aria-hidden="true">T</span><p class="pcard-rate"><b>★ 5.0</b><em>후기 36</em></p></div>
-          <h3>타이드스퀘어</h3>
-          <p>타이드스퀘어 운영 프리비아 여행 — 바티칸 투어 5.0 · 후기 36개 (투어비스에도 동일 상품 운영)</p>
-          <a class="btn btn--green btn--sm" href="https://www.priviatravel.com/activity/product/detail/PRD3000335690" target="_blank" rel="noopener">타이드스퀘어(프리비아)로 이동
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </article>
-      </div>
-
-      <p class="platform-note">※ 수치 출처: 각 플랫폼 공개 페이지(마이리얼트립·클룩 2026-12-09 전수 집계, 와그·줌줌·타이드스퀘어·NOL 2026-12-23 조회). 플랫폼 사정에 따라 표시가 달라질 수 있습니다. NOL(놀)은 2026-11-03 종료된 구 트리플 상품을 통합 운영 중이며, 바티칸·시내·야경 투어 3종이 공개되어 있습니다.</p>
-    </div>
-  </section>
-
-  <!-- ===== 연락처 ===== -->
-  <section class="section contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-grid">
-      <div class="contact-main reveal">
-        <div class="contact-greet">
-          <picture><source type="image/webp" srcset="assets/illus/guide-jieun.webp"><img src="assets/illus/guide-jieun.png" alt="손 흔드는 이지은 가이드 캐릭터" width="512" height="512" loading="lazy" decoding="async"></picture>
-          <p class="greet-bubble">로마에서 <em>반갑게</em><br>맞아드릴게요!</p>
-        </div>
-        <h2 id="contact-title">여행의 시작은<br>한 줄의 <em>문의</em>입니다.</h2>
-        <p>투어 예약, 기업·방송·의전 통역, 촬영 지원 및 제휴 문의를 환영합니다. 카카오톡 채널이 가장 빠릅니다.</p>
-        <div class="contact-actions">
-          <a class="btn btn--yellow btn--lg" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">카카오톡 채널로 문의하기</a>
-          <a class="btn btn--ghost" href="https://www.instagram.com/theday_travel/" target="_blank" rel="noopener">인스타그램 @theday_travel</a>
-        </div>
-      </div>
-
-      <dl class="contact-list reveal">
-        <div>
-          <dt>카카오톡 채널</dt>
-          <dd><a href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">더데이트래블</a><small>pf.kakao.com/_ZgWxls · 1시간 이내 답변율 99%</small></dd>
-        </div>
-        <div>
-          <dt>인스타그램</dt>
-          <dd><a href="https://www.instagram.com/theday_travel/" target="_blank" rel="noopener">@theday_travel</a><small>더데이트래블 공식 인스타그램</small></dd>
-        </div>
-        <div>
-          <dt>이메일</dt>
-          <dd><a href="mailto:thedaytravel@gmail.com">thedaytravel@gmail.com</a><small>예약·제휴·기업 문의</small></dd>
-        </div>
-        <div>
-          <dt>손코니 대표</dt>
-          <dd>@sonkoni5 <span class="pickle">피클 계정</span><small>더데이트래블 대표 · 피클에서 대화해요</small></dd>
-        </div>
-        <div>
-          <dt>이지은 동료</dt>
-          <dd>@leejieun209 <span class="pickle">피클 계정</span><small>더데이트래블 매니저 · 피클에서 대화해요</small></dd>
-        </div>
-      </dl>
-    </div>
+    <p class="closing reveal">진심을 담아 투어하겠습니다. 소중한 여러분의 하루를 위해 최선을 다하겠습니다.<br><b>잊지 못할 ‘그날’을 약속드립니다.</b></p>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <strong>더데이트래블</strong>
-      <span>The Day Travel · ROMA</span>
-    </div>
-    <div class="footer-legal">
-      <p>상호: 더데이트래블 (The Day Travel) · 주식회사 스튜디오더데이</p>
-      <p>사업자등록번호 421-86-03232 · 통신판매업신고 2021-서울서대문-1121</p>
-      <p>© The Day Travel. All rights reserved.</p>
-    </div>
+<footer>
+  <div class="wrap">
+    <b>더데이트래블 THE DAY TRAVEL · ROMA</b> · (주)스튜디오더데이<br>
+    로마 현지 가이드가 직접 안내합니다. 타사 조인 0%, 100% 단독 책임 투어.<br>
+    바티칸 · 로마 시내 · 야경 · 맞춤 프라이빗 · 토스카나 투어를 운영합니다. 예약·결제는 마이리얼트립 상품 페이지에서 진행해 주세요.<br><br>
+    상호: 더데이트래블 (The Day Travel) · 주식회사 스튜디오더데이<br>
+    사업자등록번호 421-86-03232 · 통신판매업신고 2021-서울서대문-1121<br>
+    <a href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">카카오톡 채널</a> ·
+    <a href="https://www.instagram.com/theday_travel/" target="_blank" rel="noopener">인스타그램</a> ·
+    <a href="mailto:thedaytravel@gmail.com">thedaytravel@gmail.com</a><br>
+    © The Day Travel. All rights reserved.
   </div>
 </footer>
 
+<div class="cta">
+  <div class="in">
+    <div class="meta"><b>[오전 바티칸 투어] 소규모·패스트트랙·비예약</b><small>더데이트래블 · 한국어 가이드 · 약 4~5시간</small></div>
+    <a href="https://experiences.myrealtrip.com/products/3415360" target="_blank" rel="noopener">예약하기</a>
+  </div>
+</div>
+
 <script>
-(function () {
-  "use strict";
-  var root = document.documentElement;
-  root.classList.add("js");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+(function(){
+  var items=["타사 조인 0% · 100% 단독 책임 투어","대한민국 대통령 · 국빈 행사 지원","로마 현지 가이드가 직접 안내합니다","패스트트랙으로 기다림 없이 입장","잊지 못할 ‘그날’을 만들어 드립니다"];
+  var html=items.map(function(t){return "<span>★ "+t+"</span>"}).join("");
+  document.getElementById("ticker").innerHTML=html+html;
 
-  /* Mobile menu */
-  var toggle = document.querySelector(".nav-toggle");
-  var menu = document.getElementById("mobileMenu");
-  if (toggle && menu) {
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") !== "true";
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
-      menu.classList.toggle("is-open", open);
-    });
-    menu.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        toggle.setAttribute("aria-expanded", "false");
-        menu.classList.remove("is-open");
-      }
-    });
+  var bf=document.getElementById("btnFast"), bw=document.getElementById("btnWalk");
+  var xf=document.getElementById("boxFast"), xw=document.getElementById("boxWalk");
+  function show(fast){
+    bf.setAttribute("aria-pressed",fast); bw.setAttribute("aria-pressed",!fast);
+    xf.hidden=!fast; xw.hidden=fast;
   }
+  bf.addEventListener("click",function(){show(true)});
+  bw.addEventListener("click",function(){show(false)});
 
-  /* Scroll reveal */
-  var items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    items.forEach(function (el) { el.classList.add("is-in"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
-    items.forEach(function (el) { io.observe(el); });
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+    },{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});
   }
+setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})},1200);
 })();
 </script>
 </body>
