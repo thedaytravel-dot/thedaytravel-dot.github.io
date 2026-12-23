@@ -81,6 +81,9 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);font-size:16px;line-height:1.65;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 img{display:block;max-width:100%;height:auto}
+picture{display:contents}
+.why-side-art picture,.guide-stickers picture,.contact-greet picture,.travelers-strip picture{display:block}
+.guide-stickers picture img{height:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
@@ -149,12 +152,12 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
 .cover{position:relative;background:var(--ink);border-bottom:4px solid var(--ink)}
 .cover-grid{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:8px;height:clamp(720px,61vw,880px);padding:8px;background:var(--ink)}
 .cover-cell{position:relative;overflow:hidden;background:var(--green-dark);isolation:isolate}
-.cover-cell>.cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cover-cell .cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .cover-cell::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,59,37,.10) 0%,rgba(10,59,37,0) 38%,rgba(10,59,37,.62) 100%)}
-.cover-cell--vat>.cover-bg{object-position:center 42%}
-.cover-cell--city>.cover-bg{object-position:center 46%}
-.cover-cell--night>.cover-bg{object-position:center 56%}
-.cover-cell--tuscany>.cover-bg{object-position:center 58%}
+.cover-cell--vat .cover-bg{object-position:center 42%}
+.cover-cell--city .cover-bg{object-position:center 46%}
+.cover-cell--night .cover-bg{object-position:center 56%}
+.cover-cell--tuscany .cover-bg{object-position:center 58%}
 .cover-cell--green{background-color:var(--green);background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.5px);background-size:18px 18px}
 .cover-cell--deep{background-color:var(--green-deep);background-image:radial-gradient(rgba(247,208,70,.24) 1.4px,transparent 1.5px);background-size:18px 18px}
 .cover-cell--yellow{background-color:var(--yellow)}
@@ -207,35 +210,35 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
   .cover-bar-inner{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
   .cover-stat{padding:2px 12px;flex-direction:column;align-items:flex-start;gap:2px}
   .cover-stat:nth-child(3){border-left:0;padding-left:0}
-  .cover-cell--vat img:nth-of-type(2){--x:0% !important;--w:30% !important;--b:0 !important}
-  .cover-cell--vat img:nth-of-type(3){--x:26% !important;--w:44% !important;--b:0 !important}
-  .cover-cell--vat img:nth-of-type(4){--x:68% !important;--w:30% !important;--b:0 !important}
-  .cover-cell--city img:nth-of-type(2){--x:4% !important;--t:4% !important;--w:16% !important}
-  .cover-cell--city img:nth-of-type(3){--x:0% !important;--w:24% !important;--b:0 !important}
-  .cover-cell--city img:nth-of-type(4){--x:24% !important;--w:34% !important;--b:0 !important}
-  .cover-cell--city img:nth-of-type(5){--x:62% !important;--w:28% !important;--b:0 !important}
-  .cover-cell--guides img:nth-of-type(1){--x:2% !important;--t:4% !important;--w:24% !important}
-  .cover-cell--guides img:nth-of-type(2){display:none}
-  .cover-cell--guides img:nth-of-type(3){--x:-8% !important;--w:74% !important;--b:0 !important}
-  .cover-cell--guides img:nth-of-type(4){--x:26% !important;--w:82% !important;--b:0 !important}
-  .cover-cell--tuscany img:nth-of-type(2){--x:0% !important;--w:15% !important;--b:0 !important}
-  .cover-cell--tuscany img:nth-of-type(3){--x:10% !important;--w:56% !important;--b:0 !important}
-  .cover-cell--tuscany img:nth-of-type(4){--x:64% !important;--w:26% !important;--b:0 !important}
-  .cover-cell--tuscany img:nth-of-type(5){--x:68% !important;--t:34% !important;--w:22% !important}
-  .cover-cell--salon img:nth-of-type(1){--x:0% !important;--t:5% !important;--w:20% !important}
-  .cover-cell--salon img:nth-of-type(2){--x:68% !important;--t:2% !important;--w:26% !important}
-  .cover-cell--salon img:nth-of-type(3){--x:-4% !important;--w:56% !important;--b:0 !important}
-  .cover-cell--salon img:nth-of-type(4){--x:38% !important;--w:46% !important;--b:0 !important}
-  .cover-cell--travelers img:nth-of-type(1){--x:-4% !important;--w:78% !important;--b:0 !important}
-  .cover-cell--travelers img:nth-of-type(2){--x:20% !important;--w:64% !important;--b:26% !important}
-  .cover-cell--night img:nth-of-type(2){--x:60% !important;--t:10% !important;--w:22% !important}
-  .cover-cell--night img:nth-of-type(3){--x:-2% !important;--w:38% !important;--b:0 !important}
-  .cover-cell--night img:nth-of-type(4){--x:30% !important;--w:32% !important;--b:0 !important}
-  .cover-cell--icons img:nth-of-type(1){--x:66% !important;--t:6% !important;--w:18% !important}
-  .cover-cell--icons img:nth-of-type(2){--x:84% !important;--t:6% !important;--w:8% !important}
-  .cover-cell--icons img:nth-of-type(3){--x:68% !important;--t:48% !important;--w:18% !important}
-  .cover-cell--icons img:nth-of-type(4){--x:4% !important;--w:26% !important;--b:0 !important}
-  .cover-cell--icons img:nth-of-type(5){--x:32% !important;--w:30% !important;--b:0 !important}
+  .cover-cell--vat picture:nth-of-type(2) img{--x:0% !important;--w:30% !important;--b:0 !important}
+  .cover-cell--vat picture:nth-of-type(3) img{--x:26% !important;--w:44% !important;--b:0 !important}
+  .cover-cell--vat picture:nth-of-type(4) img{--x:68% !important;--w:30% !important;--b:0 !important}
+  .cover-cell--city picture:nth-of-type(2) img{--x:4% !important;--t:4% !important;--w:16% !important}
+  .cover-cell--city picture:nth-of-type(3) img{--x:0% !important;--w:24% !important;--b:0 !important}
+  .cover-cell--city picture:nth-of-type(4) img{--x:24% !important;--w:34% !important;--b:0 !important}
+  .cover-cell--city picture:nth-of-type(5) img{--x:62% !important;--w:28% !important;--b:0 !important}
+  .cover-cell--guides picture:nth-of-type(1) img{--x:2% !important;--t:4% !important;--w:24% !important}
+  .cover-cell--guides picture:nth-of-type(2) img{display:none}
+  .cover-cell--guides picture:nth-of-type(3) img{--x:-8% !important;--w:74% !important;--b:0 !important}
+  .cover-cell--guides picture:nth-of-type(4) img{--x:26% !important;--w:82% !important;--b:0 !important}
+  .cover-cell--tuscany picture:nth-of-type(2) img{--x:0% !important;--w:15% !important;--b:0 !important}
+  .cover-cell--tuscany picture:nth-of-type(3) img{--x:10% !important;--w:56% !important;--b:0 !important}
+  .cover-cell--tuscany picture:nth-of-type(4) img{--x:64% !important;--w:26% !important;--b:0 !important}
+  .cover-cell--tuscany picture:nth-of-type(5) img{--x:68% !important;--t:34% !important;--w:22% !important}
+  .cover-cell--salon picture:nth-of-type(1) img{--x:0% !important;--t:5% !important;--w:20% !important}
+  .cover-cell--salon picture:nth-of-type(2) img{--x:68% !important;--t:2% !important;--w:26% !important}
+  .cover-cell--salon picture:nth-of-type(3) img{--x:-4% !important;--w:56% !important;--b:0 !important}
+  .cover-cell--salon picture:nth-of-type(4) img{--x:38% !important;--w:46% !important;--b:0 !important}
+  .cover-cell--travelers picture:nth-of-type(1) img{--x:-4% !important;--w:78% !important;--b:0 !important}
+  .cover-cell--travelers picture:nth-of-type(2) img{--x:20% !important;--w:64% !important;--b:26% !important}
+  .cover-cell--night picture:nth-of-type(2) img{--x:60% !important;--t:10% !important;--w:22% !important}
+  .cover-cell--night picture:nth-of-type(3) img{--x:-2% !important;--w:38% !important;--b:0 !important}
+  .cover-cell--night picture:nth-of-type(4) img{--x:30% !important;--w:32% !important;--b:0 !important}
+  .cover-cell--icons picture:nth-of-type(1) img{--x:66% !important;--t:6% !important;--w:18% !important}
+  .cover-cell--icons picture:nth-of-type(2) img{--x:84% !important;--t:6% !important;--w:8% !important}
+  .cover-cell--icons picture:nth-of-type(3) img{--x:68% !important;--t:48% !important;--w:18% !important}
+  .cover-cell--icons picture:nth-of-type(4) img{--x:4% !important;--w:26% !important;--b:0 !important}
+  .cover-cell--icons picture:nth-of-type(5) img{--x:32% !important;--w:30% !important;--b:0 !important}
 }
 @media (max-width:520px){
   .cover-label{font-size:.52rem;padding:2px 6px}
@@ -471,8 +474,8 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
 .faq-body strong{color:var(--ink)}
 .guide-stickers{display:flex;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap}
 .guide-stickers img{width:76px;filter:drop-shadow(3px 3px 0 rgba(23,25,26,.18));animation:floaty 6.8s ease-in-out infinite}
-.guide-stickers img:nth-child(2n){animation-delay:.8s}
-.guide-stickers img:nth-child(3n){animation-delay:1.6s}
+.guide-stickers picture:nth-child(2n) img{animation-delay:.8s}
+.guide-stickers picture:nth-child(3n) img{animation-delay:1.6s}
 
 /* ---------- 종합안내: 6개 플랫폼 ---------- */
 .platforms{background:var(--green);color:var(--white);position:relative;overflow:hidden}
@@ -606,37 +609,37 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
     <div class="cover-grid">
       <!-- 1. VATICAN — 좌측 키 큰 칸 (1-3열 × 1-4행) -->
       <div class="cover-cell cover-cell--vat" aria-hidden="true">
-        <img class="cover-bg" src="assets/img/tour-vatican.jpg" alt="" width="900" height="583" fetchpriority="high" decoding="async">
+        <picture><source type="image/webp" srcset="assets/img/tour-vatican.webp"><img class="cover-bg" src="assets/img/tour-vatican.jpg" alt="" width="900" height="583" fetchpriority="high" decoding="async"></picture>
         <span class="cover-label">VATICAN</span>
-        <img class="cc" style="--x:0%;--b:3%;--w:44%;--z:3;--r:-5deg;--dur:6.3s;--del:.2s" src="assets/chars/hist-michelangelo.png" alt="" width="462" height="640">
-        <img class="cc" style="--x:20%;--b:0;--w:62%;--z:5;--dur:5.6s" src="assets/chars/hist-peter.png" alt="" width="469" height="640">
-        <img class="cc" style="--x:60%;--b:3%;--w:40%;--z:4;--r:5deg;--dur:6.8s;--del:.6s" src="assets/chars/hist-raphael.png" alt="" width="441" height="640">
+        <picture><source type="image/webp" srcset="assets/chars/hist-michelangelo.webp"><img class="cc" style="--x:0%;--b:3%;--w:44%;--z:3;--r:-5deg;--dur:6.3s;--del:.2s" src="assets/chars/hist-michelangelo.png" alt="" width="462" height="640"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/hist-peter.webp"><img class="cc" style="--x:20%;--b:0;--w:62%;--z:5;--dur:5.6s" src="assets/chars/hist-peter.png" alt="" width="469" height="640"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/hist-raphael.webp"><img class="cc" style="--x:60%;--b:3%;--w:40%;--z:4;--r:5deg;--dur:6.8s;--del:.6s" src="assets/chars/hist-raphael.png" alt="" width="441" height="640"></picture>
       </div>
       <!-- 2. ROMA 시내 — 상단 넓은 칸 (4-9열 × 1-3행) -->
       <div class="cover-cell cover-cell--city" aria-hidden="true">
-        <img class="cover-bg" src="assets/img/hero-rome.jpg" alt="" width="1920" height="1080" decoding="async">
+        <picture><img class="cover-bg" src="assets/img/hero-rome.jpg" alt="" width="1920" height="1080" decoding="async"></picture>
         <span class="cover-label">ROMA</span>
-        <img class="cc cc--top" style="--x:5%;--t:4%;--w:19%;--z:2;--r:-6deg;--dur:7s" src="assets/illus/pantheon.png" alt="" width="512" height="436">
-        <img class="cc" style="--x:1%;--b:20%;--w:24%;--z:3;--r:-4deg;--dur:6.4s;--del:.3s" src="assets/chars/hist-wolf.png" alt="" width="534" height="640">
-        <img class="cc" style="--x:24%;--b:0;--w:35%;--z:5;--dur:5.8s" src="assets/chars/hist-caesar.png" alt="" width="456" height="640">
-        <img class="cc" style="--x:61%;--b:18%;--w:28%;--z:4;--r:5deg;--dur:6.9s;--del:.7s" src="assets/chars/hist-vittorio.png" alt="" width="487" height="640">
+        <picture><source type="image/webp" srcset="assets/illus/pantheon.webp"><img class="cc cc--top" style="--x:5%;--t:4%;--w:19%;--z:2;--r:-6deg;--dur:7s" src="assets/illus/pantheon.png" alt="" width="512" height="436"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/hist-wolf.webp"><img class="cc" style="--x:1%;--b:20%;--w:24%;--z:3;--r:-4deg;--dur:6.4s;--del:.3s" src="assets/chars/hist-wolf.png" alt="" width="534" height="640"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/hist-caesar.webp"><img class="cc" style="--x:24%;--b:0;--w:35%;--z:5;--dur:5.8s" src="assets/chars/hist-caesar.png" alt="" width="456" height="640"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/hist-vittorio.webp"><img class="cc" style="--x:61%;--b:18%;--w:28%;--z:4;--r:5deg;--dur:6.9s;--del:.7s" src="assets/chars/hist-vittorio.png" alt="" width="487" height="640"></picture>
       </div>
       <!-- 3. GUIDES — 우측 좁고 긴 칸 (10-12열 × 1-4행) -->
       <div class="cover-cell cover-cell--green cover-cell--guides" aria-hidden="true">
         <span class="cover-label">GUIDES</span>
-        <img class="cc cc--top" style="--x:4%;--t:6%;--w:30%;--z:3;--r:-7deg;--dur:6.6s;--del:.4s" src="assets/illus/vespa.png" alt="" width="512" height="512">
-        <img class="cc" style="--x:30%;--b:18%;--w:62%;--z:3;--r:3deg;--dur:6.5s;--del:.9s" src="assets/chars/guide-private.png" alt="" width="485" height="640">
-        <img class="cc" style="--x:-8%;--b:0;--w:78%;--z:5;--r:-4deg;--dur:5.9s" src="assets/chars/guide-vatican.png" alt="" width="540" height="640">
-        <img class="cc" style="--x:16%;--b:0;--w:76%;--z:6;--r:4deg;--dur:6.2s;--del:.5s" src="assets/chars/guide-city.png" alt="" width="636" height="640">
+        <picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img class="cc cc--top" style="--x:4%;--t:6%;--w:30%;--z:3;--r:-7deg;--dur:6.6s;--del:.4s" src="assets/illus/vespa.png" alt="" width="512" height="512"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/guide-private.webp"><img class="cc" style="--x:30%;--b:18%;--w:62%;--z:3;--r:3deg;--dur:6.5s;--del:.9s" src="assets/chars/guide-private.png" alt="" width="485" height="640"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/guide-vatican.webp"><img class="cc" style="--x:-8%;--b:0;--w:78%;--z:5;--r:-4deg;--dur:5.9s" src="assets/chars/guide-vatican.png" alt="" width="540" height="640"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/guide-city.webp"><img class="cc" style="--x:16%;--b:0;--w:76%;--z:6;--r:4deg;--dur:6.2s;--del:.5s" src="assets/chars/guide-city.png" alt="" width="636" height="640"></picture>
       </div>
       <!-- 4. TUSCANY — 하단 중앙 (4-6열 × 4-6행) -->
       <div class="cover-cell cover-cell--tuscany" aria-hidden="true">
-        <img class="cover-bg" src="assets/img/tour-tuscany-bg.png" alt="" width="1536" height="1024" decoding="async">
+        <picture><source type="image/webp" srcset="assets/img/tour-tuscany-bg.webp"><img class="cover-bg" src="assets/img/tour-tuscany-bg.png" alt="" width="1536" height="1024" decoding="async"></picture>
         <span class="cover-label">TUSCANY</span>
-        <img class="cc" style="--x:0%;--b:0;--w:16%;--z:4;--r:-6deg;--dur:6.6s;--del:.3s" src="assets/illus/icon-wine.png" alt="" width="344" height="560">
-        <img class="cc" style="--x:14%;--b:0;--w:54%;--z:6;--dur:5.7s" src="assets/chars/hist-davinci.png" alt="" width="477" height="640">
-        <img class="cc" style="--x:64%;--b:2%;--w:26%;--z:4;--r:4deg;--dur:6.2s;--del:.6s" src="assets/illus/pasta.png" alt="" width="512" height="496">
-        <img class="cc cc--top" style="--x:70%;--t:42%;--w:22%;--z:3;--r:8deg;--dur:7s" src="assets/illus/vespa.png" alt="" width="512" height="512">
+        <picture><source type="image/webp" srcset="assets/illus/icon-wine.webp"><img class="cc" style="--x:0%;--b:0;--w:16%;--z:4;--r:-6deg;--dur:6.6s;--del:.3s" src="assets/illus/icon-wine.png" alt="" width="344" height="560"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/hist-davinci.webp"><img class="cc" style="--x:14%;--b:0;--w:54%;--z:6;--dur:5.7s" src="assets/chars/hist-davinci.png" alt="" width="477" height="640"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/pasta.webp"><img class="cc" style="--x:64%;--b:2%;--w:26%;--z:4;--r:4deg;--dur:6.2s;--del:.6s" src="assets/illus/pasta.png" alt="" width="512" height="496"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img class="cc cc--top" style="--x:70%;--t:42%;--w:22%;--z:3;--r:8deg;--dur:7s" src="assets/illus/vespa.png" alt="" width="512" height="512"></picture>
       </div>
       <!-- 5. 참여 캐릭터 엠블럼 (데스크톱: 겹침) -->
       <div class="cover-emblem">
@@ -653,33 +656,33 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
       <!-- 6. SALON — 하단 좌측 (1-3열 × 5-6행) -->
       <div class="cover-cell cover-cell--cream cover-cell--salon" aria-hidden="true">
         <span class="cover-label">SALON</span>
-        <img class="cc cc--top" style="--x:2%;--t:6%;--w:22%;--z:3;--r:-6deg;--dur:6.7s" src="assets/illus/icon-moka.png" alt="" width="392" height="560">
-        <img class="cc cc--top" style="--x:68%;--t:2%;--w:28%;--z:3;--r:7deg;--dur:6.5s;--del:.8s" src="assets/illus/espresso.png" alt="" width="512" height="512">
-        <img class="cc" style="--x:-4%;--b:0;--w:60%;--z:5;--r:-3deg;--dur:5.8s" src="assets/chars/guide-salon.png" alt="" width="630" height="640">
-        <img class="cc" style="--x:40%;--b:0;--w:44%;--z:6;--r:3deg;--dur:6.3s;--del:.5s" src="assets/chars/hist-dante.png" alt="" width="448" height="640">
+        <picture><source type="image/webp" srcset="assets/illus/icon-moka.webp"><img class="cc cc--top" style="--x:2%;--t:6%;--w:22%;--z:3;--r:-6deg;--dur:6.7s" src="assets/illus/icon-moka.png" alt="" width="392" height="560"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/espresso.webp"><img class="cc cc--top" style="--x:68%;--t:2%;--w:28%;--z:3;--r:7deg;--dur:6.5s;--del:.8s" src="assets/illus/espresso.png" alt="" width="512" height="512"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/guide-salon.webp"><img class="cc" style="--x:-4%;--b:0;--w:60%;--z:5;--r:-3deg;--dur:5.8s" src="assets/chars/guide-salon.png" alt="" width="630" height="640"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/hist-dante.webp"><img class="cc" style="--x:40%;--b:0;--w:44%;--z:6;--r:3deg;--dur:6.3s;--del:.5s" src="assets/chars/hist-dante.png" alt="" width="448" height="640"></picture>
       </div>
       <!-- 7. TRAVELERS — 하단 좁은 칸 (7-8열 × 4-6행) -->
       <div class="cover-cell cover-cell--deep cover-cell--travelers" aria-hidden="true">
         <span class="cover-label">TRAVELERS</span>
-        <img class="cc" style="--x:-6%;--b:0;--w:88%;--z:5;--dur:5.9s" src="assets/chars/traveler-family.png" alt="" width="640" height="481">
-        <img class="cc" style="--x:24%;--b:16%;--w:68%;--z:4;--r:3deg;--dur:6.5s;--del:.4s" src="assets/chars/traveler-couple.png" alt="" width="640" height="486">
+        <picture><source type="image/webp" srcset="assets/chars/traveler-family.webp"><img class="cc" style="--x:-6%;--b:0;--w:88%;--z:5;--dur:5.9s" src="assets/chars/traveler-family.png" alt="" width="640" height="481"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/traveler-couple.webp"><img class="cc" style="--x:24%;--b:16%;--w:68%;--z:4;--r:3deg;--dur:6.5s;--del:.4s" src="assets/chars/traveler-couple.png" alt="" width="640" height="486"></picture>
       </div>
       <!-- 8. NIGHT — 하단 (9-10열 × 4-6행) -->
       <div class="cover-cell cover-cell--night" aria-hidden="true">
-        <img class="cover-bg" src="assets/img/tour-night-bg.png" alt="" width="1536" height="1024" decoding="async">
+        <picture><source type="image/webp" srcset="assets/img/tour-night-bg.webp"><img class="cover-bg" src="assets/img/tour-night-bg.png" alt="" width="1536" height="1024" decoding="async"></picture>
         <span class="cover-label">NIGHT</span>
-        <img class="cc cc--top" style="--x:60%;--t:18%;--w:30%;--z:3;--r:9deg;--dur:6.8s" src="assets/illus/icon-coin.png" alt="" width="560" height="440">
-        <img class="cc" style="--x:-8%;--b:0;--w:78%;--z:5;--r:-3deg;--dur:5.7s" src="assets/chars/hist-oceanus.png" alt="" width="547" height="640">
-        <img class="cc" style="--x:32%;--b:0;--w:64%;--z:6;--r:4deg;--dur:6.4s;--del:.5s" src="assets/chars/guide-night.png" alt="" width="397" height="640">
+        <picture><source type="image/webp" srcset="assets/illus/icon-coin.webp"><img class="cc cc--top" style="--x:60%;--t:18%;--w:30%;--z:3;--r:9deg;--dur:6.8s" src="assets/illus/icon-coin.png" alt="" width="560" height="440"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/hist-oceanus.webp"><img class="cc" style="--x:-8%;--b:0;--w:78%;--z:5;--r:-3deg;--dur:5.7s" src="assets/chars/hist-oceanus.png" alt="" width="547" height="640"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/guide-night.webp"><img class="cc" style="--x:32%;--b:0;--w:64%;--z:6;--r:4deg;--dur:6.4s;--del:.5s" src="assets/chars/guide-night.png" alt="" width="397" height="640"></picture>
       </div>
       <!-- 9. ROMA ICONS — 우하단 작은 칸 (11-12열 × 5-6행) -->
       <div class="cover-cell cover-cell--yellow cover-cell--icons" aria-hidden="true">
         <span class="cover-label">ROMA ICONS</span>
-        <img class="cc cc--top" style="--x:52%;--t:3%;--w:34%;--z:3;--r:6deg;--dur:6.8s" src="assets/illus/pantheon.png" alt="" width="512" height="436">
-        <img class="cc cc--top" style="--x:2%;--t:5%;--w:17%;--z:3;--r:-6deg;--dur:6.5s;--del:.5s" src="assets/illus/gelato.png" alt="" width="247" height="512">
-        <img class="cc cc--top" style="--x:70%;--t:32%;--w:26%;--z:2;--r:-8deg;--dur:7s;--del:.3s" src="assets/illus/croissant.png" alt="" width="512" height="341">
-        <img class="cc" style="--x:0%;--b:0;--w:44%;--z:5;--r:-3deg;--dur:5.7s" src="assets/chars/icon-pieta.png" alt="" width="424" height="560">
-        <img class="cc" style="--x:38%;--b:0;--w:50%;--z:6;--r:3deg;--dur:6.1s;--del:.5s" src="assets/chars/hist-bernini.png" alt="" width="539" height="640">
+        <picture><source type="image/webp" srcset="assets/illus/pantheon.webp"><img class="cc cc--top" style="--x:52%;--t:3%;--w:34%;--z:3;--r:6deg;--dur:6.8s" src="assets/illus/pantheon.png" alt="" width="512" height="436"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/gelato.webp"><img class="cc cc--top" style="--x:2%;--t:5%;--w:17%;--z:3;--r:-6deg;--dur:6.5s;--del:.5s" src="assets/illus/gelato.png" alt="" width="247" height="512"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/croissant.webp"><img class="cc cc--top" style="--x:70%;--t:32%;--w:26%;--z:2;--r:-8deg;--dur:7s;--del:.3s" src="assets/illus/croissant.png" alt="" width="512" height="341"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/icon-pieta.webp"><img class="cc" style="--x:0%;--b:0;--w:44%;--z:5;--r:-3deg;--dur:5.7s" src="assets/chars/icon-pieta.png" alt="" width="424" height="560"></picture>
+        <picture><source type="image/webp" srcset="assets/chars/hist-bernini.webp"><img class="cc" style="--x:38%;--b:0;--w:50%;--z:6;--r:3deg;--dur:6.1s;--del:.5s" src="assets/chars/hist-bernini.png" alt="" width="539" height="640"></picture>
       </div>
     </div>
     <div class="cover-bar">
@@ -708,9 +711,9 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
             <p><strong>사람을 향합니다.</strong> 기술이 발전할수록 더데이트래블이 향하는 곳은 결국 사람입니다. 한 번의 여행이 10년, 20년이 지나도 “야 그날 기억나?” 하고 떠오를 수 있도록, 로마와 바티칸을 함께 걷고 웃으며 ‘같이’의 가치를 전합니다.</p>
           </div>
           <div class="why-side-art" aria-hidden="true">
-            <img src="assets/illus/espresso.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-            <img src="assets/chars/icon-pieta.png" alt="" width="424" height="560" loading="lazy" decoding="async">
-            <img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/illus/espresso.webp"><img src="assets/illus/espresso.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/webp" srcset="assets/chars/icon-pieta.webp"><img src="assets/chars/icon-pieta.png" alt="" width="424" height="560" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/webp" srcset="assets/illus/croissant.webp"><img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async"></picture>
           </div>
         </div>
         <ol class="pillars reveal">
@@ -743,7 +746,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
 
   <!-- ===== 대표 투어: GTA6 감성 오프닝 씬 ===== -->
   <section class="gta" id="tours" aria-labelledby="vatican-title">
-    <div class="gta-bg" aria-hidden="true"><img src="assets/img/tour-vatican.jpg" alt="" width="900" height="583" loading="lazy" decoding="async"></div>
+    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-vatican.webp"><img src="assets/img/tour-vatican.jpg" alt="" width="900" height="583" loading="lazy" decoding="async"></picture></div>
     <div class="wrap gta-inner">
       <div class="gta-top">
         <div>
@@ -775,12 +778,12 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         <span class="gta-word" aria-hidden="true">VATICAN</span>
         <span class="gta-stamp" style="--x:2%;--t:6%;--r:-9deg" aria-hidden="true">ROMA · THE DAY</span>
         <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>01</b>VATICAN</span></div>
-        <figure class="pf" style="--x:0%;--b:0;--w:19%;--z:3;--r:-8deg;--dur:6.4s;--del:.2s"><img src="assets/chars/hist-bernini.png" alt="" width="539" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:13.5%;--b:0;--w:23%;--z:4;--r:-4deg;--dur:5.9s;--del:.5s"><img src="assets/chars/hist-michelangelo.png" alt="" width="462" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:33%;--b:0;--w:31%;--z:7;--dur:5.6s"><img src="assets/chars/hist-peter.png" alt="" width="469" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:58.5%;--b:0;--w:19%;--z:4;--r:5deg;--dur:6.2s;--del:.8s"><img src="assets/chars/hist-raphael.png" alt="" width="441" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:74%;--b:0;--w:18%;--z:5;--r:8deg;--dur:6.8s;--del:.3s"><img src="assets/chars/icon-pieta.png" alt="" width="424" height="560" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:81%;--b:2%;--w:16%;--z:6;--r:3deg;--dur:5.4s;--del:.6s"><img src="assets/chars/guide-vatican.png" alt="" width="540" height="640" loading="lazy" decoding="async"></figure>
+        <figure class="pf" style="--x:0%;--b:0;--w:19%;--z:3;--r:-8deg;--dur:6.4s;--del:.2s"><picture><source type="image/webp" srcset="assets/chars/hist-bernini.webp"><img src="assets/chars/hist-bernini.png" alt="" width="539" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:13.5%;--b:0;--w:23%;--z:4;--r:-4deg;--dur:5.9s;--del:.5s"><picture><source type="image/webp" srcset="assets/chars/hist-michelangelo.webp"><img src="assets/chars/hist-michelangelo.png" alt="" width="462" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:33%;--b:0;--w:31%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-peter.webp"><img src="assets/chars/hist-peter.png" alt="" width="469" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:58.5%;--b:0;--w:19%;--z:4;--r:5deg;--dur:6.2s;--del:.8s"><picture><source type="image/webp" srcset="assets/chars/hist-raphael.webp"><img src="assets/chars/hist-raphael.png" alt="" width="441" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:74%;--b:0;--w:18%;--z:5;--r:8deg;--dur:6.8s;--del:.3s"><picture><source type="image/webp" srcset="assets/chars/icon-pieta.webp"><img src="assets/chars/icon-pieta.png" alt="" width="424" height="560" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:81%;--b:2%;--w:16%;--z:6;--r:3deg;--dur:5.4s;--del:.6s"><picture><source type="image/webp" srcset="assets/chars/guide-vatican.webp"><img src="assets/chars/guide-vatican.png" alt="" width="540" height="640" loading="lazy" decoding="async"></picture></figure>
       </div>
       <ul class="gta-names" aria-label="바티칸 오프닝 씬 출연 캐릭터">
         <li>베르니니 <span>“성 베드로 광장을 조각했지”</span></li>
@@ -793,7 +796,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
   </section>
 
   <section class="gta gta--city" id="city" aria-labelledby="city-title">
-    <div class="gta-bg" aria-hidden="true"><img src="assets/img/hero-rome.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+    <div class="gta-bg" aria-hidden="true"><picture><img src="assets/img/hero-rome.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture></div>
     <div class="wrap gta-inner">
       <div class="gta-top">
         <div>
@@ -825,12 +828,12 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         <span class="gta-word" aria-hidden="true">ROMA</span>
         <span class="gta-stamp" style="--x:21%;--t:3%;--r:-9deg" aria-hidden="true">ROMA · THE DAY</span>
         <div class="gta-seal" style="--t:4%;--r:8deg" aria-hidden="true"><span><b>02</b>ROMA</span></div>
-        <figure class="pf pf--top" style="--x:4%;--t:3%;--w:15%;--z:2;--r:-8deg;--dur:6.9s"><img src="assets/illus/pantheon.png" alt="" width="512" height="436" loading="lazy" decoding="async"></figure>
-        <figure class="pf pf--top" style="--x:66%;--t:5%;--w:17%;--z:2;--r:6deg;--dur:6.6s;--del:.4s"><img src="assets/illus/colosseum.png" alt="" width="512" height="360" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:0%;--b:0;--w:25%;--z:4;--r:-6deg;--dur:6.4s;--del:.2s"><img src="assets/chars/hist-wolf.png" alt="" width="534" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:26%;--b:0;--w:33%;--z:7;--dur:5.6s"><img src="assets/chars/hist-caesar.png" alt="" width="456" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:57%;--b:0;--w:17%;--z:5;--r:5deg;--dur:6.2s;--del:.8s"><img src="assets/chars/hist-vittorio.png" alt="" width="487" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:72%;--b:0;--w:24%;--z:6;--r:3deg;--dur:5.8s;--del:.5s"><img src="assets/chars/guide-city.png" alt="" width="636" height="640" loading="lazy" decoding="async"></figure>
+        <figure class="pf pf--top" style="--x:4%;--t:3%;--w:15%;--z:2;--r:-8deg;--dur:6.9s"><picture><source type="image/webp" srcset="assets/illus/pantheon.webp"><img src="assets/illus/pantheon.png" alt="" width="512" height="436" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf pf--top" style="--x:66%;--t:5%;--w:17%;--z:2;--r:6deg;--dur:6.6s;--del:.4s"><picture><source type="image/webp" srcset="assets/illus/colosseum.webp"><img src="assets/illus/colosseum.png" alt="" width="512" height="360" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:0%;--b:0;--w:25%;--z:4;--r:-6deg;--dur:6.4s;--del:.2s"><picture><source type="image/webp" srcset="assets/chars/hist-wolf.webp"><img src="assets/chars/hist-wolf.png" alt="" width="534" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:26%;--b:0;--w:33%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-caesar.webp"><img src="assets/chars/hist-caesar.png" alt="" width="456" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:57%;--b:0;--w:17%;--z:5;--r:5deg;--dur:6.2s;--del:.8s"><picture><source type="image/webp" srcset="assets/chars/hist-vittorio.webp"><img src="assets/chars/hist-vittorio.png" alt="" width="487" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:72%;--b:0;--w:24%;--z:6;--r:3deg;--dur:5.8s;--del:.5s"><picture><source type="image/webp" srcset="assets/chars/guide-city.webp"><img src="assets/chars/guide-city.png" alt="" width="636" height="640" loading="lazy" decoding="async"></picture></figure>
       </div>
       <ul class="gta-names" aria-label="시내 오프닝 씬 출연 캐릭터">
         <li>율리우스 카이사르 <span>“내 포로 로마노에 온 걸 환영하네!”</span></li>
@@ -841,7 +844,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
   </section>
 
   <section class="gta gta--night" id="night" aria-labelledby="night-title">
-    <div class="gta-bg" aria-hidden="true"><img src="assets/img/tour-night-bg.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-night-bg.webp"><img src="assets/img/tour-night-bg.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
     <div class="wrap gta-inner">
       <div class="gta-top">
         <div>
@@ -870,11 +873,11 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         <span class="gta-word" aria-hidden="true">NIGHT</span>
         <span class="gta-stamp" style="--x:2%;--t:6%;--r:-9deg" aria-hidden="true">ROMA · THE DAY</span>
         <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>03</b>NIGHT</span></div>
-        <figure class="pf" style="--x:1%;--b:2%;--w:8%;--z:3;--r:-8deg;--dur:6.8s"><img src="assets/illus/gelato.png" alt="" width="247" height="512" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:11%;--b:0;--w:22%;--z:6;--r:-4deg;--dur:5.9s;--del:.4s"><img src="assets/chars/guide-night.png" alt="" width="397" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:32%;--b:0;--w:31%;--z:7;--dur:5.6s"><img src="assets/chars/hist-oceanus.png" alt="" width="547" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:60%;--b:0;--w:27%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><img src="assets/chars/traveler-couple.png" alt="" width="640" height="486" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:86%;--b:22%;--w:13%;--z:4;--r:10deg;--dur:6.7s;--del:.3s"><img src="assets/illus/icon-coin.png" alt="" width="560" height="440" loading="lazy" decoding="async"></figure>
+        <figure class="pf" style="--x:1%;--b:2%;--w:8%;--z:3;--r:-8deg;--dur:6.8s"><picture><source type="image/webp" srcset="assets/illus/gelato.webp"><img src="assets/illus/gelato.png" alt="" width="247" height="512" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:11%;--b:0;--w:22%;--z:6;--r:-4deg;--dur:5.9s;--del:.4s"><picture><source type="image/webp" srcset="assets/chars/guide-night.webp"><img src="assets/chars/guide-night.png" alt="" width="397" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:32%;--b:0;--w:31%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-oceanus.webp"><img src="assets/chars/hist-oceanus.png" alt="" width="547" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:60%;--b:0;--w:27%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><picture><source type="image/webp" srcset="assets/chars/traveler-couple.webp"><img src="assets/chars/traveler-couple.png" alt="" width="640" height="486" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:86%;--b:22%;--w:13%;--z:4;--r:10deg;--dur:6.7s;--del:.3s"><picture><source type="image/webp" srcset="assets/illus/icon-coin.webp"><img src="assets/illus/icon-coin.png" alt="" width="560" height="440" loading="lazy" decoding="async"></picture></figure>
       </div>
       <ul class="gta-names" aria-label="야경 오프닝 씬 출연 캐릭터">
         <li>오세아누스 <span>“동전 하나, 로마로 돌아오길”</span></li>
@@ -887,7 +890,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
   </section>
 
   <section class="gta gta--salon" id="salon" aria-labelledby="salon-title">
-    <div class="gta-bg" aria-hidden="true"><img src="assets/img/tour-salon.jpg" alt="" width="1100" height="1375" loading="lazy" decoding="async"></div>
+    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-salon.webp"><img src="assets/img/tour-salon.jpg" alt="" width="1100" height="1375" loading="lazy" decoding="async"></picture></div>
     <div class="wrap gta-inner">
       <div class="gta-top">
         <div>
@@ -916,12 +919,12 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         <span class="gta-word" aria-hidden="true">SALON</span>
         <span class="gta-stamp" style="--x:2%;--t:6%;--r:-8deg" aria-hidden="true">ROMA · THE DAY</span>
         <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>04</b>SALON</span></div>
-        <figure class="pf" style="--x:1%;--b:6%;--w:9%;--z:3;--r:-8deg;--dur:6.9s"><img src="assets/illus/icon-moka.png" alt="" width="392" height="560" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:7%;--b:0;--w:23%;--z:5;--r:-3deg;--dur:5.9s;--del:.3s"><img src="assets/chars/guide-salon.png" alt="" width="630" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:33%;--b:0;--w:24%;--z:7;--dur:5.6s"><img src="assets/chars/hist-dante.png" alt="" width="448" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:55%;--b:0;--w:28%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><img src="assets/chars/traveler-couple.png" alt="" width="640" height="486" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:76%;--b:28%;--w:15%;--z:3;--r:-6deg;--dur:6.6s;--del:.2s"><img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:86%;--b:0;--w:12%;--z:4;--r:8deg;--dur:6.8s;--del:.5s"><img src="assets/illus/espresso.png" alt="" width="512" height="512" loading="lazy" decoding="async"></figure>
+        <figure class="pf" style="--x:1%;--b:6%;--w:9%;--z:3;--r:-8deg;--dur:6.9s"><picture><source type="image/webp" srcset="assets/illus/icon-moka.webp"><img src="assets/illus/icon-moka.png" alt="" width="392" height="560" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:7%;--b:0;--w:23%;--z:5;--r:-3deg;--dur:5.9s;--del:.3s"><picture><source type="image/webp" srcset="assets/chars/guide-salon.webp"><img src="assets/chars/guide-salon.png" alt="" width="630" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:33%;--b:0;--w:24%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-dante.webp"><img src="assets/chars/hist-dante.png" alt="" width="448" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:55%;--b:0;--w:28%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><picture><source type="image/webp" srcset="assets/chars/traveler-couple.webp"><img src="assets/chars/traveler-couple.png" alt="" width="640" height="486" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:76%;--b:28%;--w:15%;--z:3;--r:-6deg;--dur:6.6s;--del:.2s"><picture><source type="image/webp" srcset="assets/illus/croissant.webp"><img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:86%;--b:0;--w:12%;--z:4;--r:8deg;--dur:6.8s;--del:.5s"><picture><source type="image/webp" srcset="assets/illus/espresso.webp"><img src="assets/illus/espresso.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture></figure>
       </div>
       <ul class="gta-names" aria-label="살롱 오프닝 씬 출연 캐릭터">
         <li>살롱 가이드 <span>“콜로세움 뷰에서 한 잔 어때요?”</span></li>
@@ -935,7 +938,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
   </section>
 
   <section class="gta gta--private" id="private" aria-labelledby="private-title">
-    <div class="gta-bg" aria-hidden="true"><img src="assets/img/tour-private.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async"></div>
+    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-private.webp"><img src="assets/img/tour-private.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async"></picture></div>
     <div class="wrap gta-inner">
       <div class="gta-top">
         <div>
@@ -964,11 +967,11 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         <span class="gta-word" aria-hidden="true">PRIVATE</span>
         <span class="gta-stamp" style="--x:2%;--t:6%;--r:-8deg" aria-hidden="true">ROMA · THE DAY</span>
         <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>05</b>PRIVATE</span></div>
-        <figure class="pf" style="--x:1%;--b:6%;--w:12%;--z:3;--r:-8deg;--dur:6.9s"><img src="assets/illus/vespa.png" alt="" width="512" height="512" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:8%;--b:0;--w:29%;--z:5;--r:-3deg;--dur:5.9s;--del:.3s"><img src="assets/chars/traveler-family.png" alt="" width="640" height="481" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:33%;--b:0;--w:26%;--z:7;--dur:5.6s"><img src="assets/chars/guide-private.png" alt="" width="485" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:56%;--b:0;--w:25%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><img src="assets/chars/traveler-senior.png" alt="" width="640" height="520" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:84%;--b:12%;--w:13%;--z:4;--r:10deg;--dur:6.7s;--del:.2s"><img src="assets/illus/stamp.png" alt="" width="512" height="512" loading="lazy" decoding="async"></figure>
+        <figure class="pf" style="--x:1%;--b:6%;--w:12%;--z:3;--r:-8deg;--dur:6.9s"><picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img src="assets/illus/vespa.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:8%;--b:0;--w:29%;--z:5;--r:-3deg;--dur:5.9s;--del:.3s"><picture><source type="image/webp" srcset="assets/chars/traveler-family.webp"><img src="assets/chars/traveler-family.png" alt="" width="640" height="481" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:33%;--b:0;--w:26%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/guide-private.webp"><img src="assets/chars/guide-private.png" alt="" width="485" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:56%;--b:0;--w:25%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><picture><source type="image/webp" srcset="assets/chars/traveler-senior.webp"><img src="assets/chars/traveler-senior.png" alt="" width="640" height="520" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:84%;--b:12%;--w:13%;--z:4;--r:10deg;--dur:6.7s;--del:.2s"><picture><source type="image/webp" srcset="assets/illus/stamp.webp"><img src="assets/illus/stamp.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture></figure>
       </div>
       <ul class="gta-names" aria-label="프라이빗 오프닝 씬 출연 캐릭터">
         <li>프라이빗 가이드 <span>“오늘 하루는 우리 팀만의 것”</span></li>
@@ -980,7 +983,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
   </section>
 
   <section class="gta gta--tuscany" id="tuscany" aria-labelledby="tuscany-title">
-    <div class="gta-bg" aria-hidden="true"><img src="assets/img/tour-tuscany-bg.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+    <div class="gta-bg" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/tour-tuscany-bg.webp"><img src="assets/img/tour-tuscany-bg.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
     <div class="wrap gta-inner">
       <div class="gta-top">
         <div>
@@ -1009,10 +1012,10 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         <span class="gta-word" aria-hidden="true">TUSCANY</span>
         <span class="gta-stamp" style="--x:2%;--t:6%;--r:-8deg" aria-hidden="true">ROMA · THE DAY</span>
         <div class="gta-seal" style="--t:4%;--r:9deg" aria-hidden="true"><span><b>06</b>TUSCANY</span></div>
-        <figure class="pf" style="--x:2%;--b:0;--w:14%;--z:4;--r:-6deg;--dur:6.6s;--del:.3s"><img src="assets/illus/icon-wine.png" alt="" width="344" height="560" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:30%;--b:0;--w:27%;--z:7;--dur:5.6s"><img src="assets/chars/hist-davinci.png" alt="" width="477" height="640" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:56%;--b:0;--w:21%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><img src="assets/illus/pasta.png" alt="" width="512" height="496" loading="lazy" decoding="async"></figure>
-        <figure class="pf" style="--x:74%;--b:6%;--w:20%;--z:4;--r:6deg;--dur:6.7s;--del:.2s"><img src="assets/illus/vespa.png" alt="" width="512" height="512" loading="lazy" decoding="async"></figure>
+        <figure class="pf" style="--x:2%;--b:0;--w:14%;--z:4;--r:-6deg;--dur:6.6s;--del:.3s"><picture><source type="image/webp" srcset="assets/illus/icon-wine.webp"><img src="assets/illus/icon-wine.png" alt="" width="344" height="560" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:30%;--b:0;--w:27%;--z:7;--dur:5.6s"><picture><source type="image/webp" srcset="assets/chars/hist-davinci.webp"><img src="assets/chars/hist-davinci.png" alt="" width="477" height="640" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:56%;--b:0;--w:21%;--z:5;--r:4deg;--dur:6.3s;--del:.7s"><picture><source type="image/webp" srcset="assets/illus/pasta.webp"><img src="assets/illus/pasta.png" alt="" width="512" height="496" loading="lazy" decoding="async"></picture></figure>
+        <figure class="pf" style="--x:74%;--b:6%;--w:20%;--z:4;--r:6deg;--dur:6.7s;--del:.2s"><picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img src="assets/illus/vespa.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture></figure>
       </div>
       <ul class="gta-names" aria-label="토스카나 오프닝 씬 출연 캐릭터">
         <li>레오나르도 다빈치 <span>“빈치에서 태어난 천재, 내 고향이야”</span></li>
@@ -1072,10 +1075,10 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
       </ul>
 
       <div class="guide-stickers" aria-hidden="true">
-        <img src="assets/illus/pasta.png" alt="" width="512" height="496" loading="lazy" decoding="async">
-        <img src="assets/illus/pantheon.png" alt="" width="512" height="436" loading="lazy" decoding="async">
-        <img src="assets/illus/colosseum.png" alt="" width="512" height="360" loading="lazy" decoding="async">
-        <img src="assets/illus/vespa.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+        <picture><source type="image/webp" srcset="assets/illus/pasta.webp"><img src="assets/illus/pasta.png" alt="" width="512" height="496" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/pantheon.webp"><img src="assets/illus/pantheon.png" alt="" width="512" height="436" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/colosseum.webp"><img src="assets/illus/colosseum.png" alt="" width="512" height="360" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/vespa.webp"><img src="assets/illus/vespa.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture>
       </div>
 
       <p class="footnote">그 밖에 기업·방송·의전 통역, 촬영 지원, 맞춤 기획은 카카오톡 채널로 문의해 주세요.</p>
@@ -1131,7 +1134,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
       <ul class="celeb-wall">
         <li class="reveal">
           <figure>
-            <img src="assets/img/celeb_cardinal_you.png" alt="유흥식 라자로 추기경과 바티칸 집무실에서 함께한 모습" width="945" height="887" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/img/celeb_cardinal_you.webp"><img src="assets/img/celeb_cardinal_you.png" alt="유흥식 라자로 추기경과 바티칸 집무실에서 함께한 모습" width="945" height="887" loading="lazy" decoding="async"></picture>
             <figcaption>
               <strong>유흥식 라자로 추기경</strong>
               <span>바티칸 성직자성 장관</span>
@@ -1141,7 +1144,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         </li>
         <li class="reveal">
           <figure>
-            <img src="assets/img/celeb_jinyoung.png" alt="갓세븐 박진영과 로마 정원에서 함께한 모습" width="945" height="945" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/img/celeb_jinyoung.webp"><img src="assets/img/celeb_jinyoung.png" alt="갓세븐 박진영과 로마 정원에서 함께한 모습" width="945" height="945" loading="lazy" decoding="async"></picture>
             <figcaption>
               <strong>박진영 (갓세븐)</strong>
               <span>바티칸 투어 동행</span>
@@ -1151,7 +1154,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         </li>
         <li class="reveal">
           <figure>
-            <img src="assets/img/celeb_kohyunjung.png" alt="배우 고현정과 로마 콜로세움을 배경으로 함께한 모습" width="709" height="945" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/img/celeb_kohyunjung.webp"><img src="assets/img/celeb_kohyunjung.png" alt="배우 고현정과 로마 콜로세움을 배경으로 함께한 모습" width="709" height="945" loading="lazy" decoding="async"></picture>
             <figcaption>
               <strong>배우 고현정</strong>
               <span>로마 프라이빗 일정</span>
@@ -1161,7 +1164,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         </li>
         <li class="reveal">
           <figure>
-            <img src="assets/img/celeb_gongyoo.png" alt="배우 공유와 피렌체 한국영화제에서 함께한 모습" width="945" height="945" loading="lazy" decoding="async">
+            <picture><source type="image/webp" srcset="assets/img/celeb_gongyoo.webp"><img src="assets/img/celeb_gongyoo.png" alt="배우 공유와 피렌체 한국영화제에서 함께한 모습" width="945" height="945" loading="lazy" decoding="async"></picture>
             <figcaption>
               <strong>배우 공유</strong>
               <span>피렌체 한국영화제 · 광고 촬영 인연</span>
@@ -1175,7 +1178,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
 
   <!-- ===== 정기 나눔 ===== -->
   <section class="section giving" id="giving" aria-labelledby="giving-title">
-    <img class="giving-stamp" src="assets/illus/stamp.png" alt="" aria-hidden="true" width="512" height="512" loading="lazy" decoding="async">
+    <picture><source type="image/webp" srcset="assets/illus/stamp.webp"><img class="giving-stamp" src="assets/illus/stamp.png" alt="" aria-hidden="true" width="512" height="512" loading="lazy" decoding="async"></picture>
     <div class="wrap">
       <div class="giving-top reveal">
         <div class="sec-head">
@@ -1209,11 +1212,11 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
 
       <div class="giving-photos">
         <figure class="reveal">
-          <img src="assets/img/donation_kyungdongwon.png" alt="경동원 아동물품 후원 전달 현장" width="945" height="707" loading="lazy" decoding="async">
+          <picture><source type="image/webp" srcset="assets/img/donation_kyungdongwon.webp"><img src="assets/img/donation_kyungdongwon.png" alt="경동원 아동물품 후원 전달 현장" width="945" height="707" loading="lazy" decoding="async"></picture>
           <figcaption><strong>사회복지법인 경동원</strong> 한국 방문길에 직접 찾아뵙고 아이들을 위한 물품을 전달하던 날</figcaption>
         </figure>
         <figure class="reveal">
-          <img src="assets/img/donation_leukemia.png" alt="한국백혈병소아암협회 사랑의 기부금 전달 현장" width="945" height="707" loading="lazy" decoding="async">
+          <picture><source type="image/webp" srcset="assets/img/donation_leukemia.webp"><img src="assets/img/donation_leukemia.png" alt="한국백혈병소아암협회 사랑의 기부금 전달 현장" width="945" height="707" loading="lazy" decoding="async"></picture>
           <figcaption><strong>한국백혈병소아암협회</strong> 소아암 어린이와 가족들을 위한 사랑의 기부금·물품 전달 현장</figcaption>
         </figure>
         <figure class="reveal giving-placeholder">
@@ -1281,15 +1284,15 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
 
       <div class="travelers-strip" aria-label="장식용 여행객 캐릭터 일러스트">
         <figure>
-          <img src="assets/chars/traveler-family.png" alt="" width="640" height="481" loading="lazy" decoding="async">
+          <picture><source type="image/webp" srcset="assets/chars/traveler-family.webp"><img src="assets/chars/traveler-family.png" alt="" width="640" height="481" loading="lazy" decoding="async"></picture>
           <figcaption><strong>가족 여행객</strong>아이 셋과 함께, 프라이빗</figcaption>
         </figure>
         <figure>
-          <img src="assets/chars/traveler-couple.png" alt="" width="640" height="486" loading="lazy" decoding="async">
+          <picture><source type="image/webp" srcset="assets/chars/traveler-couple.webp"><img src="assets/chars/traveler-couple.png" alt="" width="640" height="486" loading="lazy" decoding="async"></picture>
           <figcaption><strong>커플 여행객</strong>카메라 들고 야경 한 바퀴</figcaption>
         </figure>
         <figure>
-          <img src="assets/chars/traveler-senior.png" alt="" width="640" height="520" loading="lazy" decoding="async">
+          <picture><source type="image/webp" srcset="assets/chars/traveler-senior.webp"><img src="assets/chars/traveler-senior.png" alt="" width="640" height="520" loading="lazy" decoding="async"></picture>
           <figcaption><strong>부부 여행객</strong>여유롭게, 바티칸과 시내</figcaption>
         </figure>
       </div>
@@ -1388,10 +1391,10 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
       </div>
 
       <div class="guide-stickers" aria-hidden="true">
-        <img src="assets/illus/espresso.png" alt="" width="512" height="512" loading="lazy" decoding="async">
-        <img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async">
-        <img src="assets/illus/gelato.png" alt="" width="247" height="512" loading="lazy" decoding="async">
-        <img src="assets/illus/pasta.png" alt="" width="512" height="496" loading="lazy" decoding="async">
+        <picture><source type="image/webp" srcset="assets/illus/espresso.webp"><img src="assets/illus/espresso.png" alt="" width="512" height="512" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/croissant.webp"><img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/gelato.webp"><img src="assets/illus/gelato.png" alt="" width="247" height="512" loading="lazy" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="assets/illus/pasta.webp"><img src="assets/illus/pasta.png" alt="" width="512" height="496" loading="lazy" decoding="async"></picture>
       </div>
     </div>
   </section>
@@ -1485,7 +1488,7 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
     <div class="wrap contact-grid">
       <div class="contact-main reveal">
         <div class="contact-greet">
-          <img src="assets/illus/guide-jieun.png" alt="손 흔드는 이지은 가이드 캐릭터" width="512" height="512" loading="lazy" decoding="async">
+          <picture><source type="image/webp" srcset="assets/illus/guide-jieun.webp"><img src="assets/illus/guide-jieun.png" alt="손 흔드는 이지은 가이드 캐릭터" width="512" height="512" loading="lazy" decoding="async"></picture>
           <p class="greet-bubble">로마에서 <em>반갑게</em><br>맞아드릴게요!</p>
         </div>
         <h2 id="contact-title">여행의 시작은<br>한 줄의 <em>문의</em>입니다.</h2>
