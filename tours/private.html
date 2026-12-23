@@ -62,7 +62,15 @@
     </div>
   </section>
 
-  <section class="section section--paper">
+  <div class="tour-sections" id="tour-sections">
+    <div class="section-tabs">
+      <div class="wrap section-tabs-inner" role="tablist" aria-label="투어 상세 섹션">
+      <button type="button" class="section-tab is-active" role="tab" id="tab-intro" data-tab="intro" aria-controls="panel-intro" aria-selected="true" tabindex="0"><span class="tab-no">01</span>소개 · 포스터</button>
+      <button type="button" class="section-tab" role="tab" id="tab-price" data-tab="price" aria-controls="panel-price" aria-selected="false" tabindex="-1"><span class="tab-no">02</span>요금 · 신청</button>
+      </div>
+    </div>
+    <div class="tab-panels">
+    <section class="tab-panel tab-panel--paper is-active" id="panel-intro" role="tabpanel" aria-labelledby="tab-intro" tabindex="0">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="kicker">Private · Custom</p>
@@ -87,10 +95,8 @@
         <span>프라이빗 가이드 — “오늘 하루는 우리 팀만의 것”</span><span>가족 여행객 — “아이 셋과 함께, 우리 속도로”</span><span>부부 여행객 — “여유롭게, 바티칸과 시내”</span><span>로마 스탬프 — “여권에 찍히는 그날의 기억”</span>
       </div>
     </div>
-  </section>
-
-
-  <section class="section">
+    </section>
+    <section class="tab-panel" id="panel-price" role="tabpanel" aria-labelledby="tab-price" tabindex="0" hidden>
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="kicker">Private Info</p>
@@ -117,8 +123,9 @@
         <a class="btn btn--yellow btn--lg" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
       </div>
     </div>
-  </section>
-
+    </section>
+    </div>
+  </div>
 
   <section class="section section--paper" aria-labelledby="others-title">
     <div class="wrap">
@@ -201,6 +208,97 @@
     }
     bf.addEventListener("click", function () { pick(true); });
     bw.addEventListener("click", function () { pick(false); });
+  }
+
+  /* v8.1: 섹션 탭 — 누른 탭의 패널 한 장만 보이게 */
+  var tablist = document.querySelector(".section-tabs-inner");
+  if (tablist) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute("aria-controls")); });
+    var hdr = document.querySelector(".site-header");
+    var sectionRoot = document.getElementById("tour-sections");
+
+    function headerH() { return hdr ? hdr.offsetHeight : 0; }
+    function syncHeaderVar() {
+      document.documentElement.style.setProperty("--hdrH", headerH() + "px");
+    }
+    syncHeaderVar();
+    window.addEventListener("resize", syncHeaderVar);
+
+    function scrollToSections() {
+      if (!sectionRoot) return;
+      var top = sectionRoot.getBoundingClientRect().top + window.pageYOffset - headerH();
+      if (Math.abs(window.pageYOffset - top) > 2) {
+        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    }
+
+    function centerTab(tab) {
+      var sr = tablist.getBoundingClientRect();
+      var tr = tab.getBoundingClientRect();
+      if (tr.left < sr.left || tr.right > sr.right) {
+        tablist.scrollLeft += (tr.left - sr.left) - (sr.width - tr.width) / 2;
+      }
+    }
+
+    function activate(idx, opts) {
+      opts = opts || {};
+      tabs.forEach(function (tab, i) {
+        var on = i === idx;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.setAttribute("tabindex", on ? "0" : "-1");
+        tab.classList.toggle("is-active", on);
+        if (panels[i]) {
+          var wasHidden = panels[i].hidden;
+          panels[i].hidden = !on;
+          panels[i].classList.toggle("is-active", on);
+          if (on && wasHidden) {
+            /* 탭을 눌러 새로 열린 패널은 바로 보이게 (IO 미동작 대비) */
+            setTimeout(function () {
+              panels[i].querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+            }, 0);
+          }
+        }
+      });
+      if (opts.center) centerTab(tabs[idx]);
+      if (opts.hash) {
+        try { history.replaceState(null, "", "#" + tabs[idx].getAttribute("data-tab")); }
+        catch (err) { location.hash = tabs[idx].getAttribute("data-tab"); }
+      }
+      if (opts.scroll) scrollToSections();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { activate(i, { scroll: true, hash: true, center: true }); });
+      tab.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = tabs.length - 1;
+        if (n !== null) {
+          e.preventDefault();
+          tabs[n].focus();
+          activate(n, { hash: true, center: true });
+        }
+      });
+    });
+
+    function fromHash(scroll) {
+      var h = decodeURIComponent((location.hash || "").replace(/^#/, "")).toLowerCase();
+      if (!h) return false;
+      var idx = -1;
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].getAttribute("data-tab") === h) { idx = i; break; }
+      }
+      if (idx < 0) return false;
+      activate(idx, { center: true });
+      if (scroll) setTimeout(scrollToSections, 80);
+      return true;
+    }
+
+    if (!fromHash(true)) activate(0, {});
+    window.addEventListener("hashchange", function () { fromHash(true); });
   }
 })();
 </script>

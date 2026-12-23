@@ -63,7 +63,18 @@
     </div>
   </section>
 
-  <section class="section section--paper">
+  <div class="tour-sections" id="tour-sections">
+    <div class="section-tabs">
+      <div class="wrap section-tabs-inner" role="tablist" aria-label="투어 상세 섹션">
+      <button type="button" class="section-tab is-active" role="tab" id="tab-intro" data-tab="intro" aria-controls="panel-intro" aria-selected="true" tabindex="0"><span class="tab-no">01</span>소개 · 포스터</button>
+      <button type="button" class="section-tab" role="tab" id="tab-course" data-tab="course" aria-controls="panel-course" aria-selected="false" tabindex="-1"><span class="tab-no">02</span>코스 · 일정</button>
+      <button type="button" class="section-tab" role="tab" id="tab-price" data-tab="price" aria-controls="panel-price" aria-selected="false" tabindex="-1"><span class="tab-no">03</span>요금 · 포함</button>
+      <button type="button" class="section-tab" role="tab" id="tab-meeting" data-tab="meeting" aria-controls="panel-meeting" aria-selected="false" tabindex="-1"><span class="tab-no">04</span>미팅 · 안내</button>
+      <button type="button" class="section-tab" role="tab" id="tab-faq" data-tab="faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1"><span class="tab-no">05</span>FAQ</button>
+      </div>
+    </div>
+    <div class="tab-panels">
+    <section class="tab-panel tab-panel--paper is-active" id="panel-intro" role="tabpanel" aria-labelledby="tab-intro" tabindex="0">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="kicker">Vatican · Michelangelo</p>
@@ -100,10 +111,8 @@
         <span>베르니니 — “성 베드로 광장을 조각했지”</span><span>미켈란젤로 — “천장화도, 돔도 내 작품!”</span><span>성 베드로 — “광장 열쇠는 여기!”</span><span>라파엘로 — “아테네 학당, 들어봐”</span><span>피에타 — “조용히, 함께”</span>
       </div>
     </div>
-  </section>
-
-
-  <section class="section">
+    </section>
+    <section class="tab-panel" id="panel-course" role="tabpanel" aria-labelledby="tab-course" tabindex="0" hidden>
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="kicker">Course</p>
@@ -130,13 +139,12 @@
       </div>
       <p class="block-note reveal">2025년 3월부터 성 베드로 대성당 연결 출구가 유료·예약제로 바뀌어, 박물관 안에서 성당 설명을 모두 마친 후 투어가 종료됩니다. 성당 입장은 사전 예약(유료) 또는 현장 대기(무료)로, 원하시는 시간에 개별 관람하시길 추천드립니다.</p>
     </div>
-  </section>
-
-  <section class="section section--paper" id="price">
+    </section>
+    <section class="tab-panel" id="panel-price" role="tabpanel" aria-labelledby="tab-price" tabindex="0" hidden>
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="kicker">Meeting & Price</p>
-        <h2>만남과 요금, <span class="hl">투명하게</span> 알려드립니다</h2>
+        <p class="kicker">Price</p>
+        <h2>요금과 포함 내역, <span class="hl">투명하게</span> 알려드립니다</h2>
         <p>입장 방식은 두 가지 중 선택하실 수 있어요. 버튼을 눌러 비교해 보세요.</p>
       </div>
       <div class="seg" role="group" aria-label="입장 방식 선택">
@@ -168,16 +176,34 @@
         <p class="note">티켓비는 유로 현금으로 준비해 주세요. 카드 결제는 불가합니다. 가이드가 동전을 많이 갖고 있지 않아, 가급적 동전까지 맞춰 챙겨 오시길 부탁드립니다.</p>
       </div>
 
+      <div class="info-box reveal" style="margin-top:22px;max-width:860px">
+        <h3>포함 · 불포함</h3>
+        <ul>
+          <li>포함: 지식 가이드 투어, 로컬 가이드 비용</li>
+          <li>불포함: 바티칸 박물관 티켓비 (위 안내 참조)</li>
+          <li>수신기는 바티칸 규정상 1인 1개 사용이 원칙입니다</li>
+        </ul>
+      </div>
+    </div>
+    </section>
+    <section class="tab-panel" id="panel-meeting" role="tabpanel" aria-labelledby="tab-meeting" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Meeting</p>
+        <h2>어디서 만나고, <span class="hl">어떻게 모일까요</span></h2>
+        <p>미팅 장소와 시간 안내입니다. 정확한 미팅 시간은 투어 전날 카카오톡 단톡방으로 다시 알려드립니다.</p>
+      </div>
       <div class="info-grid">
         <div class="info-box reveal">
           <h3>여기에서 모여요</h3>
           <p>Ottaviano 지하철역(로마 지하철 A선) 왼쪽 방향 오른쪽 출구, <strong>‘OKAIDI’ 아동복 매장 앞</strong>에서 초록색 <strong>The day</strong> 깃발을 찾으세요.</p>
         </div>
         <div class="info-box reveal">
-          <h3>포함 · 불포함</h3>
+          <h3>미팅 시간 · 준비</h3>
           <ul>
-            <li>포함: 지식 가이드 투어, 로컬 가이드 비용</li>
-            <li>불포함: 바티칸 박물관 티켓비 (위 안내 참조)</li>
+            <li>패스트트랙: 입장 8시 / 9시 / 10시 중 임의 배정 · 미팅은 입장 20분 전</li>
+            <li>비예약: 오전 6시 15분 미팅 · 당일 현장 발권</li>
+            <li>정확한 시간은 투어 전날 카카오톡 단톡방으로 안내드립니다</li>
             <li>수신기는 바티칸 규정상 1인 1개 사용이 원칙입니다</li>
           </ul>
         </div>
@@ -188,9 +214,8 @@
         <a class="btn btn--yellow btn--lg" href="https://pf.kakao.com/_ZgWxls" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
       </div>
     </div>
-  </section>
-
-  <section class="section">
+    </section>
+    <section class="tab-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" tabindex="0" hidden>
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="kicker">FAQ</p>
@@ -235,8 +260,9 @@
         </details>
       </div>
     </div>
-  </section>
-
+    </section>
+    </div>
+  </div>
 
   <section class="section section--paper" aria-labelledby="others-title">
     <div class="wrap">
@@ -319,6 +345,97 @@
     }
     bf.addEventListener("click", function () { pick(true); });
     bw.addEventListener("click", function () { pick(false); });
+  }
+
+  /* v8.1: 섹션 탭 — 누른 탭의 패널 한 장만 보이게 */
+  var tablist = document.querySelector(".section-tabs-inner");
+  if (tablist) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute("aria-controls")); });
+    var hdr = document.querySelector(".site-header");
+    var sectionRoot = document.getElementById("tour-sections");
+
+    function headerH() { return hdr ? hdr.offsetHeight : 0; }
+    function syncHeaderVar() {
+      document.documentElement.style.setProperty("--hdrH", headerH() + "px");
+    }
+    syncHeaderVar();
+    window.addEventListener("resize", syncHeaderVar);
+
+    function scrollToSections() {
+      if (!sectionRoot) return;
+      var top = sectionRoot.getBoundingClientRect().top + window.pageYOffset - headerH();
+      if (Math.abs(window.pageYOffset - top) > 2) {
+        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    }
+
+    function centerTab(tab) {
+      var sr = tablist.getBoundingClientRect();
+      var tr = tab.getBoundingClientRect();
+      if (tr.left < sr.left || tr.right > sr.right) {
+        tablist.scrollLeft += (tr.left - sr.left) - (sr.width - tr.width) / 2;
+      }
+    }
+
+    function activate(idx, opts) {
+      opts = opts || {};
+      tabs.forEach(function (tab, i) {
+        var on = i === idx;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.setAttribute("tabindex", on ? "0" : "-1");
+        tab.classList.toggle("is-active", on);
+        if (panels[i]) {
+          var wasHidden = panels[i].hidden;
+          panels[i].hidden = !on;
+          panels[i].classList.toggle("is-active", on);
+          if (on && wasHidden) {
+            /* 탭을 눌러 새로 열린 패널은 바로 보이게 (IO 미동작 대비) */
+            setTimeout(function () {
+              panels[i].querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+            }, 0);
+          }
+        }
+      });
+      if (opts.center) centerTab(tabs[idx]);
+      if (opts.hash) {
+        try { history.replaceState(null, "", "#" + tabs[idx].getAttribute("data-tab")); }
+        catch (err) { location.hash = tabs[idx].getAttribute("data-tab"); }
+      }
+      if (opts.scroll) scrollToSections();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { activate(i, { scroll: true, hash: true, center: true }); });
+      tab.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = tabs.length - 1;
+        if (n !== null) {
+          e.preventDefault();
+          tabs[n].focus();
+          activate(n, { hash: true, center: true });
+        }
+      });
+    });
+
+    function fromHash(scroll) {
+      var h = decodeURIComponent((location.hash || "").replace(/^#/, "")).toLowerCase();
+      if (!h) return false;
+      var idx = -1;
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].getAttribute("data-tab") === h) { idx = i; break; }
+      }
+      if (idx < 0) return false;
+      activate(idx, { center: true });
+      if (scroll) setTimeout(scrollToSections, 80);
+      return true;
+    }
+
+    if (!fromHash(true)) activate(0, {});
+    window.addEventListener("hashchange", function () { fromHash(true); });
   }
 })();
 </script>

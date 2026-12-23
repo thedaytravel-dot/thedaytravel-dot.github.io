@@ -589,3 +589,25 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
 .other-tours span{padding:10px 12px 12px;font-weight:800;font-size:.9rem;line-height:1.32}
 .other-tours small{display:block;font-size:.68rem;font-weight:800;color:var(--green);margin-bottom:2px;letter-spacing:.06em}
 .back-bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* ---------- v8.1: 투어 상세 클릭 전환 섹션 탭 ---------- */
+.tour-sections{position:relative}
+.section-tabs{position:sticky;top:var(--hdrH,0px);z-index:90;background:var(--white);border-bottom:3px solid var(--ink);box-shadow:0 6px 0 rgba(23,25,26,.08)}
+.section-tabs-inner{display:flex;align-items:center;gap:8px;padding:12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.section-tabs-inner::-webkit-scrollbar{display:none}
+.section-tab{flex:none;display:inline-flex;align-items:center;gap:7px;border:2.5px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);padding:9px 16px;font:inherit;font-weight:800;font-size:.9rem;line-height:1.2;white-space:nowrap;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:background .15s,color .15s,transform .15s,box-shadow .15s}
+.section-tab .tab-no{font-size:.66rem;font-weight:800;letter-spacing:.06em;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:1px 6px;line-height:1.4}
+.section-tab:hover{background:var(--yellow-soft);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.section-tab:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.section-tab[aria-selected="true"]{background:var(--green);color:var(--white)}
+.section-tab[aria-selected="true"] .tab-no{background:var(--yellow);color:var(--ink)}
+@media (max-width:640px){
+  .section-tabs-inner{gap:6px;padding:10px 0}
+  .section-tab{padding:8px 13px;font-size:.84rem}
+}
+.tab-panel{padding:56px 0 68px}
+.tab-panel[hidden]{display:none}
+.tab-panel--paper{background:var(--paper)}
+.tab-panel .art-grid{margin-top:28px}
+.tab-panel .sec-head p{font-size:1rem}
+@media (max-width:640px){.tab-panel{padding:38px 0 48px}}

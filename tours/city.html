@@ -63,7 +63,17 @@
     </div>
   </section>
 
-  <section class="section section--paper">
+  <div class="tour-sections" id="tour-sections">
+    <div class="section-tabs">
+      <div class="wrap section-tabs-inner" role="tablist" aria-label="투어 상세 섹션">
+      <button type="button" class="section-tab is-active" role="tab" id="tab-intro" data-tab="intro" aria-controls="panel-intro" aria-selected="true" tabindex="0"><span class="tab-no">01</span>소개 · 포스터</button>
+      <button type="button" class="section-tab" role="tab" id="tab-spots" data-tab="spots" aria-controls="panel-spots" aria-selected="false" tabindex="-1"><span class="tab-no">02</span>스팟 · 코스</button>
+      <button type="button" class="section-tab" role="tab" id="tab-meeting" data-tab="meeting" aria-controls="panel-meeting" aria-selected="false" tabindex="-1"><span class="tab-no">03</span>미팅 · 안내</button>
+      <button type="button" class="section-tab" role="tab" id="tab-faq" data-tab="faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1"><span class="tab-no">04</span>FAQ</button>
+      </div>
+    </div>
+    <div class="tab-panels">
+    <section class="tab-panel tab-panel--paper is-active" id="panel-intro" role="tabpanel" aria-labelledby="tab-intro" tabindex="0">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="kicker">Roma · City</p>
@@ -96,28 +106,33 @@
         <span>율리우스 카이사르 — “내 포로 로마노에 온 걸 환영하네!”</span><span>카피톨리노 늑대 — “로마의 시작은 나야”</span><span>비토리오 에마누엘레 2세 — “통일 이탈리아의 첫 왕!”</span>
       </div>
     </div>
-  </section>
-
-
-  <section class="section">
+    </section>
+    <section class="tab-panel" id="panel-spots" role="tabpanel" aria-labelledby="tab-spots" tabindex="0" hidden>
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="kicker">Spots & Info</p>
+        <p class="kicker">Spots</p>
         <h2>9개 스팟을 <span class="hl">‘왜?’</span>로 풀어냅니다</h2>
         <p>콜로세움·포로 로마노·캄피돌리오·판테온·트레비 분수·스페인 광장까지. 유적과 광장을 지나며 2,800년 로마사의 인과관계를 잇습니다.</p>
       </div>
       <div class="chip-row reveal" aria-label="대표 스팟">
         <span>콜로세움</span><span>포로 로마노</span><span>캄피돌리오</span><span>판테온</span><span>트레비 분수</span><span>스페인 광장</span><span>+ 3개 스팟</span>
       </div>
-      <div class="info-grid">
-        <div class="info-box reveal">
-          <h3>만남 장소</h3>
-          <p><strong>풀데이</strong> 08:30 테르미니역 내부 24번 플랫폼 앞 LUSH (08:20까지)<br><strong>오후 반일</strong> 15:00 스페인 광장 계단 아래 바르카차 분수 앞 (14:50까지)</p>
-        </div>
-        <div class="info-box reveal">
-          <h3>콜로세움 · 판테온 내부</h3>
-          <p>시내 투어는 콜로세움·포로 로마노를 외관 설명으로 진행합니다. 내부 입장 대기 3~4시간을 다른 9개 스팟에 쓰는 코스입니다. 판테온은 풀데이 기준 가이드 설명 후 개별 입장(성인 7유로 · 미성년자 무료, 투어비 불포함)이며, 오후 반일은 외관 설명까지만 진행합니다.</p>
-        </div>
+      <div class="info-box reveal" style="margin-top:22px">
+        <h3>콜로세움 · 판테온 내부</h3>
+        <p>시내 투어는 콜로세움·포로 로마노를 외관 설명으로 진행합니다. 내부 입장 대기 3~4시간을 다른 9개 스팟에 쓰는 코스입니다. 판테온은 풀데이 기준 가이드 설명 후 개별 입장(성인 7유로 · 미성년자 무료, 투어비 불포함)이며, 오후 반일은 외관 설명까지만 진행합니다.</p>
+      </div>
+    </div>
+    </section>
+    <section class="tab-panel" id="panel-meeting" role="tabpanel" aria-labelledby="tab-meeting" tabindex="0" hidden>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Meeting & Info</p>
+        <h2>만남 장소와 <span class="hl">함께 예약 할인</span></h2>
+        <p>풀데이·오후 반일 만남 장소와 예약 안내입니다. 다른 투어와 함께 예약하면 할인이 적용됩니다.</p>
+      </div>
+      <div class="info-box reveal">
+        <h3>만남 장소</h3>
+        <p><strong>풀데이</strong> 08:30 테르미니역 내부 24번 플랫폼 앞 LUSH (08:20까지)<br><strong>오후 반일</strong> 15:00 스페인 광장 계단 아래 바르카차 분수 앞 (14:50까지)</p>
       </div>
       <p class="block-note reveal"><strong>함께 예약하면 더 좋습니다</strong> — 바티칸 + 시내 투어 10,000원 할인 · 바티칸 + 야경 투어 15,000원 할인. 두 투어의 참여 날짜가 달라도 적용됩니다.</p>
       <div class="back-bar">
@@ -125,9 +140,8 @@
         <a class="btn btn--white btn--lg" href="https://www.klook.com/ko/activity/183563-rome-sightseeing-half-day-guided-tour/" target="_blank" rel="noopener">클룩에서 보기 <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M11 5H5.8M11 5v5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
-  </section>
-
-  <section class="section">
+    </section>
+    <section class="tab-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" tabindex="0" hidden>
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="kicker">FAQ</p>
@@ -149,8 +163,9 @@
         </details>
       </div>
     </div>
-  </section>
-
+    </section>
+    </div>
+  </div>
 
   <section class="section section--paper" aria-labelledby="others-title">
     <div class="wrap">
@@ -233,6 +248,97 @@
     }
     bf.addEventListener("click", function () { pick(true); });
     bw.addEventListener("click", function () { pick(false); });
+  }
+
+  /* v8.1: 섹션 탭 — 누른 탭의 패널 한 장만 보이게 */
+  var tablist = document.querySelector(".section-tabs-inner");
+  if (tablist) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute("aria-controls")); });
+    var hdr = document.querySelector(".site-header");
+    var sectionRoot = document.getElementById("tour-sections");
+
+    function headerH() { return hdr ? hdr.offsetHeight : 0; }
+    function syncHeaderVar() {
+      document.documentElement.style.setProperty("--hdrH", headerH() + "px");
+    }
+    syncHeaderVar();
+    window.addEventListener("resize", syncHeaderVar);
+
+    function scrollToSections() {
+      if (!sectionRoot) return;
+      var top = sectionRoot.getBoundingClientRect().top + window.pageYOffset - headerH();
+      if (Math.abs(window.pageYOffset - top) > 2) {
+        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    }
+
+    function centerTab(tab) {
+      var sr = tablist.getBoundingClientRect();
+      var tr = tab.getBoundingClientRect();
+      if (tr.left < sr.left || tr.right > sr.right) {
+        tablist.scrollLeft += (tr.left - sr.left) - (sr.width - tr.width) / 2;
+      }
+    }
+
+    function activate(idx, opts) {
+      opts = opts || {};
+      tabs.forEach(function (tab, i) {
+        var on = i === idx;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.setAttribute("tabindex", on ? "0" : "-1");
+        tab.classList.toggle("is-active", on);
+        if (panels[i]) {
+          var wasHidden = panels[i].hidden;
+          panels[i].hidden = !on;
+          panels[i].classList.toggle("is-active", on);
+          if (on && wasHidden) {
+            /* 탭을 눌러 새로 열린 패널은 바로 보이게 (IO 미동작 대비) */
+            setTimeout(function () {
+              panels[i].querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+            }, 0);
+          }
+        }
+      });
+      if (opts.center) centerTab(tabs[idx]);
+      if (opts.hash) {
+        try { history.replaceState(null, "", "#" + tabs[idx].getAttribute("data-tab")); }
+        catch (err) { location.hash = tabs[idx].getAttribute("data-tab"); }
+      }
+      if (opts.scroll) scrollToSections();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { activate(i, { scroll: true, hash: true, center: true }); });
+      tab.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = tabs.length - 1;
+        if (n !== null) {
+          e.preventDefault();
+          tabs[n].focus();
+          activate(n, { hash: true, center: true });
+        }
+      });
+    });
+
+    function fromHash(scroll) {
+      var h = decodeURIComponent((location.hash || "").replace(/^#/, "")).toLowerCase();
+      if (!h) return false;
+      var idx = -1;
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].getAttribute("data-tab") === h) { idx = i; break; }
+      }
+      if (idx < 0) return false;
+      activate(idx, { center: true });
+      if (scroll) setTimeout(scrollToSections, 80);
+      return true;
+    }
+
+    if (!fromHash(true)) activate(0, {});
+    window.addEventListener("hashchange", function () { fromHash(true); });
   }
 })();
 </script>
