@@ -577,8 +577,12 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
 .tl-link:hover{color:var(--ink)}
 
 </style>
+<link rel="stylesheet" href="assets/effects.css">
+<script>document.documentElement.classList.add("fx-on","fx-zoom-on","fx-row-on","fx-countup-on","fx-tilt-on","fx-magnetic-on","fx-progress-on","fx-sticky-on");</script>
 </head>
 <body>
+<!-- 스크롤 진행 바 (상단 3px) -->
+<div class="fx-progress" aria-hidden="true"><span class="fx-progress-fill"></span></div>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
 <header class="site-header" id="siteHeader">
@@ -687,10 +691,15 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
   <!-- ===== 왜 더데이트래블 ===== -->
   <section class="section" id="why" aria-labelledby="why-title">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">Why The Day Travel</p>
-        <h2 id="why-title">AI는 무엇을 볼지 알려줍니다.<br>더데이는 <span class="hl">왜 바라보아야 하는지</span> 이야기합니다.</h2>
-      </div>
+      <!-- 스티키 분할 뷰: PC(1024px 이상)에서 왼쪽 제목이 고정되고, 모바일에서는 일반 블록 흐름 -->
+      <div class="fx-split">
+        <div class="fx-split-head">
+          <div class="sec-head reveal">
+            <p class="kicker">Why The Day Travel</p>
+            <h2 id="why-title">AI는 무엇을 볼지 알려줍니다.<br>더데이는 <span class="hl">왜 바라보아야 하는지</span> 이야기합니다.</h2>
+          </div>
+        </div>
+        <div class="fx-split-body">
       <div class="why-grid">
         <div class="reveal">
           <blockquote class="why-quote">우리는 왜 마리아의 슬픔을 보면서도 피에타를 아름답다고 느낄까요?</blockquote>
@@ -705,22 +714,22 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
             <picture><source type="image/webp" srcset="assets/illus/croissant.webp"><img src="assets/illus/croissant.png" alt="" width="512" height="341" loading="lazy" decoding="async"></picture>
           </div>
         </div>
-        <ol class="pillars reveal">
-          <li>
+        <ol class="pillars">
+          <li class="reveal">
             <span class="pillar-num" aria-hidden="true">1</span>
             <div>
               <h3>손님에 맞춰 간을 조절하는 요리사처럼</h3>
               <p>듣는 사람에 따라 정보의 양과 톤, 온도를 세밀하게 조율합니다. 눈빛과 목소리의 떨림이 담긴 온기로 피로함 없이 작품과 역사에 스며들게 합니다.</p>
             </div>
           </li>
-          <li>
+          <li class="reveal">
             <span class="pillar-num" aria-hidden="true">2</span>
             <div>
               <h3>작품과 작품 사이, 살아있는 인과관계</h3>
               <p>단편적인 지식 나열이 아니라 미켈란젤로의 붓질이 남긴 나비효과와 <span class="nw">중세·르네상스·바로크</span> 거장들이 엮어낸 하나의 거대한 드라마를 잇습니다.</p>
             </div>
           </li>
-          <li>
+          <li class="reveal">
             <span class="pillar-num" aria-hidden="true">3</span>
             <div>
               <h3>사람, 그리고 오직 더데이만의 동행</h3>
@@ -730,6 +739,8 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         </ol>
       </div>
       <p class="why-foot reveal">주식회사 스튜디오더데이가 직접 운영하는 정식 법인 여행사입니다. 예약·결제·현장 운영을 법인이 직접 맡아, 여행 중 문제가 생겼을 때 책임질 곳이 있습니다.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -740,6 +751,14 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         <p class="kicker">Six Stories · One Roma</p>
         <h2 id="tours-title">여섯 갈래 로마 이야기,<br><span class="hl">한 장씩</span> 펼쳐 보세요</h2>
         <p>바티칸·시내·야경·살롱·프라이빗·토스카나. 모든 투어는 타사 조인 없이 예약하신 팀만을 위해 진행합니다. 카드를 누르면 투어별 상세 페이지로 이동합니다.</p>
+      </div>
+      <!-- 투어 카드 가로 스크롤 컨트롤 -->
+      <div class="fx-cards-ctrl" role="group" aria-label="투어 카드 보기 방식">
+        <button class="fx-c-btn fx-c-toggle fx-row-toggle" type="button" aria-pressed="true">그리드로 보기</button>
+        <span class="fx-ctrl-spacer"></span>
+        <button class="fx-c-btn fx-c-arrow" type="button" data-fx-prev aria-label="이전 투어 카드">&#8249;</button>
+        <span class="fx-c-count" aria-live="polite">1 / 6</span>
+        <button class="fx-c-btn fx-c-arrow" type="button" data-fx-next aria-label="다음 투어 카드">&#8250;</button>
       </div>
       <ul class="tgrid">
         <li class="tg-card reveal">
@@ -904,44 +923,51 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
   <!-- ===== 현장 이력 + 유명인 ===== -->
   <section class="section section--paper" id="record" aria-labelledby="record-title">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">Track Record</p>
-        <h2 id="record-title">투어 그 이상,<br>이탈리아 현장을 잇는 팔방미인</h2>
-        <p>대한민국 국가 행사부터 방송·예능 촬영, 글로벌 명품 브랜드, 한-이 비즈니스 통역까지. 이탈리아 최전선에서 쌓아 온 신뢰가 곧 더데이 투어의 깊이입니다.</p>
-      </div>
+      <!-- 스티키 분할 뷰: PC(1024px 이상)에서 왼쪽 제목이 고정되고, 모바일에서는 일반 블록 흐름 -->
+      <div class="fx-split">
+        <div class="fx-split-head">
+          <div class="sec-head reveal">
+            <p class="kicker">Track Record</p>
+            <h2 id="record-title">투어 그 이상,<br>이탈리아 현장을 잇는 팔방미인</h2>
+            <p>대한민국 국가 행사부터 방송·예능 촬영, 글로벌 명품 브랜드, 한-이 비즈니스 통역까지. 이탈리아 최전선에서 쌓아 온 신뢰가 곧 더데이 투어의 깊이입니다.</p>
+          </div>
+        </div>
+        <div class="fx-split-body">
 
-      <ul class="cred-list reveal">
-        <li>
+      <ul class="cred-list">
+        <li class="reveal">
           <p class="cred-when">2018 · 2021 · 2022 · 2026</p>
           <h3>대한민국 대통령 및 국빈 행사 지원</h3>
           <p>대한민국 대통령 및 주요 국빈의 이탈리아 공식 방문 일정을 현지에서 지원하며 검증된 의전·현장 대응 역량을 쌓았습니다.</p>
         </li>
-        <li>
+        <li class="reveal">
           <p class="cred-when">2023 ~ 2026 · 방송·연예</p>
           <h3>예능·방송 촬영 현장 통역 및 지원</h3>
           <p>JTBC 《한국인의 식판》, MBC 《위대한 가이드》, 유튜브 〈숏폼전쟁〉 등 다수의 방송·셀럽 촬영 현장을 밀착 <span class="nw">통역·지원했습니다.</span></p>
         </li>
-        <li>
+        <li class="reveal">
           <p class="cred-when">2020 ~ 현재</p>
           <h3>YTN · KTV 현지 리포터 활동</h3>
           <p>이탈리아의 시사, 문화, 현지 이슈를 한국에 전하는 YTN·KTV 소속 현지 리포터로 활약하며 살아있는 시선을 유지합니다.</p>
         </li>
-        <li>
+        <li class="reveal">
           <p class="cred-when">2022 ~ 현재 · 명품</p>
           <h3>구찌 · 불가리 · 발렌티노 행사 &amp; 화보</h3>
           <p>이탈리아 하이엔드 브랜드의 현지 행사 통역과 화보 촬영을 담당하며 감각적이고 섬세한 현장 감각을 더했습니다.</p>
         </li>
-        <li>
+        <li class="reveal">
           <p class="cred-when">2022 ~ 현재 · 박람회</p>
           <h3>볼로냐 세계 화장품 박람회 전담 통역</h3>
           <p>코스모프로프 볼로냐 한국팀 전담 통역 및 화장품 <span class="nw">도매업·한식당(Mamma Coreana)</span> 운영으로 현지 비즈니스를 직접 연결합니다.</p>
         </li>
-        <li>
+        <li class="reveal">
           <p class="cred-when">맞춤 기획 · B2B / B2C</p>
           <h3>스포츠 교류 · 프라이빗 와이너리</h3>
           <p>로마 유소년 축구 클럽(Romulea) 교류 프로그램, 토스카나 백작가 와이너리·올리브 농장 체험 등 완전히 맞춤 설계된 일정을 엽니다.</p>
         </li>
       </ul>
+        </div>
+      </div>
 
       <div class="celeb-head reveal">
         <h3>더데이와 함께한 특별한 분들</h3>
@@ -1008,18 +1034,18 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
         </div>
       </div>
 
-      <ul class="giving-partners reveal">
-        <li>
+      <ul class="giving-partners">
+        <li class="reveal">
           <span>매월 정기 후원 · 영유아 돌봄</span>
           <h3>사회복지법인 경동원</h3>
           <p>보호가 필요한 영유아들이 따뜻한 품 안에서 건강하게 자랄 수 있도록 매월 변함없이 힘을 보탭니다.</p>
         </li>
-        <li>
+        <li class="reveal">
           <span>매월 정기 후원 · 환아와 가족</span>
           <h3>한국백혈병소아암협회</h3>
           <p>긴 치료의 시간을 버텨내는 환아와 가족들에게 작은 숨통과 내일의 희망이 닿기를 바라며 매월 후원합니다.</p>
         </li>
-        <li>
+        <li class="reveal">
           <span>매월 정기 후원 · 차세대 교육</span>
           <h3>로마한글학교</h3>
           <p>이탈리아에서 자라나는 한인 차세대 아이들이 우리말과 뿌리를 잃지 않도록 로마 현지 교육 현장을 응원합니다.</p>
@@ -1397,5 +1423,6 @@ h1,h2,h3,h4,.why-quote,.quote{text-wrap:balance}
   }
 })();
 </script>
+<script src="assets/effects.js"></script>
 </body>
 </html>
