@@ -1,0 +1,136 @@
+/* =========================================================
+   /preview-effects/ 전용 — 홈페이지 웹 효과 비교 미리보기
+   라이브(index.html)에는 로드되지 않습니다. 미리보기 전용 파일.
+   1) 첫 화면 Scroll Zoom-in (transform: scale + will-change)
+   2) 투어 카드 Horizontal Scroll (모바일 스냅 / PC 화살표·토글)
+   3) 영문 데코 라벨 Text Scramble
+   + 상단(하단 고정) 비교용 플로팅 바
+   ========================================================= */
+
+/* ---------- 1) 첫 화면 Scroll Zoom-in ---------- */
+.fx-on .cover .cover-bg{
+  transform-origin:50% 50%;
+  will-change:transform;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+@media (prefers-reduced-motion:reduce){
+  .fx-on .cover .cover-bg{transform:none !important;will-change:auto !important}
+}
+
+/* ---------- 2) 투어 카드 가로 스크롤 컨트롤 ---------- */
+.fx-cards-ctrl{display:none}
+.fx-on .fx-cards-ctrl{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:20px;
+}
+.fx-cards-ctrl .fx-ctrl-spacer{flex:1 1 auto}
+.fx-c-btn{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;padding:7px 13px;border:2.5px solid var(--ink);border-radius:999px;
+  background:var(--white);color:var(--ink);font:inherit;font-size:.78rem;font-weight:800;
+  letter-spacing:-.01em;line-height:1;cursor:pointer;box-shadow:3px 3px 0 var(--ink);
+  transition:transform .15s var(--ease),box-shadow .15s var(--ease),background .15s;
+}
+.fx-c-btn:hover{background:var(--yellow-soft);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.fx-c-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.fx-c-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.fx-c-btn:disabled{opacity:.32;cursor:default;transform:none;box-shadow:3px 3px 0 var(--ink);background:var(--white)}
+.fx-c-arrow{width:40px;padding:0;font-size:1.05rem;border-radius:12px}
+.fx-c-toggle{background:var(--green);color:var(--white)}
+.fx-c-toggle:hover{background:var(--green-deep);color:var(--white)}
+.fx-c-count{
+  display:inline-flex;align-items:center;justify-content:center;min-width:58px;height:34px;
+  padding:0 10px;border-radius:999px;background:var(--ink);color:var(--yellow);
+  font-size:.76rem;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums;
+}
+.fx-on .fx-cards-ctrl.is-grid .fx-c-arrow,
+.fx-on .fx-cards-ctrl.is-grid .fx-c-count{display:none}
+
+/* PC: 가로 보기(기본) — 스냅 + 화살표로 한 장씩 */
+@media (min-width:641px){
+  .fx-on .tgrid.is-fx-row{
+    display:flex;flex-wrap:nowrap;gap:24px;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x proximity;scroll-padding-left:8px;
+    padding:6px 8px 26px;margin-top:22px;
+    scrollbar-width:thin;scrollbar-color:var(--ink) transparent;
+  }
+  .fx-on .tgrid.is-fx-row::-webkit-scrollbar{height:9px}
+  .fx-on .tgrid.is-fx-row::-webkit-scrollbar-thumb{background:var(--ink);border-radius:999px}
+  .fx-on .tgrid.is-fx-row::-webkit-scrollbar-track{background:transparent}
+  .fx-on .tgrid.is-fx-row > .tg-card{
+    flex:0 0 clamp(280px,30.5%,400px);min-width:0;scroll-snap-align:start;
+  }
+  .fx-on .tgrid.is-fx-row > .tg-card.reveal{opacity:1;transform:none;transition:none}
+}
+
+/* 모바일: 가로 스와이프 스냅 (다음 카드가 살짝 엿보임) */
+@media (max-width:640px){
+  .fx-on .tgrid{
+    display:flex;flex-wrap:nowrap;gap:14px;
+    overflow-x:auto;overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;scroll-padding-left:4px;
+    padding:6px 18vw 24px 4px;
+    margin-top:14px;
+    scrollbar-width:none;
+  }
+  .fx-on .tgrid::-webkit-scrollbar{display:none}
+  .fx-on .tgrid > .tg-card{
+    flex:0 0 min(78vw,320px);max-width:none;min-width:0;
+    scroll-snap-align:start;scroll-snap-stop:always;
+    opacity:1 !important;transform:none !important;transition:none !important;
+  }
+  .fx-on .fx-cards-ctrl{margin-top:14px;gap:8px}
+  .fx-on .fx-c-toggle{display:none}
+}
+
+/* ---------- 3) Text Scramble (영문 데코 라벨 전용) ---------- */
+/* 라벨 폭이 흔들리지 않도록 고정폭 숫자 성향으로 렌더 */
+.fx-scrambling{font-variant-numeric:tabular-nums;text-transform:uppercase}
+
+/* ---------- 비교용 플로팅 바 (미리보기 전용) ---------- */
+.fx-bar{
+  position:fixed;z-index:9999;right:14px;bottom:14px;left:auto;
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;
+  max-width:calc(100vw - 28px);
+  background:var(--white);border:2.5px solid var(--ink);border-radius:16px;
+  padding:8px 10px;box-shadow:4px 4px 0 var(--ink);
+  font-size:.74rem;font-weight:800;line-height:1;color:var(--ink);
+}
+.fx-bar-title{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  background:var(--ink);color:var(--yellow);border-radius:999px;padding:5px 10px;
+  letter-spacing:.02em;
+}
+.fx-bar-title::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow);display:block}
+.fx-switch{
+  position:relative;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  background:var(--paper);border:2px solid var(--ink);border-radius:999px;
+  padding:4px 11px 4px 6px;cursor:pointer;user-select:none;
+}
+.fx-switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.fx-switch .fx-track{
+  position:relative;display:block;flex:none;width:32px;height:18px;border-radius:999px;
+  background:#c5cfc8;border:2px solid var(--ink);transition:background .18s var(--ease);
+}
+.fx-switch .fx-knob{
+  position:absolute;top:1px;left:1px;display:block;width:12px;height:12px;border-radius:50%;
+  background:var(--white);border:1.5px solid var(--ink);
+  transition:transform .18s var(--ease);
+}
+.fx-switch input:checked + .fx-track{background:var(--green)}
+.fx-switch input:checked + .fx-track .fx-knob{transform:translateX(14px);background:var(--yellow)}
+.fx-switch input:focus-visible + .fx-track{outline:3px solid var(--yellow);outline-offset:2px}
+.fx-switch:has(input:checked){background:var(--white)}
+.fx-bar button.fx-c-btn{min-height:30px;padding:5px 11px;font-size:.72rem;box-shadow:2px 2px 0 var(--ink)}
+.fx-bar button.fx-c-btn:hover{box-shadow:3px 3px 0 var(--ink)}
+.fx-bar .fx-row-toggle{display:none}
+.fx-on .fx-bar .fx-row-toggle{display:inline-flex}
+@media (max-width:640px){
+  .fx-bar{left:10px;right:10px;bottom:10px;max-width:none;justify-content:center;gap:6px;padding:7px 8px;font-size:.68rem}
+  .fx-bar-title{display:none}
+  .fx-switch{padding:4px 9px 4px 5px;gap:6px}
+}
